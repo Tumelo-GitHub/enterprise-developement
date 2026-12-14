@@ -1,4 +1,4 @@
-# Frontend Documentation
+# Frontend Technical Documentation
 
 This document describes the Angular frontend as it exists in this repository. It is based on the checked-in source and configuration, not on assumed product requirements. Backend references are included only to explain the frontend integration boundary.
 
