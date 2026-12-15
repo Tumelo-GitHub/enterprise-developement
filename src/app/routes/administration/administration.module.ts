@@ -41,19 +41,9 @@ import { AppointedBdspComponent } from './programme/appointed-bdsp/appointed-bds
 import { AppointedBdspFormComponent } from './programme/appointed-bdsp/appointed-bdsp-form/appointed-bdsp-form.component';
 import { ProgrammeCourseComponent } from './programme/programme-course/programme-course.component';
 import { ProgrammeCourseFormComponent } from './programme/programme-course/programme-course-form/programme-course-form.component';
-import { TimesheetComponent } from './timesheet/timesheet.component';
-import { TimesheetFormComponent } from './timesheet/timesheet-form/timesheet-form.component';
 import { CourseFormComponent } from './course/course-form/course-form.component';
 import { PersonComponent } from './beneficiaries/person/person.component';
 import { PersonFormComponent } from './beneficiaries/person/person-form/person-form.component';
-import { TimesheetInvoiceComponent } from './timesheet/timesheet-invoice/timesheet-invoice.component';
-import { ClaimDisbursementComponent } from './claim-disbursement/claim-disbursement.component';
-import { ClaimDisbursementFormComponent } from './claim-disbursement/claim-disbursement-form/claim-disbursement-form.component';
-import { TimesheetManagerComponent } from './timesheet-manager/timesheet-manager.component';
-import { TimesheetNameDialogComponent } from './timesheet-manager/name-dialog/timesheet-name-dialog.component';
-import { TimesheetAddCompaniesDialogComponent } from './timesheet-manager/add-companies-dialog/timesheet-add-companies-dialog.component';
-import { TimesheetLookupPanelComponent } from './timesheet-manager/lookup-panel/timesheet-lookup-panel.component';
-import { CompanyReportComponent } from './timesheet/company-report/company-report.component';
 import { UsersComponent } from './users/users.component';
 import { ServiceProviderFormComponent } from './service-provider/service-provider-form/service-provider-form.component';
 import { ServiceProviderMoreComponent } from './service-provider-more/service-provider-more.component';
@@ -102,19 +92,9 @@ import { ServiceProviderRatingDialogComponent } from './service-provider-more/se
     AppointedBdspFormComponent,
     ProgrammeCourseComponent,
     ProgrammeCourseFormComponent,
-    TimesheetComponent,
-    TimesheetFormComponent,
     CourseFormComponent,
     PersonComponent,
     PersonFormComponent,
-    TimesheetInvoiceComponent,
-    ClaimDisbursementComponent,
-    ClaimDisbursementFormComponent,
-    TimesheetManagerComponent,
-    TimesheetNameDialogComponent,
-    TimesheetAddCompaniesDialogComponent,
-    TimesheetLookupPanelComponent,
-    CompanyReportComponent,
     UsersComponent,
     ServiceProviderFormComponent,
     ServiceProviderMoreComponent,

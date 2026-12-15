@@ -77,20 +77,6 @@ class Menu extends BaseController
                         ]
                     ],
                     [
-                        "route" => "timesheet",
-                        "name" => "Timesheet",
-                        "type" => "link"
-                    ],
-                    [
-                        "route" => "timesheet-manager",
-                        "name" => "Timesheet Setup",
-                        "type" => "link",
-                        "permissions" => [
-                            "only" => ["admin"],
-                            "except" => []
-                        ]
-                    ],
-                    [
                         "route" => "users",
                         "name" => "Users",
                         "type" => "link",
@@ -100,10 +86,9 @@ class Menu extends BaseController
                         ]
                     ]
                 ],
-                // Open to all roles: consultants need Timesheet. Each child carries its own rule.
                 "permissions" => [
                     "only" => [],
-                    "except" => []
+                    "except" => ["consultant"]
                 ]
             ],
             // [
