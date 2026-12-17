@@ -2,7 +2,7 @@ import { Component, Input, Output, EventEmitter, OnInit, OnChanges, SimpleChange
 import { BdspService } from '../../../services/bdsp.service';
 import { IBDSP } from 'src/app/shared';
 import { Validators, FormBuilder } from '@angular/forms';
-import { MatDialog } from '@angular/material/dialog';
+import { MatLegacyDialog as MatDialog } from '@angular/material/legacy-dialog';
 import { ToastService } from 'src/app/shared/services/toast.service';
 import { BdspAppointmentService } from '../../../services/bdsp-appointment.service';
 import { NotificationUtil } from 'src/app/shared/utils/notificationUtil';
