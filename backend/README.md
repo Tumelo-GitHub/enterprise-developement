@@ -25,15 +25,16 @@ When updating, check the release notes to see if there are any changes you might
 to your `app` folder. The affected files can be copied or merged from
 `vendor/codeigniter4/framework/app`.
 
-### Installing PHP 8.2 on Ubuntu / WSL
+### Installing PHP 8.5 on Ubuntu / WSL
 
 Ubuntu's default repositories may only offer a newer PHP version. 
-Add the PHP repository and install  PHP 8.2:
+Add the PHP repository and install  PHP 8.5:
 ```
-curl -sSL https://packages.sury.org/php/README.txt | bash
-    sudo apt update
-    sudo apt install php8.2-cli php8.2-xml php8.2-mbstring php8.2-intl php8.2-curl php8.2-zip php8.2-mysql
-    sudo update-alternatives --set php /usr/bin/php8.2
+sudo apt update
+sudo apt install software-properties-common -y
+    # add repo for packages
+sudo add-apt-repository ppa:ondrej/php
+sudo apt install php8.5 php8.5-cli php8.5-fpm php8.5-mysql php8.5-xml php8.5-mbstring php8.5-zip php8.5-tidy -y
 ```
 run `composer install`
 Check with `php -v`.
@@ -71,17 +72,13 @@ Problems with it can be raised on our forum, or as issues in the main repository
 
 ## Server Requirements
 
-**PHP 7.4 - PHP 8.2** is required. The locked dependencies (e.g. CodeIgniter 4.4.3) do not support PHP 8.3 and above.
+**PHP 8.5 or higher** is required.
 
 The following PHP extensions are required :
 
 - [intl](http://php.net/manual/en/intl.requirements.php)
-- [mbstring](http://php.net/manual/en/mbstring.installation.php)
+- [mbstring](http://php.net/manual/en/mbstring.installation.php) 
 
-> **Warning**
-> The end of life date for PHP 7.4 was November 28, 2022. If you are
-> still using PHP 7.4, you should upgrade immediately. The end of life date
-> for PHP 8.0 will be November 26, 2023.
 
 Additionally, make sure that the following extensions are enabled in your PHP:
 

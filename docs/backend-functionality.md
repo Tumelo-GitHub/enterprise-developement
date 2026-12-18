@@ -10,12 +10,15 @@
 
 - **Project:** migration of an old WordPress system to a custom PHP backend
 - **Path:** `~/enterprise-developement/backend`
-- **Framework:** CodeIgniter 4 ✅ (v4.4.3)
-- **PHP version:** `^7.4 || ^8.0` allowed ✅; PHP 8.2.36 locally; version on the server ❓
+- **Framework:** CodeIgniter 4 (v4.7.7) ✅
+- **PHP version:** `^7.4 || ^8.0` allowed ✅; PHP 8.5 locally; version on the server ❓
+- Angular Core: v17 ✅
+- Angular CDK: v17 ✅
+- Angular Material: v16 ✅
 - **Auth:** JWT access and refresh tokens ✅
 - **Tests:** PHPUnit is set up (`composer test`); what they cover ❓
-- **Database:** shared by everyone, on cPanel as far as we know 🟡
-- **Purpose of the system (one paragraph):** 🟡 manages an enterprise development operation: SMMEs, business development service providers (BDSPs), programmes, training, compliance and staff timesheets
+- **Database:** shared by everyone, on cPanel 
+- **Purpose of the system :** 🟡 manages an enterprise development operation: SMMEs, business development service providers (BDSPs), programmes, training, compliance and staff timesheets
 
 ## 2. Folder map
 
