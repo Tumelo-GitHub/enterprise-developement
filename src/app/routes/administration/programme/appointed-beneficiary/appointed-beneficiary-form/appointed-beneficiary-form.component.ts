@@ -1,7 +1,7 @@
 import { Component, Input, Output, EventEmitter, OnInit, OnChanges, SimpleChanges } from '@angular/core';
 import { SmmeService } from '../../../services/smme.service';
 import { Validators, FormControl, FormBuilder } from '@angular/forms';
-import { MatDialog } from '@angular/material/dialog';
+import { MatLegacyDialog as MatDialog } from '@angular/material/legacy-dialog';
 import { ToastService } from 'src/app/shared/services/toast.service';
 import { ProgrammeService } from '../../../services/programme.service';
 import { beneficiaries, setBeneficiaries, APPOINTMENT_STATUS } from 'src/app/shared/common/devwizarrd.constants';
