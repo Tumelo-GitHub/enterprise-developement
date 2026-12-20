@@ -27,7 +27,7 @@ SET time_zone = "+00:00";
 -- Table structure for table `address`
 --
 
-CREATE TABLE `address` (
+CREATE TABLE IF NOT EXISTS `address` (
   `smme_id` int(11) NOT NULL,
   `street_address_1` varchar(255) DEFAULT NULL,
   `street_address_2` varchar(255) DEFAULT NULL,
@@ -45,7 +45,7 @@ CREATE TABLE `address` (
 -- Table structure for table `bank`
 --
 
-CREATE TABLE `bank` (
+CREATE TABLE IF NOT EXISTS `bank` (
   `id` int(11) NOT NULL,
   `bank_name` varchar(50) NOT NULL,
   `created_at` datetime NOT NULL DEFAULT current_timestamp()
@@ -57,7 +57,7 @@ CREATE TABLE `bank` (
 -- Table structure for table `bdsp`
 --
 
-CREATE TABLE `bdsp` (
+CREATE TABLE IF NOT EXISTS `bdsp` (
   `id` int(11) NOT NULL,
   `bdsp_name` varchar(100) DEFAULT NULL,
   `physical_address` varchar(100) DEFAULT NULL,
@@ -78,7 +78,7 @@ CREATE TABLE `bdsp` (
 -- Table structure for table `bdsp_appointment`
 --
 
-CREATE TABLE `bdsp_appointment` (
+CREATE TABLE IF NOT EXISTS `bdsp_appointment` (
   `id` int(11) NOT NULL,
   `bdsp_id` int(11) NOT NULL,
   `programme_id` int(11) NOT NULL,
@@ -94,7 +94,7 @@ CREATE TABLE `bdsp_appointment` (
 -- Table structure for table `bdsp_emp`
 --
 
-CREATE TABLE `bdsp_emp` (
+CREATE TABLE IF NOT EXISTS `bdsp_emp` (
   `id` int(11) NOT NULL,
   `company` int(11) DEFAULT NULL,
   `name` varchar(50) DEFAULT NULL,
@@ -111,7 +111,7 @@ CREATE TABLE `bdsp_emp` (
 -- Table structure for table `client`
 --
 
-CREATE TABLE `client` (
+CREATE TABLE IF NOT EXISTS `client` (
   `id` int(5) UNSIGNED NOT NULL,
   `name` varchar(100) NOT NULL,
   `email` varchar(100) NOT NULL,
@@ -126,7 +126,7 @@ CREATE TABLE `client` (
 -- Table structure for table `company_compliance`
 --
 
-CREATE TABLE `company_compliance` (
+CREATE TABLE IF NOT EXISTS `company_compliance` (
   `id` int(11) NOT NULL,
   `type_id` int(11) DEFAULT NULL,
   `registration_num` varchar(20) DEFAULT NULL,
@@ -144,7 +144,7 @@ CREATE TABLE `company_compliance` (
 -- Table structure for table `compliance_status`
 --
 
-CREATE TABLE `compliance_status` (
+CREATE TABLE IF NOT EXISTS `compliance_status` (
   `id` int(11) NOT NULL,
   `status_name` varchar(50) DEFAULT NULL,
   `date_created` date NOT NULL DEFAULT current_timestamp()
@@ -156,7 +156,7 @@ CREATE TABLE `compliance_status` (
 -- Table structure for table `compliance_type`
 --
 
-CREATE TABLE `compliance_type` (
+CREATE TABLE IF NOT EXISTS `compliance_type` (
   `id` int(11) NOT NULL,
   `type_name` varchar(50) DEFAULT NULL,
   `date_created` date NOT NULL DEFAULT current_timestamp()
@@ -168,7 +168,7 @@ CREATE TABLE `compliance_type` (
 -- Table structure for table `course`
 --
 
-CREATE TABLE `course` (
+CREATE TABLE IF NOT EXISTS `course` (
   `id` int(11) NOT NULL,
   `training_institute_id` int(11) NOT NULL,
   `course_name` varchar(255) NOT NULL,
@@ -187,7 +187,7 @@ CREATE TABLE `course` (
 -- Table structure for table `documents`
 --
 
-CREATE TABLE `documents` (
+CREATE TABLE IF NOT EXISTS `documents` (
   `id` int(11) NOT NULL,
   `category` varchar(100) NOT NULL,
   `category_id` int(11) NOT NULL,
@@ -202,7 +202,7 @@ CREATE TABLE `documents` (
 -- Table structure for table `generic_company`
 --
 
-CREATE TABLE `generic_company` (
+CREATE TABLE IF NOT EXISTS `generic_company` (
   `id` int(11) NOT NULL,
   `company_name` varchar(100) NOT NULL,
   `physical_address` varchar(255) NOT NULL,
@@ -224,7 +224,7 @@ CREATE TABLE `generic_company` (
 -- Table structure for table `migrations`
 --
 
-CREATE TABLE `migrations` (
+CREATE TABLE IF NOT EXISTS `migrations` (
   `id` bigint(20) UNSIGNED NOT NULL,
   `version` varchar(255) NOT NULL,
   `class` varchar(255) NOT NULL,
@@ -240,7 +240,7 @@ CREATE TABLE `migrations` (
 -- Table structure for table `programme`
 --
 
-CREATE TABLE `programme` (
+CREATE TABLE IF NOT EXISTS `programme` (
   `id` int(11) NOT NULL,
   `programme_name` varchar(100) NOT NULL,
   `description` varchar(255) NOT NULL,
@@ -262,7 +262,7 @@ CREATE TABLE `programme` (
 -- Table structure for table `programme_course`
 --
 
-CREATE TABLE `programme_course` (
+CREATE TABLE IF NOT EXISTS `programme_course` (
   `id` int(11) NOT NULL,
   `programme_id` int(11) NOT NULL,
   `course_id` int(11) NOT NULL,
@@ -276,7 +276,7 @@ CREATE TABLE `programme_course` (
 -- Table structure for table `programme_course_status`
 --
 
-CREATE TABLE `programme_course_status` (
+CREATE TABLE IF NOT EXISTS `programme_course_status` (
   `ID` int(11) NOT NULL,
   `status_name` varchar(50) NOT NULL,
   `date_created` date NOT NULL DEFAULT current_timestamp()
@@ -288,7 +288,7 @@ CREATE TABLE `programme_course_status` (
 -- Table structure for table `programme_documents`
 --
 
-CREATE TABLE `programme_documents` (
+CREATE TABLE IF NOT EXISTS `programme_documents` (
   `id` int(11) NOT NULL,
   `programme_id` int(11) NOT NULL,
   `category` varchar(50) NOT NULL,
@@ -307,7 +307,7 @@ CREATE TABLE `programme_documents` (
 -- Table structure for table `programme_type`
 --
 
-CREATE TABLE `programme_type` (
+CREATE TABLE IF NOT EXISTS `programme_type` (
   `id` int(11) NOT NULL,
   `type_name` varchar(255) DEFAULT NULL,
   `description` longtext DEFAULT NULL
@@ -319,7 +319,7 @@ CREATE TABLE `programme_type` (
 -- Table structure for table `raw_service_providers`
 --
 
-CREATE TABLE `raw_service_providers` (
+CREATE TABLE IF NOT EXISTS `raw_service_providers` (
   `ID` int(11) NOT NULL,
   `name` varchar(50) DEFAULT NULL,
   `surname` varchar(50) DEFAULT NULL,
@@ -339,7 +339,7 @@ CREATE TABLE `raw_service_providers` (
 -- Table structure for table `service_provider`
 --
 
-CREATE TABLE `service_provider` (
+CREATE TABLE IF NOT EXISTS `service_provider` (
   `id` int(11) NOT NULL,
   `name` varchar(50) DEFAULT NULL,
   `surname` varchar(50) DEFAULT NULL,
@@ -356,7 +356,7 @@ CREATE TABLE `service_provider` (
 -- Table structure for table `service_provider_ratings`
 --
 
-CREATE TABLE `service_provider_ratings` (
+CREATE TABLE IF NOT EXISTS `service_provider_ratings` (
   `id` int(11) NOT NULL,
   `service_provider_id` int(11) NOT NULL,
   `focus_area` varchar(100) NOT NULL,
@@ -373,7 +373,7 @@ CREATE TABLE `service_provider_ratings` (
 -- Table structure for table `service_provider_role`
 --
 
-CREATE TABLE `service_provider_role` (
+CREATE TABLE IF NOT EXISTS `service_provider_role` (
   `id` int(11) NOT NULL,
   `service_provider_id` int(11) NOT NULL,
   `service_type_id` int(11) NOT NULL
@@ -385,7 +385,7 @@ CREATE TABLE `service_provider_role` (
 -- Table structure for table `service_type`
 --
 
-CREATE TABLE `service_type` (
+CREATE TABLE IF NOT EXISTS `service_type` (
   `id` int(11) NOT NULL,
   `type` varchar(100) NOT NULL,
   `created_at` datetime NOT NULL DEFAULT current_timestamp()
@@ -397,7 +397,7 @@ CREATE TABLE `service_type` (
 -- Table structure for table `smme`
 --
 
-CREATE TABLE `smme` (
+CREATE TABLE IF NOT EXISTS `smme` (
   `id` int(11) NOT NULL,
   `smme_name` varchar(100) DEFAULT NULL,
   `trading_name` varchar(255) DEFAULT NULL,
@@ -432,7 +432,7 @@ CREATE TABLE `smme` (
 -- Table structure for table `smme_appointment`
 --
 
-CREATE TABLE `smme_appointment` (
+CREATE TABLE IF NOT EXISTS `smme_appointment` (
   `id` int(11) NOT NULL,
   `smme_id` int(11) NOT NULL,
   `programme_id` int(11) NOT NULL,
@@ -446,7 +446,7 @@ CREATE TABLE `smme_appointment` (
 -- Table structure for table `smme_contacts`
 --
 
-CREATE TABLE `smme_contacts` (
+CREATE TABLE IF NOT EXISTS `smme_contacts` (
   `id` int(11) NOT NULL,
   `smme_id` int(11) DEFAULT NULL,
   `full_names` varchar(50) DEFAULT NULL,
@@ -462,7 +462,7 @@ CREATE TABLE `smme_contacts` (
 -- Table structure for table `smme_emp`
 --
 
-CREATE TABLE `smme_emp` (
+CREATE TABLE IF NOT EXISTS `smme_emp` (
   `id` int(11) NOT NULL,
   `company` int(11) DEFAULT NULL,
   `name` varchar(50) NOT NULL,
@@ -479,7 +479,7 @@ CREATE TABLE `smme_emp` (
 -- Table structure for table `smme_employee_stats`
 --
 
-CREATE TABLE `smme_employee_stats` (
+CREATE TABLE IF NOT EXISTS `smme_employee_stats` (
   `id` int(11) NOT NULL,
   `smme_id` int(11) DEFAULT NULL,
   `full_time` int(11) DEFAULT NULL,
@@ -494,7 +494,7 @@ CREATE TABLE `smme_employee_stats` (
 -- Table structure for table `smme_status`
 --
 
-CREATE TABLE `smme_status` (
+CREATE TABLE IF NOT EXISTS `smme_status` (
   `ID` int(11) NOT NULL,
   `status_name` varchar(50) NOT NULL
 ) ENGINE=InnoDB DEFAULT CHARSET=latin1 COLLATE=latin1_swedish_ci;
@@ -505,7 +505,7 @@ CREATE TABLE `smme_status` (
 -- Table structure for table `smme_turnover`
 --
 
-CREATE TABLE `smme_turnover` (
+CREATE TABLE IF NOT EXISTS `smme_turnover` (
   `id` int(11) NOT NULL,
   `smme_id` int(11) NOT NULL,
   `turnover` decimal(13,2) DEFAULT NULL,
@@ -518,7 +518,7 @@ CREATE TABLE `smme_turnover` (
 -- Table structure for table `timesheet`
 --
 
-CREATE TABLE `timesheet` (
+CREATE TABLE IF NOT EXISTS `timesheet` (
   `id` int(11) NOT NULL,
   `date` date NOT NULL,
   `project_id` int(11) NOT NULL,
@@ -538,7 +538,7 @@ CREATE TABLE `timesheet` (
 -- Table structure for table `timesheet_activity`
 --
 
-CREATE TABLE `timesheet_activity` (
+CREATE TABLE IF NOT EXISTS `timesheet_activity` (
   `id` int(11) NOT NULL,
   `name` varchar(150) NOT NULL,
   `is_active` tinyint(1) NOT NULL DEFAULT 1,
@@ -552,7 +552,7 @@ CREATE TABLE `timesheet_activity` (
 -- Table structure for table `timesheet_companies`
 --
 
-CREATE TABLE `timesheet_companies` (
+CREATE TABLE IF NOT EXISTS `timesheet_companies` (
   `id` int(11) NOT NULL,
   `company_name` varchar(100) NOT NULL
 ) ENGINE=InnoDB DEFAULT CHARSET=latin1 COLLATE=latin1_swedish_ci;
@@ -563,7 +563,7 @@ CREATE TABLE `timesheet_companies` (
 -- Table structure for table `timesheet_company_status`
 --
 
-CREATE TABLE `timesheet_company_status` (
+CREATE TABLE IF NOT EXISTS `timesheet_company_status` (
   `id` int(11) NOT NULL,
   `status` varchar(50) NOT NULL
 ) ENGINE=InnoDB DEFAULT CHARSET=latin1 COLLATE=latin1_swedish_ci;
@@ -574,7 +574,7 @@ CREATE TABLE `timesheet_company_status` (
 -- Table structure for table `timesheet_disbursement`
 --
 
-CREATE TABLE `timesheet_disbursement` (
+CREATE TABLE IF NOT EXISTS `timesheet_disbursement` (
   `id` int(11) NOT NULL,
   `user_id` int(11) NOT NULL,
   `item_name` varchar(100) DEFAULT NULL,
@@ -589,7 +589,7 @@ CREATE TABLE `timesheet_disbursement` (
 -- Table structure for table `timesheet_project`
 --
 
-CREATE TABLE `timesheet_project` (
+CREATE TABLE IF NOT EXISTS `timesheet_project` (
   `id` int(11) NOT NULL,
   `project_name` varchar(50) NOT NULL
 ) ENGINE=InnoDB DEFAULT CHARSET=latin1 COLLATE=latin1_swedish_ci;
@@ -600,7 +600,7 @@ CREATE TABLE `timesheet_project` (
 -- Table structure for table `timesheet_project_companies`
 --
 
-CREATE TABLE `timesheet_project_companies` (
+CREATE TABLE IF NOT EXISTS `timesheet_project_companies` (
   `id` int(11) NOT NULL,
   `project_id` int(11) NOT NULL,
   `company_id` int(11) NOT NULL,
@@ -613,7 +613,7 @@ CREATE TABLE `timesheet_project_companies` (
 -- Table structure for table `timesheet_work_type`
 --
 
-CREATE TABLE `timesheet_work_type` (
+CREATE TABLE IF NOT EXISTS `timesheet_work_type` (
   `id` int(11) NOT NULL,
   `name` varchar(150) NOT NULL,
   `is_active` tinyint(1) NOT NULL DEFAULT 1,
@@ -627,7 +627,7 @@ CREATE TABLE `timesheet_work_type` (
 -- Table structure for table `training_event`
 --
 
-CREATE TABLE `training_event` (
+CREATE TABLE IF NOT EXISTS `training_event` (
   `id` int(11) NOT NULL,
   `programme_course_id` int(11) NOT NULL,
   `status_id` int(11) NOT NULL,
@@ -644,7 +644,7 @@ CREATE TABLE `training_event` (
 -- Table structure for table `training_event_attendance`
 --
 
-CREATE TABLE `training_event_attendance` (
+CREATE TABLE IF NOT EXISTS `training_event_attendance` (
   `id` int(11) NOT NULL,
   `event_id` int(11) NOT NULL,
   `smme_id` int(11) NOT NULL,
@@ -662,7 +662,7 @@ CREATE TABLE `training_event_attendance` (
 -- Table structure for table `training_event_invitations`
 --
 
-CREATE TABLE `training_event_invitations` (
+CREATE TABLE IF NOT EXISTS `training_event_invitations` (
   `id` int(11) NOT NULL,
   `training_event_id` int(11) NOT NULL,
   `smme_id` int(11) NOT NULL,
@@ -679,7 +679,7 @@ CREATE TABLE `training_event_invitations` (
 -- Table structure for table `training_event_status`
 --
 
-CREATE TABLE `training_event_status` (
+CREATE TABLE IF NOT EXISTS `training_event_status` (
   `ID` int(11) NOT NULL,
   `status_date` date NOT NULL DEFAULT current_timestamp(),
   `status_name` varchar(40) NOT NULL
@@ -691,7 +691,7 @@ CREATE TABLE `training_event_status` (
 -- Table structure for table `training_institude`
 --
 
-CREATE TABLE `training_institude` (
+CREATE TABLE IF NOT EXISTS `training_institude` (
   `id` int(11) NOT NULL,
   `name` varchar(255) NOT NULL,
   `address` varchar(255) NOT NULL,
@@ -706,7 +706,7 @@ CREATE TABLE `training_institude` (
 -- Table structure for table `training_venue`
 --
 
-CREATE TABLE `training_venue` (
+CREATE TABLE IF NOT EXISTS `training_venue` (
   `id` int(11) NOT NULL,
   `venue_name` varchar(100) NOT NULL,
   `address` varchar(100) NOT NULL,
@@ -720,7 +720,7 @@ CREATE TABLE `training_venue` (
 -- Table structure for table `user`
 --
 
-CREATE TABLE `user` (
+CREATE TABLE IF NOT EXISTS `user` (
   `id` int(5) NOT NULL,
   `first_name` varchar(50) NOT NULL,
   `last_name` varchar(50) DEFAULT NULL,
@@ -745,7 +745,7 @@ CREATE TABLE `user` (
 -- Table structure for table `assessment`
 --
 
-CREATE TABLE `assessment` (
+CREATE TABLE IF NOT EXISTS `assessment` (
   `id` int(11) NOT NULL PRIMARY KEY,
   `smme` int(11) NOT NULL,
   `programme` int(11) NOT NULL,
@@ -763,11 +763,11 @@ CREATE TABLE `assessment` (
 -- Table structure for table `related_assessment`
 --
 -- THIS IS HOW I'VE IMPLEMENTED IT NOW BECAUSE I ASSUME AN ASSESSMENT CAN BE RELATED TO MULTIPLE ASSESSMENTS
-CREATE TABLE `related_assessments` (
+CREATE TABLE IF NOT EXISTS `related_assessments` (
   `assessment_id` int(11) NOT NULL,
   `related_assessment` int(11) NOT NULL,
 
-  PRIMARY KEY (`id`, `related_assessment`),
+  PRIMARY KEY (`assessment_id`, `related_assessment`),
   CONSTRAINT fk_assessment_relation FOREIGN KEY (`assessment_id`) REFERENCES assessment(id),
   CONSTRAINT fk_related_assessment FOREIGN KEY (`related_assessment`) REFERENCES assessment(id),
 
@@ -779,7 +779,7 @@ CREATE TABLE `related_assessments` (
 --
 -- Table structure for table `assessment_bdsp_participant`
 --
-CREATE TABLE `assessment_bdsp_participant` (
+CREATE TABLE IF NOT EXISTS `assessment_bdsp_participant` (
   `id` int(11) NOT NULL PRIMARY KEY,
   `bdsp_emp` int(11) NOT NULL,
   `assessment_id` int(11) NOT NULL,
@@ -793,7 +793,7 @@ CREATE TABLE `assessment_bdsp_participant` (
 --
 -- Table structure for table `assessment_smme_participant`
 --
-CREATE TABLE `assessment_smme_participant` (
+CREATE TABLE IF NOT EXISTS `assessment_smme_participant` (
   `id` int(11) NOT NULL PRIMARY KEY,
   `smme_emp` int(11) NOT NULL,
   `assessment_id` int(11) NOT NULL,
@@ -807,7 +807,7 @@ CREATE TABLE `assessment_smme_participant` (
 --
 -- Table structure for table `assessment_generic_participant`
 --
-CREATE TABLE `assessment_generic_participant` (
+CREATE TABLE IF NOT EXISTS `assessment_generic_participant` (
   `id` int(11) NOT NULL PRIMARY KEY,
   `assessment_id` int(11) NOT NULL,
   `full_name` varchar(50) NOT NULL,
@@ -820,7 +820,7 @@ CREATE TABLE `assessment_generic_participant` (
 --
 -- Table structure for table `assessment_type`
 --
-CREATE TABLE `assessment_type` (
+CREATE TABLE IF NOT EXISTS `assessment_type` (
   `id` int(11) NOT NULL PRIMARY KEY,
   `event_type` varchar(50) NOT NULL,
   `type_description` varchar(300) NOT NULL,
@@ -831,7 +831,7 @@ CREATE TABLE `assessment_type` (
 --
 -- Table structure for table `assessment_type`
 --
-CREATE TABLE `assessment_category` (
+CREATE TABLE IF NOT EXISTS `assessment_category` (
   `id` int(11) NOT NULL PRIMARY KEY,
   `category` varchar(50) NOT NULL,
   `parent_id` int(11) DEFAULT NULL,
@@ -842,7 +842,7 @@ CREATE TABLE `assessment_category` (
 --
 -- Table structure for table `business_assessment`
 --
-CREATE TABLE `business_assessment` (
+CREATE TABLE IF NOT EXISTS `business_assessment` (
   `id` int(11) NOT NULL PRIMARY KEY,
   `smme` int(11) NOT NULL,
   `assessment_event` int(11) NOT NULL,
@@ -860,7 +860,7 @@ CREATE TABLE `business_assessment` (
 --
 -- Table structure for table `assessment_outcome`
 --
-CREATE TABLE `assessment_outcome` (
+CREATE TABLE IF NOT EXISTS `assessment_outcome` (
   `id` int(11) NOT NULL PRIMARY KEY,
   `smme` int(11) NOT NULL,
   `assessment_event` int(11) NOT NULL,
@@ -880,7 +880,7 @@ CREATE TABLE `assessment_outcome` (
 --
 -- Table structure for table `assessment_gap`
 --
-CREATE TABLE `assessment_gap` (
+CREATE TABLE IF NOT EXISTS `assessment_gap` (
   `id` int(11) NOT NULL PRIMARY KEY,
   `outcome` int(11) NOT NULL,
   `gap_name` varchar(50) NOT NULL,
@@ -894,7 +894,7 @@ CREATE TABLE `assessment_gap` (
 --
 -- Table structure for table `assessment_gap`
 --
-CREATE TABLE `assessment_gap_solution` (
+CREATE TABLE IF NOT EXISTS `assessment_gap_solution` (
   `id` int(11) NOT NULL PRIMARY KEY,
   `outcome` int(11) NOT NULL,
   `assessment_gap` int(11) NOT NULL,
@@ -920,315 +920,315 @@ CREATE TABLE `assessment_gap_solution` (
 -- Indexes for table `address`
 --
 ALTER TABLE `address`
-  ADD PRIMARY KEY (`smme_id`);
+  ADD PRIMARY KEY IF NOT EXISTS (`smme_id`);
 
 --
 -- Indexes for table `bank`
 --
 ALTER TABLE `bank`
-  ADD PRIMARY KEY (`id`);
+  ADD PRIMARY KEY IF NOT EXISTS (`id`);
 
 --
 -- Indexes for table `bdsp`
 --
 ALTER TABLE `bdsp`
-  ADD PRIMARY KEY (`id`),
-  ADD UNIQUE KEY `bdsp_name` (`bdsp_name`);
+  ADD PRIMARY KEY IF NOT EXISTS (`id`),
+  ADD UNIQUE KEY IF NOT EXISTS `bdsp_name` (`bdsp_name`);
 
 --
 -- Indexes for table `bdsp_appointment`
 --
 ALTER TABLE `bdsp_appointment`
-  ADD PRIMARY KEY (`id`),
-  ADD KEY `bdsp_id` (`bdsp_id`),
-  ADD KEY `programme_id` (`programme_id`);
+  ADD PRIMARY KEY IF NOT EXISTS (`id`),
+  ADD KEY IF NOT EXISTS `bdsp_id` (`bdsp_id`),
+  ADD KEY IF NOT EXISTS `programme_id` (`programme_id`);
 
 --
 -- Indexes for table `bdsp_emp`
 --
 ALTER TABLE `bdsp_emp`
-  ADD PRIMARY KEY (`id`),
-  ADD KEY `COMPANY_NAME` (`company`);
+  ADD PRIMARY KEY IF NOT EXISTS (`id`),
+  ADD KEY IF NOT EXISTS `COMPANY_NAME` (`company`);
 
 --
 -- Indexes for table `client`
 --
 ALTER TABLE `client`
-  ADD PRIMARY KEY (`id`),
-  ADD UNIQUE KEY `email` (`email`),
-  ADD UNIQUE KEY `retainer_fee` (`retainer_fee`);
+  ADD PRIMARY KEY IF NOT EXISTS (`id`),
+  ADD UNIQUE KEY IF NOT EXISTS `email` (`email`),
+  ADD UNIQUE KEY IF NOT EXISTS `retainer_fee` (`retainer_fee`);
 
 --
 -- Indexes for table `company_compliance`
 --
 ALTER TABLE `company_compliance`
-  ADD PRIMARY KEY (`id`);
+  ADD PRIMARY KEY IF NOT EXISTS (`id`);
 
 --
 -- Indexes for table `compliance_status`
 --
 ALTER TABLE `compliance_status`
-  ADD PRIMARY KEY (`id`);
+  ADD PRIMARY KEY IF NOT EXISTS (`id`);
 
 --
 -- Indexes for table `compliance_type`
 --
 ALTER TABLE `compliance_type`
-  ADD PRIMARY KEY (`id`);
+  ADD PRIMARY KEY IF NOT EXISTS (`id`);
 
 --
 -- Indexes for table `course`
 --
 ALTER TABLE `course`
-  ADD PRIMARY KEY (`id`),
-  ADD KEY `training_Institute_ID` (`training_institute_id`);
+  ADD PRIMARY KEY IF NOT EXISTS (`id`),
+  ADD KEY IF NOT EXISTS `training_Institute_ID` (`training_institute_id`);
 
 --
 -- Indexes for table `documents`
 --
 ALTER TABLE `documents`
-  ADD PRIMARY KEY (`id`);
+  ADD PRIMARY KEY IF NOT EXISTS (`id`);
 
 --
 -- Indexes for table `generic_company`
 --
 ALTER TABLE `generic_company`
-  ADD PRIMARY KEY (`id`);
+  ADD PRIMARY KEY IF NOT EXISTS (`id`);
 
 --
 -- Indexes for table `migrations`
 --
 ALTER TABLE `migrations`
-  ADD PRIMARY KEY (`id`);
+  ADD PRIMARY KEY IF NOT EXISTS (`id`);
 
 --
 -- Indexes for table `programme`
 --
 ALTER TABLE `programme`
-  ADD PRIMARY KEY (`id`),
-  ADD KEY `programme_type` (`programme_type`),
-  ADD KEY `generic_company_id` (`generic_company_id`);
+  ADD PRIMARY KEY IF NOT EXISTS (`id`),
+  ADD KEY IF NOT EXISTS `programme_type` (`programme_type`),
+  ADD KEY IF NOT EXISTS `generic_company_id` (`generic_company_id`);
 
 --
 -- Indexes for table `programme_course`
 --
 ALTER TABLE `programme_course`
-  ADD PRIMARY KEY (`id`),
-  ADD KEY `programme_id` (`programme_id`),
-  ADD KEY `course_id` (`course_id`),
-  ADD KEY `status` (`status`);
+  ADD PRIMARY KEY IF NOT EXISTS (`id`),
+  ADD KEY IF NOT EXISTS `programme_id` (`programme_id`),
+  ADD KEY IF NOT EXISTS `course_id` (`course_id`),
+  ADD KEY IF NOT EXISTS `status` (`status`);
 
 --
 -- Indexes for table `programme_course_status`
 --
 ALTER TABLE `programme_course_status`
-  ADD PRIMARY KEY (`ID`);
+  ADD PRIMARY KEY IF NOT EXISTS (`ID`);
 
 --
 -- Indexes for table `programme_documents`
 --
 ALTER TABLE `programme_documents`
-  ADD PRIMARY KEY (`id`),
-  ADD KEY `idx_category` (`category`),
-  ADD KEY `idx_uploaded_at` (`uploaded_at`),
-  ADD KEY `programme_document_fk1` (`programme_id`);
+  ADD PRIMARY KEY IF NOT EXISTS (`id`),
+  ADD KEY IF NOT EXISTS `idx_category` (`category`),
+  ADD KEY IF NOT EXISTS `idx_uploaded_at` (`uploaded_at`),
+  ADD KEY IF NOT EXISTS `programme_document_fk1` (`programme_id`);
 
 --
 -- Indexes for table `programme_type`
 --
 ALTER TABLE `programme_type`
-  ADD PRIMARY KEY (`id`),
-  ADD UNIQUE KEY `Programme Type Name` (`type_name`);
+  ADD PRIMARY KEY IF NOT EXISTS (`id`),
+  ADD UNIQUE KEY IF NOT EXISTS`Programme Type Name` (`type_name`);
 
 --
 -- Indexes for table `raw_service_providers`
 --
 ALTER TABLE `raw_service_providers`
-  ADD PRIMARY KEY (`ID`);
+  ADD PRIMARY KEY IF NOT EXISTS (`ID`);
 
 --
 -- Indexes for table `service_provider`
 --
 ALTER TABLE `service_provider`
-  ADD PRIMARY KEY (`id`);
+  ADD PRIMARY KEY IF NOT EXISTS (`id`);
 
 --
 -- Indexes for table `service_provider_ratings`
 --
 ALTER TABLE `service_provider_ratings`
-  ADD PRIMARY KEY (`id`),
-  ADD KEY `idx_service_provider_ratings_provider` (`service_provider_id`);
+  ADD PRIMARY KEY IF NOT EXISTS (`id`),
+  ADD KEY IF NOT EXISTS `idx_service_provider_ratings_provider` (`service_provider_id`);
 
 --
 -- Indexes for table `service_provider_role`
 --
 ALTER TABLE `service_provider_role`
-  ADD PRIMARY KEY (`id`),
-  ADD KEY `service_provider_id` (`service_provider_id`),
-  ADD KEY `service_type_id` (`service_type_id`);
+  ADD PRIMARY KEY IF NOT EXISTS (`id`),
+  ADD KEY IF NOT EXISTS `service_provider_id` (`service_provider_id`),
+  ADD KEY IF NOT EXISTS `service_type_id` (`service_type_id`);
 
 --
 -- Indexes for table `service_type`
 --
 ALTER TABLE `service_type`
-  ADD PRIMARY KEY (`id`);
+  ADD PRIMARY KEY IF NOT EXISTS (`id`);
 
 --
 -- Indexes for table `smme`
 --
 ALTER TABLE `smme`
-  ADD PRIMARY KEY (`id`),
-  ADD UNIQUE KEY `smme_name` (`smme_name`);
+  ADD PRIMARY KEY IF NOT EXISTS (`id`),
+  ADD UNIQUE KEY IF NOT EXISTS`smme_name` (`smme_name`);
 
 --
 -- Indexes for table `smme_appointment`
 --
 ALTER TABLE `smme_appointment`
-  ADD PRIMARY KEY (`id`),
-  ADD KEY `smme_id` (`smme_id`),
-  ADD KEY `programme_id` (`programme_id`),
-  ADD KEY `status` (`status`);
+  ADD PRIMARY KEY IF NOT EXISTS (`id`),
+  ADD KEY IF NOT EXISTS `smme_id` (`smme_id`),
+  ADD KEY IF NOT EXISTS `programme_id` (`programme_id`),
+  ADD KEY IF NOT EXISTS `status` (`status`);
 
 --
 -- Indexes for table `smme_contacts`
 --
 ALTER TABLE `smme_contacts`
-  ADD PRIMARY KEY (`id`),
-  ADD KEY `smme_contacts_fk1` (`smme_id`);
+  ADD PRIMARY KEY IF NOT EXISTS (`id`),
+  ADD KEY IF NOT EXISTS `smme_contacts_fk1` (`smme_id`);
 
 --
 -- Indexes for table `smme_emp`
 --
 ALTER TABLE `smme_emp`
-  ADD PRIMARY KEY (`id`);
+  ADD PRIMARY KEY IF NOT EXISTS (`id`);
 
 --
 -- Indexes for table `smme_employee_stats`
 --
 ALTER TABLE `smme_employee_stats`
-  ADD PRIMARY KEY (`id`),
-  ADD KEY `smme_employee_stats_fk1` (`smme_id`);
+  ADD PRIMARY KEY IF NOT EXISTS (`id`),
+  ADD KEY IF NOT EXISTS `smme_employee_stats_fk1` (`smme_id`);
 
 --
 -- Indexes for table `smme_status`
 --
 ALTER TABLE `smme_status`
-  ADD PRIMARY KEY (`ID`);
+  ADD PRIMARY KEY IF NOT EXISTS (`ID`);
 
 --
 -- Indexes for table `smme_turnover`
 --
 ALTER TABLE `smme_turnover`
-  ADD PRIMARY KEY (`id`),
-  ADD KEY `smme_turnover_fk1` (`smme_id`);
+  ADD PRIMARY KEY IF NOT EXISTS (`id`),
+  ADD KEY IF NOT EXISTS `smme_turnover_fk1` (`smme_id`);
 
 --
 -- Indexes for table `timesheet`
 --
 ALTER TABLE `timesheet`
-  ADD PRIMARY KEY (`id`),
-  ADD KEY `timesheet_project_fk1` (`project_id`),
-  ADD KEY `timesheet_project_fk2` (`company_id`),
-  ADD KEY `idx_timesheet_activity` (`activity_id`),
-  ADD KEY `idx_timesheet_work_type` (`work_type_id`);
+  ADD PRIMARY KEY IF NOT EXISTS (`id`),
+  ADD KEY IF NOT EXISTS `timesheet_project_fk1` (`project_id`),
+  ADD KEY IF NOT EXISTS `timesheet_project_fk2` (`company_id`),
+  ADD KEY IF NOT EXISTS `idx_timesheet_activity` (`activity_id`),
+  ADD KEY IF NOT EXISTS `idx_timesheet_work_type` (`work_type_id`);
 
 --
 -- Indexes for table `timesheet_activity`
 --
 ALTER TABLE `timesheet_activity`
-  ADD PRIMARY KEY (`id`),
-  ADD UNIQUE KEY `uq_timesheet_activity_name` (`name`);
+  ADD PRIMARY KEY IF NOT EXISTS (`id`),
+  ADD UNIQUE KEY IF NOT EXISTS`uq_timesheet_activity_name` (`name`);
 
 --
 -- Indexes for table `timesheet_companies`
 --
 ALTER TABLE `timesheet_companies`
-  ADD PRIMARY KEY (`id`);
+  ADD PRIMARY KEY IF NOT EXISTS (`id`);
 
 --
 -- Indexes for table `timesheet_company_status`
 --
 ALTER TABLE `timesheet_company_status`
-  ADD PRIMARY KEY (`id`);
+  ADD PRIMARY KEY IF NOT EXISTS (`id`);
 
 --
 -- Indexes for table `timesheet_disbursement`
 --
 ALTER TABLE `timesheet_disbursement`
-  ADD PRIMARY KEY (`id`);
+  ADD PRIMARY KEY IF NOT EXISTS (`id`);
 
 --
 -- Indexes for table `timesheet_project`
 --
 ALTER TABLE `timesheet_project`
-  ADD PRIMARY KEY (`id`);
+  ADD PRIMARY KEY IF NOT EXISTS (`id`);
 
 --
 -- Indexes for table `timesheet_project_companies`
 --
 ALTER TABLE `timesheet_project_companies`
-  ADD PRIMARY KEY (`id`),
-  ADD KEY `project_id` (`project_id`),
-  ADD KEY `timesheet_project_companies_ibfk_3` (`status`),
-  ADD KEY `timesheet_project_companies_ibfk_2` (`company_id`);
+  ADD PRIMARY KEY IF NOT EXISTS (`id`),
+  ADD KEY IF NOT EXISTS `project_id` (`project_id`),
+  ADD KEY IF NOT EXISTS `timesheet_project_companies_ibfk_3` (`status`),
+  ADD KEY IF NOT EXISTS `timesheet_project_companies_ibfk_2` (`company_id`);
 
 --
 -- Indexes for table `timesheet_work_type`
 --
 ALTER TABLE `timesheet_work_type`
-  ADD PRIMARY KEY (`id`),
-  ADD UNIQUE KEY `uq_timesheet_work_type_name` (`name`);
+  ADD PRIMARY KEY IF NOT EXISTS (`id`),
+  ADD UNIQUE KEY IF NOT EXISTS`uq_timesheet_work_type_name` (`name`);
 
 --
 -- Indexes for table `training_event`
 --
 ALTER TABLE `training_event`
-  ADD PRIMARY KEY (`id`),
-  ADD KEY `programme_course_id` (`programme_course_id`),
-  ADD KEY `service_provider_id` (`service_provider_id`),
-  ADD KEY `status_id` (`status_id`),
-  ADD KEY `venue_id` (`venue_id`);
+  ADD PRIMARY KEY IF NOT EXISTS (`id`),
+  ADD KEY IF NOT EXISTS `programme_course_id` (`programme_course_id`),
+  ADD KEY IF NOT EXISTS `service_provider_id` (`service_provider_id`),
+  ADD KEY IF NOT EXISTS `status_id` (`status_id`),
+  ADD KEY IF NOT EXISTS `venue_id` (`venue_id`);
 
 --
 -- Indexes for table `training_event_attendance`
 --
 ALTER TABLE `training_event_attendance`
-  ADD PRIMARY KEY (`id`) USING BTREE,
-  ADD KEY `smme_id` (`smme_id`),
-  ADD KEY `training_event_attendance_ibfk_2` (`event_id`);
+  ADD PRIMARY KEY IF NOT EXISTS (`id`) USING BTREE,
+  ADD KEY IF NOT EXISTS `smme_id` (`smme_id`),
+  ADD KEY IF NOT EXISTS `training_event_attendance_ibfk_2` (`event_id`);
 
 --
 -- Indexes for table `training_event_invitations`
 --
 ALTER TABLE `training_event_invitations`
-  ADD PRIMARY KEY (`id`),
-  ADD UNIQUE KEY `unique_invitation` (`training_event_id`,`smme_id`),
-  ADD KEY `smme_id` (`smme_id`);
+  ADD PRIMARY KEY IF NOT EXISTS (`id`),
+  ADD UNIQUE KEY IF NOT EXISTS`unique_invitation` (`training_event_id`,`smme_id`),
+  ADD KEY IF NOT EXISTS `smme_id` (`smme_id`);
 
 --
 -- Indexes for table `training_event_status`
 --
 ALTER TABLE `training_event_status`
-  ADD PRIMARY KEY (`ID`);
+  ADD PRIMARY KEY IF NOT EXISTS (`ID`);
 
 --
 -- Indexes for table `training_institude`
 --
 ALTER TABLE `training_institude`
-  ADD PRIMARY KEY (`id`);
+  ADD PRIMARY KEY IF NOT EXISTS (`id`);
 
 --
 -- Indexes for table `training_venue`
 --
 ALTER TABLE `training_venue`
-  ADD PRIMARY KEY (`id`);
+  ADD PRIMARY KEY IF NOT EXISTS (`id`);
 
 --
 -- Indexes for table `user`
 --
 ALTER TABLE `user`
-  ADD PRIMARY KEY (`id`),
-  ADD UNIQUE KEY `email` (`email`);
+  ADD PRIMARY KEY IF NOT EXISTS (`id`),
+  ADD UNIQUE KEY IF NOT EXISTS`email` (`email`);
 
 --
 -- AUTO_INCREMENT for dumped tables
@@ -1506,111 +1506,111 @@ ALTER TABLE `user`
 -- Constraints for table `address`
 --
 ALTER TABLE `address`
-  ADD CONSTRAINT `address_ibfk_1` FOREIGN KEY (`smme_id`) REFERENCES `smme` (`id`) ON DELETE CASCADE ON UPDATE CASCADE;
+  ADD CONSTRAINT `address_ibfk_1` FOREIGN KEY IF NOT EXISTS  (`smme_id`) REFERENCES `smme` (`id`) ON DELETE CASCADE ON UPDATE CASCADE;
 
 --
 -- Constraints for table `bdsp_appointment`
 --
 ALTER TABLE `bdsp_appointment`
-  ADD CONSTRAINT `bdsp_appointment_ibfk_1` FOREIGN KEY (`bdsp_id`) REFERENCES `bdsp` (`id`),
-  ADD CONSTRAINT `bdsp_appointment_ibfk_2` FOREIGN KEY (`programme_id`) REFERENCES `programme` (`id`);
+  ADD CONSTRAINT `bdsp_appointment_ibfk_1` FOREIGN KEY IF NOT EXISTS (`bdsp_id`) REFERENCES `bdsp` (`id`),
+  ADD CONSTRAINT `bdsp_appointment_ibfk_2` FOREIGN KEY IF NOT EXISTS (`programme_id`) REFERENCES `programme` (`id`);
 
 --
 -- Constraints for table `bdsp_emp`
 --
 ALTER TABLE `bdsp_emp`
-  ADD CONSTRAINT `bdsp_emp_ibfk_1` FOREIGN KEY (`company`) REFERENCES `bdsp` (`id`);
+  ADD CONSTRAINT `bdsp_emp_ibfk_1` FOREIGN KEY IF NOT EXISTS (`company`) REFERENCES `bdsp` (`id`);
 
 --
 -- Constraints for table `programme`
 --
 ALTER TABLE `programme`
-  ADD CONSTRAINT `programme_ibfk_1` FOREIGN KEY (`programme_type`) REFERENCES `programme_type` (`id`),
-  ADD CONSTRAINT `programme_ibfk_2` FOREIGN KEY (`generic_company_id`) REFERENCES `generic_company` (`id`);
+  ADD CONSTRAINT `programme_ibfk_1` FOREIGN KEY IF NOT EXISTS (`programme_type`) REFERENCES `programme_type` (`id`),
+  ADD CONSTRAINT `programme_ibfk_2` FOREIGN KEY IF NOT EXISTS (`generic_company_id`) REFERENCES `generic_company` (`id`);
 
 --
 -- Constraints for table `programme_course`
 --
 ALTER TABLE `programme_course`
-  ADD CONSTRAINT `programme_course_ibfk_1` FOREIGN KEY (`programme_id`) REFERENCES `programme` (`id`),
-  ADD CONSTRAINT `programme_course_ibfk_2` FOREIGN KEY (`course_id`) REFERENCES `course` (`id`),
-  ADD CONSTRAINT `programme_course_ibfk_3` FOREIGN KEY (`status`) REFERENCES `programme_course_status` (`ID`);
+  ADD CONSTRAINT `programme_course_ibfk_1` FOREIGN KEY IF NOT EXISTS (`programme_id`) REFERENCES `programme` (`id`),
+  ADD CONSTRAINT `programme_course_ibfk_2` FOREIGN KEY IF NOT EXISTS (`course_id`) REFERENCES `course` (`id`),
+  ADD CONSTRAINT `programme_course_ibfk_3` FOREIGN KEY IF NOT EXISTS (`status`) REFERENCES `programme_course_status` (`ID`);
 
 --
 -- Constraints for table `programme_documents`
 --
 ALTER TABLE `programme_documents`
-  ADD CONSTRAINT `programme_document_fk1` FOREIGN KEY (`programme_id`) REFERENCES `programme` (`id`) ON DELETE CASCADE ON UPDATE CASCADE;
+  ADD CONSTRAINT `programme_document_fk1` FOREIGN KEY IF NOT EXISTS (`programme_id`) REFERENCES `programme` (`id`) ON DELETE CASCADE ON UPDATE CASCADE;
 
 --
 -- Constraints for table `service_provider_ratings`
 --
 ALTER TABLE `service_provider_ratings`
-  ADD CONSTRAINT `fk_service_provider_ratings_provider` FOREIGN KEY (`service_provider_id`) REFERENCES `raw_service_providers` (`ID`) ON DELETE CASCADE;
+  ADD CONSTRAINT `fk_service_provider_ratings_provider` FOREIGN KEY IF NOT EXISTS (`service_provider_id`) REFERENCES `raw_service_providers` (`ID`) ON DELETE CASCADE;
 
 --
 -- Constraints for table `service_provider_role`
 --
 ALTER TABLE `service_provider_role`
-  ADD CONSTRAINT `service_provider_role_ibfk_1` FOREIGN KEY (`service_provider_id`) REFERENCES `service_provider` (`id`) ON DELETE CASCADE ON UPDATE CASCADE,
-  ADD CONSTRAINT `service_provider_role_ibfk_2` FOREIGN KEY (`service_type_id`) REFERENCES `service_type` (`id`);
+  ADD CONSTRAINT `service_provider_role_ibfk_1` FOREIGN KEY IF NOT EXISTS (`service_provider_id`) REFERENCES `service_provider` (`id`) ON DELETE CASCADE ON UPDATE CASCADE,
+  ADD CONSTRAINT `service_provider_role_ibfk_2` FOREIGN KEY IF NOT EXISTS (`service_type_id`) REFERENCES `service_type` (`id`);
 
 --
 -- Constraints for table `smme_appointment`
 --
 ALTER TABLE `smme_appointment`
-  ADD CONSTRAINT `smme_appointment_ibfk_1` FOREIGN KEY (`smme_id`) REFERENCES `smme` (`id`),
-  ADD CONSTRAINT `smme_appointment_ibfk_2` FOREIGN KEY (`programme_id`) REFERENCES `programme` (`id`),
-  ADD CONSTRAINT `smme_appointment_ibfk_3` FOREIGN KEY (`status`) REFERENCES `smme_status` (`ID`);
+  ADD CONSTRAINT `smme_appointment_ibfk_1` FOREIGN KEY IF NOT EXISTS (`smme_id`) REFERENCES `smme` (`id`),
+  ADD CONSTRAINT `smme_appointment_ibfk_2` FOREIGN KEY IF NOT EXISTS (`programme_id`) REFERENCES `programme` (`id`),
+  ADD CONSTRAINT `smme_appointment_ibfk_3` FOREIGN KEY IF NOT EXISTS (`status`) REFERENCES `smme_status` (`ID`);
 
 --
 -- Constraints for table `smme_contacts`
 --
 ALTER TABLE `smme_contacts`
-  ADD CONSTRAINT `smme_contacts_fk1` FOREIGN KEY (`smme_id`) REFERENCES `smme` (`id`) ON DELETE CASCADE;
+  ADD CONSTRAINT `smme_contacts_fk1` FOREIGN KEY IF NOT EXISTS (`smme_id`) REFERENCES `smme` (`id`) ON DELETE CASCADE;
 
 --
 -- Constraints for table `smme_employee_stats`
 --
 ALTER TABLE `smme_employee_stats`
-  ADD CONSTRAINT `smme_employee_stats_fk1` FOREIGN KEY (`smme_id`) REFERENCES `smme` (`id`) ON DELETE CASCADE;
+  ADD CONSTRAINT `smme_employee_stats_fk1` FOREIGN KEY IF NOT EXISTS (`smme_id`) REFERENCES `smme` (`id`) ON DELETE CASCADE;
 
 --
 -- Constraints for table `smme_turnover`
 --
 ALTER TABLE `smme_turnover`
-  ADD CONSTRAINT `smme_turnover_fk1` FOREIGN KEY (`smme_id`) REFERENCES `smme` (`id`) ON DELETE CASCADE;
+  ADD CONSTRAINT `smme_turnover_fk1` FOREIGN KEY IF NOT EXISTS (`smme_id`) REFERENCES `smme` (`id`) ON DELETE CASCADE;
 
 --
 -- Constraints for table `timesheet`
 --
 ALTER TABLE `timesheet`
-  ADD CONSTRAINT `fk_timesheet_activity` FOREIGN KEY (`activity_id`) REFERENCES `timesheet_activity` (`id`),
-  ADD CONSTRAINT `fk_timesheet_work_type` FOREIGN KEY (`work_type_id`) REFERENCES `timesheet_work_type` (`id`),
-  ADD CONSTRAINT `timesheet_project_fk1` FOREIGN KEY (`project_id`) REFERENCES `timesheet_project` (`id`);
+  ADD CONSTRAINT `fk_timesheet_activity` FOREIGN KEY IF NOT EXISTS (`activity_id`) REFERENCES `timesheet_activity` (`id`),
+  ADD CONSTRAINT `fk_timesheet_work_type` FOREIGN KEY IF NOT EXISTS (`work_type_id`) REFERENCES `timesheet_work_type` (`id`),
+  ADD CONSTRAINT `timesheet_project_fk1` FOREIGN KEY IF NOT EXISTS (`project_id`) REFERENCES `timesheet_project` (`id`);
 
 --
 -- Constraints for table `training_event`
 --
 ALTER TABLE `training_event`
-  ADD CONSTRAINT `training_event_ibfk_1` FOREIGN KEY (`programme_course_id`) REFERENCES `programme_course` (`id`),
-  ADD CONSTRAINT `training_event_ibfk_2` FOREIGN KEY (`service_provider_id`) REFERENCES `service_provider` (`id`),
-  ADD CONSTRAINT `training_event_ibfk_3` FOREIGN KEY (`status_id`) REFERENCES `training_event_status` (`ID`),
-  ADD CONSTRAINT `training_event_ibfk_4` FOREIGN KEY (`venue_id`) REFERENCES `training_venue` (`id`);
+  ADD CONSTRAINT `training_event_ibfk_1` FOREIGN KEY IF NOT EXISTS (`programme_course_id`) REFERENCES `programme_course` (`id`),
+  ADD CONSTRAINT `training_event_ibfk_2` FOREIGN KEY IF NOT EXISTS (`service_provider_id`) REFERENCES `service_provider` (`id`),
+  ADD CONSTRAINT `training_event_ibfk_3` FOREIGN KEY IF NOT EXISTS (`status_id`) REFERENCES `training_event_status` (`ID`),
+  ADD CONSTRAINT `training_event_ibfk_4` FOREIGN KEY IF NOT EXISTS (`venue_id`) REFERENCES `training_venue` (`id`);
 
 --
 -- Constraints for table `training_event_attendance`
 --
 ALTER TABLE `training_event_attendance`
-  ADD CONSTRAINT `training_event_attendance_ibfk_1` FOREIGN KEY (`smme_id`) REFERENCES `smme` (`id`) ON DELETE CASCADE,
-  ADD CONSTRAINT `training_event_attendance_ibfk_2` FOREIGN KEY (`event_id`) REFERENCES `training_event` (`id`) ON DELETE CASCADE;
+  ADD CONSTRAINT `training_event_attendance_ibfk_1` FOREIGN KEY IF NOT EXISTS (`smme_id`) REFERENCES `smme` (`id`) ON DELETE CASCADE,
+  ADD CONSTRAINT `training_event_attendance_ibfk_2` FOREIGN KEY IF NOT EXISTS (`event_id`) REFERENCES `training_event` (`id`) ON DELETE CASCADE;
 
 --
 -- Constraints for table `training_event_invitations`
 --
 ALTER TABLE `training_event_invitations`
-  ADD CONSTRAINT `training_event_invitations_ibfk_1` FOREIGN KEY (`training_event_id`) REFERENCES `training_event` (`id`) ON DELETE CASCADE,
-  ADD CONSTRAINT `training_event_invitations_ibfk_2` FOREIGN KEY (`smme_id`) REFERENCES `smme` (`id`) ON DELETE CASCADE;
+  ADD CONSTRAINT `training_event_invitations_ibfk_1` FOREIGN KEY IF NOT EXISTS (`training_event_id`) REFERENCES `training_event` (`id`) ON DELETE CASCADE,
+  ADD CONSTRAINT `training_event_invitations_ibfk_2` FOREIGN KEY IF NOT EXISTS (`smme_id`) REFERENCES `smme` (`id`) ON DELETE CASCADE;
 COMMIT;
 
 /*!40101 SET CHARACTER_SET_CLIENT=@OLD_CHARACTER_SET_CLIENT */;
