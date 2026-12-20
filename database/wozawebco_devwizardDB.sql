@@ -739,6 +739,179 @@ CREATE TABLE `user` (
   `last_login` datetime DEFAULT NULL
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb3 COLLATE=utf8mb3_general_ci;
 
+-- --------------------------------------------------------
+
+--
+-- Table structure for table `assessment`
+--
+
+CREATE TABLE `assessment` (
+  `id` int(11) NOT NULL PRIMARY KEY,
+  `smme` int(11) NOT NULL,
+  `programme` int(11) NOT NULL,
+  `assessment_date` datetime NOT NULL,
+  `status` enum ('Postponed', 'Completed', 'Scheduled', 'Cancelled', 'Requested'),
+  `scheduled_by` varchar(50),
+  `creation_date` datetime DEFAULT CURRENT_TIMESTAMP,
+
+  CONSTRAINT fk_smme_assessment FOREIGN KEY (smme) REFERENCES smme(id),
+  CONSTRAINT fk_programme_assessment FOREIGN KEY (programme) REFERENCES programme(id) 
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb3 COLLATE=utf8mb3_general_ci;
+-- --------------------------------------------------------
+
+--
+-- Table structure for table `related_assessment`
+--
+-- THIS IS HOW I'VE IMPLEMENTED IT NOW BECAUSE I ASSUME AN ASSESSMENT CAN BE RELATED TO MULTIPLE ASSESSMENTS
+CREATE TABLE `related_assessments` (
+  `assessment_id` int(11) NOT NULL,
+  `related_assessment` int(11) NOT NULL,
+
+  PRIMARY KEY (`id`, `related_assessment`),
+  CONSTRAINT fk_assessment_relation FOREIGN KEY (`assessment_id`) REFERENCES assessment(id),
+  CONSTRAINT fk_related_assessment FOREIGN KEY (`related_assessment`) REFERENCES assessment(id),
+
+  CHECK (`assessment_id` != `related_assessment`)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb3 COLLATE=utf8mb3_general_ci;
+
+-- --------------------------------------------------------
+
+--
+-- Table structure for table `assessment_bdsp_participant`
+--
+CREATE TABLE `assessment_bdsp_participant` (
+  `id` int(11) NOT NULL PRIMARY KEY,
+  `bdsp_emp` int(11) NOT NULL,
+  `assessment_id` int(11) NOT NULL,
+
+  CONSTRAINT fk_bdsp_participant FOREIGN KEY (bdsp_emp) REFERENCES bdsp_emp(id),
+  CONSTRAINT fk_assess_bdsp FOREIGN KEY (assessment_id) REFERENCES assessment(id)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb3 COLLATE=utf8mb3_general_ci;
+
+-- --------------------------------------------------------
+
+--
+-- Table structure for table `assessment_smme_participant`
+--
+CREATE TABLE `assessment_smme_participant` (
+  `id` int(11) NOT NULL PRIMARY KEY,
+  `smme_emp` int(11) NOT NULL,
+  `assessment_id` int(11) NOT NULL,
+
+  CONSTRAINT fk_smme_participant FOREIGN KEY (smme_emp) REFERENCES smme_emp(id),
+  CONSTRAINT fk_assess_smme FOREIGN KEY (assessment_id) REFERENCES assessment(id)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb3 COLLATE=utf8mb3_general_ci;
+
+-- --------------------------------------------------------
+
+--
+-- Table structure for table `assessment_generic_participant`
+--
+CREATE TABLE `assessment_generic_participant` (
+  `id` int(11) NOT NULL PRIMARY KEY,
+  `assessment_id` int(11) NOT NULL,
+  `full_name` varchar(50) NOT NULL,
+  `role` varchar(50) NOT NULL,
+
+  CONSTRAINT fk_assess_generic FOREIGN KEY (assessment_id) REFERENCES assessment(id)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb3 COLLATE=utf8mb3_general_ci;
+-- --------------------------------------------------------
+
+--
+-- Table structure for table `assessment_type`
+--
+CREATE TABLE `assessment_type` (
+  `id` int(11) NOT NULL PRIMARY KEY,
+  `event_type` varchar(50) NOT NULL,
+  `type_description` varchar(300) NOT NULL,
+  `created` datetime DEFAULT CURRENT_TIMESTAMP
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb3 COLLATE=utf8mb3_general_ci;
+-- --------------------------------------------------------
+
+--
+-- Table structure for table `assessment_type`
+--
+CREATE TABLE `assessment_category` (
+  `id` int(11) NOT NULL PRIMARY KEY,
+  `category` varchar(50) NOT NULL,
+  `parent_id` int(11) DEFAULT NULL,
+  `created` datetime DEFAULT CURRENT_TIMESTAMP
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb3 COLLATE=utf8mb3_general_ci;
+-- --------------------------------------------------------
+
+--
+-- Table structure for table `business_assessment`
+--
+CREATE TABLE `business_assessment` (
+  `id` int(11) NOT NULL PRIMARY KEY,
+  `smme` int(11) NOT NULL,
+  `assessment_event` int(11) NOT NULL,
+  `assessment_type` int(11) NOT NULL,
+  `category` int(11) NOT NULL,
+  `description` longtext DEFAULT NULL,
+
+  CONSTRAINT fk_business_assessment_smme FOREIGN KEY (smme) REFERENCES smme(id),
+  CONSTRAINT fk_business_assessment_event FOREIGN KEY (assessment_event) REFERENCES assessment(id),
+  CONSTRAINT fk_business_assessment_type FOREIGN KEY (assessment_type) REFERENCES assessment_type(id),
+  CONSTRAINT fk_business_assessment_category FOREIGN KEY (category) REFERENCES assessment_category(id)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb3 COLLATE=utf8mb3_general_ci;
+-- --------------------------------------------------------
+
+--
+-- Table structure for table `assessment_outcome`
+--
+CREATE TABLE `assessment_outcome` (
+  `id` int(11) NOT NULL PRIMARY KEY,
+  `smme` int(11) NOT NULL,
+  `assessment_event` int(11) NOT NULL,
+  `status` enum ('Approved', 'Declined', 'Resubmit'),
+  `submission_date` datetime DEFAULT CURRENT_TIMESTAMP,
+  `report` mediumblob DEFAULT NULL,
+  `reviewer` varchar(50) DEFAULT NULL,
+  `review_date` datetime DEFAULT NULL,
+  `approved_by` varchar(50) DEFAULT NULL,
+  `approved_date` datetime DEFAULT NULL,
+
+  CONSTRAINT fk_outcome_smme FOREIGN KEY (smme) REFERENCES smme(id),
+  CONSTRAINT fk_outcome_assessment FOREIGN KEY (assessment_event) REFERENCES assessment(id)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb3 COLLATE=utf8mb3_general_ci;
+-- --------------------------------------------------------
+
+--
+-- Table structure for table `assessment_gap`
+--
+CREATE TABLE `assessment_gap` (
+  `id` int(11) NOT NULL PRIMARY KEY,
+  `outcome` int(11) NOT NULL,
+  `gap_name` varchar(50) NOT NULL,
+  `category` enum ('HR', 'Finances', 'Strategy', 'Operations', 'Marketing', 'Sales', 'IT', 'Back Office'),
+  `description` longtext DEFAULT NULL,
+
+  CONSTRAINT fk_outcome_gap FOREIGN KEY (outcome) REFERENCES assessment_outcome(id)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb3 COLLATE=utf8mb3_general_ci;
+-- --------------------------------------------------------
+
+--
+-- Table structure for table `assessment_gap`
+--
+CREATE TABLE `assessment_gap_solution` (
+  `id` int(11) NOT NULL PRIMARY KEY,
+  `outcome` int(11) NOT NULL,
+  `assessment_gap` int(11) NOT NULL,
+  `solution` longtext NOT NULL,
+  `solution_deadline` datetime NOT NULL, -- I'M NOT SURE IF solution_date means the date it was proposed or the goal date for it to be implemented
+  `solution_category` enum ('Training', 'Mentorship', 'Executive', 'Coaching', 'Financial Support', 'Equipment Support', 'Marketing'),
+  `status` enum ('Approved', 'Declined', 'Implemented', 'Submitted', 'Under Implemented', 'Signed off by BDSP', 'Signed off by SMME'),
+  `status_comment` longtext DEFAULT NULL,
+  `budget` decimal(14,2) NOT NULL,
+  `cost` decimal(14,2) DEFAULT NULL,
+  `evidence` varchar(200) DEFAULT NULL,
+  `course` int(11) DEFAULT NULL,
+
+  CONSTRAINT fk_outcome_solution FOREIGN KEY (outcome) REFERENCES assessment_outcome(id),
+  CONSTRAINT fk_gap_solution FOREIGN KEY (assessment_gap) REFERENCES assessment_gap(id),
+  CONSTRAINT fk_solution_course FOREIGN KEY (course) REFERENCES course(id) 
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb3 COLLATE=utf8mb3_general_ci;
 --
 -- Indexes for dumped tables
 --
