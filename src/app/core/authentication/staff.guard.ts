@@ -1,5 +1,5 @@
 import { Injectable } from '@angular/core';
-import { CanActivate, CanActivateChild, Router, UrlTree } from '@angular/router';
+import { Router, UrlTree } from '@angular/router';
 import { TokenService } from './token.service';
 
 /** Where consultants land. They have no business pages here; timesheets live in a separate system. */
@@ -12,7 +12,7 @@ export const CONSULTANT_HOME = '/user/profile';
 @Injectable({
   providedIn: 'root'
 })
-export class StaffGuard implements CanActivate, CanActivateChild {
+export class StaffGuard  {
   constructor(private router: Router, private token: TokenService) {}
 
   canActivate(): boolean | UrlTree {

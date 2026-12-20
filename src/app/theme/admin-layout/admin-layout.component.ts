@@ -10,7 +10,7 @@ import { OverlayContainer } from '@angular/cdk/overlay';
 import { ToastService } from 'src/app/shared/services/toast.service';
 import { IMenu, IUser } from 'src/app/shared';
 import { MenuService } from 'src/app/shared/services/menu.service';
-import { MatDialog } from '@angular/material/dialog';
+import { MatLegacyDialog as MatDialog } from '@angular/material/legacy-dialog';
 import { LogoutWarningDialogComponent } from './logout-warning-dialog/logout-warning-dialog.component';
 
 @Component({

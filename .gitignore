@@ -44,3 +44,8 @@ Thumbs.db
 # Local build logs
 /build.log
 /build-output.txt
+
+*env*
+.env
+*.env
+*.env.*

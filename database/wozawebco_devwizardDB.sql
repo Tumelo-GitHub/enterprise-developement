@@ -1,0 +1,1445 @@
+-- phpMyAdmin SQL Dump
+-- version 5.2.3
+-- https://www.phpmyadmin.net/
+--
+-- Host: localhost:3306
+-- Generation Time: Dec 17, 2026 at 01:44 PM
+-- Server version: 10.6.20-MariaDB-cll-lve-log
+-- PHP Version: 8.1.34
+
+SET SQL_MODE = "NO_AUTO_VALUE_ON_ZERO";
+START TRANSACTION;
+SET time_zone = "+00:00";
+
+
+/*!40101 SET @OLD_CHARACTER_SET_CLIENT=@@CHARACTER_SET_CLIENT */;
+/*!40101 SET @OLD_CHARACTER_SET_RESULTS=@@CHARACTER_SET_RESULTS */;
+/*!40101 SET @OLD_COLLATION_CONNECTION=@@COLLATION_CONNECTION */;
+/*!40101 SET NAMES utf8mb4 */;
+
+--
+-- Database: `wozawebco_devwizardDB`
+--
+
+-- --------------------------------------------------------
+
+--
+-- Table structure for table `address`
+--
+
+CREATE TABLE `address` (
+  `smme_id` int(11) NOT NULL,
+  `street_address_1` varchar(255) DEFAULT NULL,
+  `street_address_2` varchar(255) DEFAULT NULL,
+  `city` varchar(255) DEFAULT NULL,
+  `province` varchar(255) DEFAULT NULL,
+  `code` int(10) DEFAULT NULL,
+  `country` varchar(255) DEFAULT NULL,
+  `address_note` varchar(255) DEFAULT NULL,
+  `location_type` varchar(15) DEFAULT NULL
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb3 COLLATE=utf8mb3_general_ci;
+
+-- --------------------------------------------------------
+
+--
+-- Table structure for table `bank`
+--
+
+CREATE TABLE `bank` (
+  `id` int(11) NOT NULL,
+  `bank_name` varchar(50) NOT NULL,
+  `created_at` datetime NOT NULL DEFAULT current_timestamp()
+) ENGINE=InnoDB DEFAULT CHARSET=latin1 COLLATE=latin1_swedish_ci;
+
+-- --------------------------------------------------------
+
+--
+-- Table structure for table `bdsp`
+--
+
+CREATE TABLE `bdsp` (
+  `id` int(11) NOT NULL,
+  `bdsp_name` varchar(100) DEFAULT NULL,
+  `physical_address` varchar(100) DEFAULT NULL,
+  `postal_address` varchar(100) DEFAULT NULL,
+  `tell_number` varchar(15) DEFAULT NULL,
+  `cell_number` varchar(15) DEFAULT NULL,
+  `email` varchar(50) DEFAULT NULL,
+  `description` longtext DEFAULT NULL,
+  `registration` varchar(50) DEFAULT NULL,
+  `tax_number` varchar(50) DEFAULT NULL,
+  `bbbee_level` varchar(1) DEFAULT NULL,
+  `products` longtext DEFAULT NULL
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb3 COLLATE=utf8mb3_general_ci;
+
+-- --------------------------------------------------------
+
+--
+-- Table structure for table `bdsp_appointment`
+--
+
+CREATE TABLE `bdsp_appointment` (
+  `id` int(11) NOT NULL,
+  `bdsp_id` int(11) NOT NULL,
+  `programme_id` int(11) NOT NULL,
+  `appointment_date` date NOT NULL,
+  `contract_start_date` date NOT NULL,
+  `contract_end_date` date NOT NULL,
+  `description` varchar(255) NOT NULL
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
+
+-- --------------------------------------------------------
+
+--
+-- Table structure for table `bdsp_emp`
+--
+
+CREATE TABLE `bdsp_emp` (
+  `id` int(11) NOT NULL,
+  `company` int(11) DEFAULT NULL,
+  `name` varchar(50) DEFAULT NULL,
+  `surname` varchar(50) DEFAULT NULL,
+  `position` varchar(50) DEFAULT NULL,
+  `role` varchar(50) DEFAULT NULL,
+  `cell_number` varchar(50) DEFAULT NULL,
+  `email` varchar(50) DEFAULT NULL
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb3 COLLATE=utf8mb3_general_ci;
+
+-- --------------------------------------------------------
+
+--
+-- Table structure for table `client`
+--
+
+CREATE TABLE `client` (
+  `id` int(5) UNSIGNED NOT NULL,
+  `name` varchar(100) NOT NULL,
+  `email` varchar(100) NOT NULL,
+  `retainer_fee` int(100) NOT NULL,
+  `updated_at` datetime DEFAULT NULL,
+  `created_at` datetime DEFAULT current_timestamp()
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb3 COLLATE=utf8mb3_general_ci;
+
+-- --------------------------------------------------------
+
+--
+-- Table structure for table `company_compliance`
+--
+
+CREATE TABLE `company_compliance` (
+  `id` int(11) NOT NULL,
+  `type_id` int(11) DEFAULT NULL,
+  `registration_num` varchar(20) DEFAULT NULL,
+  `smme_id` int(11) DEFAULT NULL,
+  `issued_date` date DEFAULT NULL,
+  `expiry_date` date DEFAULT NULL,
+  `status` int(11) DEFAULT NULL,
+  `isVerified` varchar(5) DEFAULT NULL,
+  `verified_person` varchar(50) DEFAULT NULL
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb3 COLLATE=utf8mb3_general_ci;
+
+-- --------------------------------------------------------
+
+--
+-- Table structure for table `compliance_status`
+--
+
+CREATE TABLE `compliance_status` (
+  `id` int(11) NOT NULL,
+  `status_name` varchar(50) DEFAULT NULL,
+  `date_created` date NOT NULL DEFAULT current_timestamp()
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb3 COLLATE=utf8mb3_general_ci;
+
+-- --------------------------------------------------------
+
+--
+-- Table structure for table `compliance_type`
+--
+
+CREATE TABLE `compliance_type` (
+  `id` int(11) NOT NULL,
+  `type_name` varchar(50) DEFAULT NULL,
+  `date_created` date NOT NULL DEFAULT current_timestamp()
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb3 COLLATE=utf8mb3_general_ci;
+
+-- --------------------------------------------------------
+
+--
+-- Table structure for table `course`
+--
+
+CREATE TABLE `course` (
+  `id` int(11) NOT NULL,
+  `training_institute_id` int(11) NOT NULL,
+  `course_name` varchar(255) NOT NULL,
+  `course_code` varchar(50) NOT NULL,
+  `duration` varchar(50) NOT NULL,
+  `credits` varchar(50) NOT NULL,
+  `nqf_level` varchar(50) NOT NULL,
+  `description` longtext NOT NULL,
+  `exam` varchar(255) NOT NULL,
+  `target_audiance` varchar(255) NOT NULL
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb3 COLLATE=utf8mb3_general_ci;
+
+-- --------------------------------------------------------
+
+--
+-- Table structure for table `documents`
+--
+
+CREATE TABLE `documents` (
+  `id` int(11) NOT NULL,
+  `category` varchar(100) NOT NULL,
+  `category_id` int(11) NOT NULL,
+  `document_name` varchar(100) NOT NULL,
+  `document_type` varchar(100) NOT NULL,
+  `document_content` longtext NOT NULL
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
+
+-- --------------------------------------------------------
+
+--
+-- Table structure for table `generic_company`
+--
+
+CREATE TABLE `generic_company` (
+  `id` int(11) NOT NULL,
+  `company_name` varchar(100) NOT NULL,
+  `physical_address` varchar(255) NOT NULL,
+  `postal_address` varchar(255) DEFAULT NULL,
+  `dept_name` varchar(255) NOT NULL,
+  `dept_address` varchar(255) NOT NULL,
+  `contact_name` varchar(50) NOT NULL,
+  `contact_surname` varchar(50) NOT NULL,
+  `contact_cell` varchar(15) NOT NULL,
+  `contact_alt_cell` varchar(15) DEFAULT NULL,
+  `contact_email` varchar(50) NOT NULL,
+  `updated_at` datetime DEFAULT NULL,
+  `created_at` datetime NOT NULL DEFAULT current_timestamp()
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
+
+-- --------------------------------------------------------
+
+--
+-- Table structure for table `migrations`
+--
+
+CREATE TABLE `migrations` (
+  `id` bigint(20) UNSIGNED NOT NULL,
+  `version` varchar(255) NOT NULL,
+  `class` varchar(255) NOT NULL,
+  `group` varchar(255) NOT NULL,
+  `namespace` varchar(255) NOT NULL,
+  `time` int(11) NOT NULL,
+  `batch` int(11) UNSIGNED NOT NULL
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb3 COLLATE=utf8mb3_general_ci;
+
+-- --------------------------------------------------------
+
+--
+-- Table structure for table `programme`
+--
+
+CREATE TABLE `programme` (
+  `id` int(11) NOT NULL,
+  `programme_name` varchar(100) NOT NULL,
+  `description` varchar(255) NOT NULL,
+  `programme_type` int(11) NOT NULL,
+  `generic_company_id` int(11) NOT NULL,
+  `start_date` date NOT NULL,
+  `end_date` date NOT NULL,
+  `budget` decimal(14,2) NOT NULL,
+  `sponsor_name` varchar(50) DEFAULT NULL,
+  `sponsor_surname` varchar(50) DEFAULT NULL,
+  `sponsor_cell` varchar(15) DEFAULT NULL,
+  `sponsor_alt_cell` varchar(15) DEFAULT NULL,
+  `sponsor_email` varchar(50) DEFAULT NULL
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
+
+-- --------------------------------------------------------
+
+--
+-- Table structure for table `programme_course`
+--
+
+CREATE TABLE `programme_course` (
+  `id` int(11) NOT NULL,
+  `programme_id` int(11) NOT NULL,
+  `course_id` int(11) NOT NULL,
+  `status` int(11) NOT NULL,
+  `budget` decimal(13,2) NOT NULL
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
+
+-- --------------------------------------------------------
+
+--
+-- Table structure for table `programme_course_status`
+--
+
+CREATE TABLE `programme_course_status` (
+  `ID` int(11) NOT NULL,
+  `status_name` varchar(50) NOT NULL,
+  `date_created` date NOT NULL DEFAULT current_timestamp()
+) ENGINE=InnoDB DEFAULT CHARSET=latin1 COLLATE=latin1_swedish_ci;
+
+-- --------------------------------------------------------
+
+--
+-- Table structure for table `programme_documents`
+--
+
+CREATE TABLE `programme_documents` (
+  `id` int(11) NOT NULL,
+  `programme_id` int(11) NOT NULL,
+  `category` varchar(50) NOT NULL,
+  `document_name` varchar(255) NOT NULL,
+  `document_type` varchar(100) NOT NULL,
+  `document_content` longblob NOT NULL,
+  `file_size` bigint(20) DEFAULT NULL,
+  `uploaded_by` varchar(100) DEFAULT NULL,
+  `uploaded_at` timestamp NOT NULL DEFAULT current_timestamp(),
+  `updated_at` timestamp NOT NULL DEFAULT current_timestamp() ON UPDATE current_timestamp()
+) ENGINE=InnoDB DEFAULT CHARSET=latin1 COLLATE=latin1_swedish_ci;
+
+-- --------------------------------------------------------
+
+--
+-- Table structure for table `programme_type`
+--
+
+CREATE TABLE `programme_type` (
+  `id` int(11) NOT NULL,
+  `type_name` varchar(255) DEFAULT NULL,
+  `description` longtext DEFAULT NULL
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb3 COLLATE=utf8mb3_general_ci;
+
+-- --------------------------------------------------------
+
+--
+-- Table structure for table `raw_service_providers`
+--
+
+CREATE TABLE `raw_service_providers` (
+  `ID` int(11) NOT NULL,
+  `name` varchar(50) DEFAULT NULL,
+  `surname` varchar(50) DEFAULT NULL,
+  `company_name` varchar(50) DEFAULT NULL,
+  `city` varchar(50) DEFAULT NULL,
+  `province` varchar(50) DEFAULT NULL,
+  `tel_no` varchar(15) DEFAULT NULL,
+  `cell_no` varchar(15) DEFAULT NULL,
+  `email` varchar(50) DEFAULT NULL,
+  `service_type` text DEFAULT NULL,
+  `comment` longtext DEFAULT NULL
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb3 COLLATE=utf8mb3_general_ci;
+
+-- --------------------------------------------------------
+
+--
+-- Table structure for table `service_provider`
+--
+
+CREATE TABLE `service_provider` (
+  `id` int(11) NOT NULL,
+  `name` varchar(50) DEFAULT NULL,
+  `surname` varchar(50) DEFAULT NULL,
+  `email` varchar(50) DEFAULT NULL,
+  `tel_number` varchar(15) DEFAULT NULL,
+  `cell_number` varchar(15) DEFAULT NULL,
+  `qualification` varchar(255) DEFAULT NULL,
+  `specialization` varchar(255) DEFAULT NULL
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
+
+-- --------------------------------------------------------
+
+--
+-- Table structure for table `service_provider_ratings`
+--
+
+CREATE TABLE `service_provider_ratings` (
+  `id` int(11) NOT NULL,
+  `service_provider_id` int(11) NOT NULL,
+  `focus_area` varchar(100) NOT NULL,
+  `rating` tinyint(3) UNSIGNED NOT NULL,
+  `comment` text DEFAULT NULL,
+  `rated_by` varchar(150) DEFAULT NULL,
+  `created_at` timestamp NULL DEFAULT current_timestamp(),
+  `updated_at` timestamp NULL DEFAULT current_timestamp() ON UPDATE current_timestamp()
+) ;
+
+-- --------------------------------------------------------
+
+--
+-- Table structure for table `service_provider_role`
+--
+
+CREATE TABLE `service_provider_role` (
+  `id` int(11) NOT NULL,
+  `service_provider_id` int(11) NOT NULL,
+  `service_type_id` int(11) NOT NULL
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
+
+-- --------------------------------------------------------
+
+--
+-- Table structure for table `service_type`
+--
+
+CREATE TABLE `service_type` (
+  `id` int(11) NOT NULL,
+  `type` varchar(100) NOT NULL,
+  `created_at` datetime NOT NULL DEFAULT current_timestamp()
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
+
+-- --------------------------------------------------------
+
+--
+-- Table structure for table `smme`
+--
+
+CREATE TABLE `smme` (
+  `id` int(11) NOT NULL,
+  `smme_name` varchar(100) DEFAULT NULL,
+  `trading_name` varchar(255) DEFAULT NULL,
+  `business_type` varchar(50) DEFAULT NULL,
+  `products` longtext DEFAULT NULL,
+  `description` longtext DEFAULT NULL,
+  `postal_address` varchar(255) DEFAULT NULL,
+  `registration_number` varchar(15) DEFAULT NULL,
+  `web_address` varchar(255) DEFAULT NULL,
+  `tax_number` bigint(255) DEFAULT NULL,
+  `vat_number` bigint(20) DEFAULT NULL,
+  `vendor_number` int(20) DEFAULT NULL,
+  `bbbee` int(11) DEFAULT NULL,
+  `black_owned` varchar(5) DEFAULT NULL,
+  `woman_owned` varchar(5) DEFAULT NULL,
+  `youth_owned` varchar(5) DEFAULT NULL,
+  `disabled_owned` varchar(5) DEFAULT NULL,
+  `industry` varchar(50) DEFAULT NULL,
+  `business_years` varchar(50) DEFAULT NULL,
+  `programme` varchar(50) DEFAULT NULL,
+  `contact_origin` varchar(100) DEFAULT NULL,
+  `registered` varchar(50) DEFAULT NULL,
+  `is_primary_bank` varchar(5) DEFAULT NULL,
+  `primary_bank_name` varchar(50) DEFAULT NULL,
+  `updated_at` datetime DEFAULT NULL,
+  `created_at` datetime DEFAULT current_timestamp()
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb3 COLLATE=utf8mb3_general_ci;
+
+-- --------------------------------------------------------
+
+--
+-- Table structure for table `smme_appointment`
+--
+
+CREATE TABLE `smme_appointment` (
+  `id` int(11) NOT NULL,
+  `smme_id` int(11) NOT NULL,
+  `programme_id` int(11) NOT NULL,
+  `appointment_date` date NOT NULL,
+  `status` int(11) NOT NULL
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
+
+-- --------------------------------------------------------
+
+--
+-- Table structure for table `smme_contacts`
+--
+
+CREATE TABLE `smme_contacts` (
+  `id` int(11) NOT NULL,
+  `smme_id` int(11) DEFAULT NULL,
+  `full_names` varchar(50) DEFAULT NULL,
+  `tell_number` varchar(15) DEFAULT NULL,
+  `cell_number` varchar(15) DEFAULT NULL,
+  `position` varchar(50) DEFAULT NULL,
+  `email` varchar(50) DEFAULT NULL
+) ENGINE=InnoDB DEFAULT CHARSET=latin1 COLLATE=latin1_swedish_ci;
+
+-- --------------------------------------------------------
+
+--
+-- Table structure for table `smme_emp`
+--
+
+CREATE TABLE `smme_emp` (
+  `id` int(11) NOT NULL,
+  `company` int(11) DEFAULT NULL,
+  `name` varchar(50) NOT NULL,
+  `surname` varchar(50) NOT NULL,
+  `position` varchar(50) DEFAULT NULL,
+  `role` varchar(50) DEFAULT NULL,
+  `cell_number` varchar(50) NOT NULL,
+  `email` varchar(50) NOT NULL
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb3 COLLATE=utf8mb3_general_ci;
+
+-- --------------------------------------------------------
+
+--
+-- Table structure for table `smme_employee_stats`
+--
+
+CREATE TABLE `smme_employee_stats` (
+  `id` int(11) NOT NULL,
+  `smme_id` int(11) DEFAULT NULL,
+  `full_time` int(11) DEFAULT NULL,
+  `part_time` int(11) DEFAULT NULL,
+  `casual` int(11) DEFAULT NULL,
+  `updated_date` date DEFAULT NULL
+) ENGINE=InnoDB DEFAULT CHARSET=latin1 COLLATE=latin1_swedish_ci;
+
+-- --------------------------------------------------------
+
+--
+-- Table structure for table `smme_status`
+--
+
+CREATE TABLE `smme_status` (
+  `ID` int(11) NOT NULL,
+  `status_name` varchar(50) NOT NULL
+) ENGINE=InnoDB DEFAULT CHARSET=latin1 COLLATE=latin1_swedish_ci;
+
+-- --------------------------------------------------------
+
+--
+-- Table structure for table `smme_turnover`
+--
+
+CREATE TABLE `smme_turnover` (
+  `id` int(11) NOT NULL,
+  `smme_id` int(11) NOT NULL,
+  `turnover` decimal(13,2) DEFAULT NULL,
+  `year` varchar(5) NOT NULL
+) ENGINE=InnoDB DEFAULT CHARSET=latin1 COLLATE=latin1_swedish_ci;
+
+-- --------------------------------------------------------
+
+--
+-- Table structure for table `timesheet`
+--
+
+CREATE TABLE `timesheet` (
+  `id` int(11) NOT NULL,
+  `date` date NOT NULL,
+  `project_id` int(11) NOT NULL,
+  `company_id` int(11) NOT NULL,
+  `general_activity` varchar(100) DEFAULT NULL,
+  `activity_id` int(11) DEFAULT NULL,
+  `work_type` varchar(100) DEFAULT NULL,
+  `work_type_id` int(11) DEFAULT NULL,
+  `duration` time NOT NULL,
+  `comment` varchar(255) DEFAULT NULL,
+  `user_id` int(5) NOT NULL
+) ENGINE=InnoDB DEFAULT CHARSET=latin1 COLLATE=latin1_swedish_ci;
+
+-- --------------------------------------------------------
+
+--
+-- Table structure for table `timesheet_activity`
+--
+
+CREATE TABLE `timesheet_activity` (
+  `id` int(11) NOT NULL,
+  `name` varchar(150) NOT NULL,
+  `is_active` tinyint(1) NOT NULL DEFAULT 1,
+  `created_at` timestamp NULL DEFAULT current_timestamp(),
+  `updated_at` timestamp NULL DEFAULT current_timestamp() ON UPDATE current_timestamp()
+) ENGINE=InnoDB DEFAULT CHARSET=latin1 COLLATE=latin1_swedish_ci;
+
+-- --------------------------------------------------------
+
+--
+-- Table structure for table `timesheet_companies`
+--
+
+CREATE TABLE `timesheet_companies` (
+  `id` int(11) NOT NULL,
+  `company_name` varchar(100) NOT NULL
+) ENGINE=InnoDB DEFAULT CHARSET=latin1 COLLATE=latin1_swedish_ci;
+
+-- --------------------------------------------------------
+
+--
+-- Table structure for table `timesheet_company_status`
+--
+
+CREATE TABLE `timesheet_company_status` (
+  `id` int(11) NOT NULL,
+  `status` varchar(50) NOT NULL
+) ENGINE=InnoDB DEFAULT CHARSET=latin1 COLLATE=latin1_swedish_ci;
+
+-- --------------------------------------------------------
+
+--
+-- Table structure for table `timesheet_disbursement`
+--
+
+CREATE TABLE `timesheet_disbursement` (
+  `id` int(11) NOT NULL,
+  `user_id` int(11) NOT NULL,
+  `item_name` varchar(100) DEFAULT NULL,
+  `units` int(11) DEFAULT NULL,
+  `price_per_unit` decimal(11,0) DEFAULT NULL,
+  `date` date DEFAULT NULL
+) ENGINE=InnoDB DEFAULT CHARSET=latin1 COLLATE=latin1_swedish_ci;
+
+-- --------------------------------------------------------
+
+--
+-- Table structure for table `timesheet_project`
+--
+
+CREATE TABLE `timesheet_project` (
+  `id` int(11) NOT NULL,
+  `project_name` varchar(50) NOT NULL
+) ENGINE=InnoDB DEFAULT CHARSET=latin1 COLLATE=latin1_swedish_ci;
+
+-- --------------------------------------------------------
+
+--
+-- Table structure for table `timesheet_project_companies`
+--
+
+CREATE TABLE `timesheet_project_companies` (
+  `id` int(11) NOT NULL,
+  `project_id` int(11) NOT NULL,
+  `company_id` int(11) NOT NULL,
+  `status` int(11) DEFAULT NULL
+) ENGINE=InnoDB DEFAULT CHARSET=latin1 COLLATE=latin1_swedish_ci;
+
+-- --------------------------------------------------------
+
+--
+-- Table structure for table `timesheet_work_type`
+--
+
+CREATE TABLE `timesheet_work_type` (
+  `id` int(11) NOT NULL,
+  `name` varchar(150) NOT NULL,
+  `is_active` tinyint(1) NOT NULL DEFAULT 1,
+  `created_at` timestamp NULL DEFAULT current_timestamp(),
+  `updated_at` timestamp NULL DEFAULT current_timestamp() ON UPDATE current_timestamp()
+) ENGINE=InnoDB DEFAULT CHARSET=latin1 COLLATE=latin1_swedish_ci;
+
+-- --------------------------------------------------------
+
+--
+-- Table structure for table `training_event`
+--
+
+CREATE TABLE `training_event` (
+  `id` int(11) NOT NULL,
+  `programme_course_id` int(11) NOT NULL,
+  `status_id` int(11) NOT NULL,
+  `service_provider_id` int(11) NOT NULL,
+  `venue_id` int(11) NOT NULL,
+  `event_date` date NOT NULL,
+  `start_time` time NOT NULL,
+  `end_time` time NOT NULL
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
+
+-- --------------------------------------------------------
+
+--
+-- Table structure for table `training_event_attendance`
+--
+
+CREATE TABLE `training_event_attendance` (
+  `id` int(11) NOT NULL,
+  `event_id` int(11) NOT NULL,
+  `smme_id` int(11) NOT NULL,
+  `attendee` varchar(50) NOT NULL,
+  `email` varchar(50) DEFAULT NULL,
+  `tel_number` varchar(20) DEFAULT NULL,
+  `age` int(2) DEFAULT NULL,
+  `gender` varchar(1) DEFAULT NULL,
+  `qualification` varchar(50) DEFAULT NULL
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb3 COLLATE=utf8mb3_general_ci;
+
+-- --------------------------------------------------------
+
+--
+-- Table structure for table `training_event_invitations`
+--
+
+CREATE TABLE `training_event_invitations` (
+  `id` int(11) NOT NULL,
+  `training_event_id` int(11) NOT NULL,
+  `smme_id` int(11) NOT NULL,
+  `invitation_status` enum('invited','confirmed','declined','attended','cancelled') DEFAULT 'confirmed',
+  `invited_by` int(11) DEFAULT NULL,
+  `invited_at` timestamp NOT NULL DEFAULT current_timestamp(),
+  `response_at` timestamp NULL DEFAULT NULL,
+  `notes` text DEFAULT NULL
+) ENGINE=InnoDB DEFAULT CHARSET=latin1 COLLATE=latin1_swedish_ci;
+
+-- --------------------------------------------------------
+
+--
+-- Table structure for table `training_event_status`
+--
+
+CREATE TABLE `training_event_status` (
+  `ID` int(11) NOT NULL,
+  `status_date` date NOT NULL DEFAULT current_timestamp(),
+  `status_name` varchar(40) NOT NULL
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb3 COLLATE=utf8mb3_general_ci;
+
+-- --------------------------------------------------------
+
+--
+-- Table structure for table `training_institude`
+--
+
+CREATE TABLE `training_institude` (
+  `id` int(11) NOT NULL,
+  `name` varchar(255) NOT NULL,
+  `address` varchar(255) NOT NULL,
+  `tel_number` varchar(15) NOT NULL,
+  `email` varchar(50) NOT NULL,
+  `seta_accreddited` varchar(50) NOT NULL
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb3 COLLATE=utf8mb3_general_ci;
+
+-- --------------------------------------------------------
+
+--
+-- Table structure for table `training_venue`
+--
+
+CREATE TABLE `training_venue` (
+  `id` int(11) NOT NULL,
+  `venue_name` varchar(100) NOT NULL,
+  `address` varchar(100) NOT NULL,
+  `tel_number` varchar(20) NOT NULL,
+  `email` varchar(50) NOT NULL
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
+
+-- --------------------------------------------------------
+
+--
+-- Table structure for table `user`
+--
+
+CREATE TABLE `user` (
+  `id` int(5) NOT NULL,
+  `first_name` varchar(50) NOT NULL,
+  `last_name` varchar(50) DEFAULT NULL,
+  `phone_number` varchar(15) DEFAULT NULL,
+  `job_title` varchar(50) DEFAULT NULL,
+  `department` varchar(50) DEFAULT NULL,
+  `bio` text DEFAULT NULL,
+  `email` varchar(100) NOT NULL,
+  `password` varchar(255) NOT NULL,
+  `role` varchar(50) DEFAULT NULL,
+  `active` tinyint(1) NOT NULL DEFAULT 0,
+  `failed_login_attempts` int(11) NOT NULL DEFAULT 0,
+  `lockout_time` datetime DEFAULT NULL,
+  `updated_at` datetime DEFAULT NULL,
+  `created_at` datetime DEFAULT current_timestamp(),
+  `last_login` datetime DEFAULT NULL
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb3 COLLATE=utf8mb3_general_ci;
+
+--
+-- Indexes for dumped tables
+--
+
+--
+-- Indexes for table `address`
+--
+ALTER TABLE `address`
+  ADD PRIMARY KEY (`smme_id`);
+
+--
+-- Indexes for table `bank`
+--
+ALTER TABLE `bank`
+  ADD PRIMARY KEY (`id`);
+
+--
+-- Indexes for table `bdsp`
+--
+ALTER TABLE `bdsp`
+  ADD PRIMARY KEY (`id`),
+  ADD UNIQUE KEY `bdsp_name` (`bdsp_name`);
+
+--
+-- Indexes for table `bdsp_appointment`
+--
+ALTER TABLE `bdsp_appointment`
+  ADD PRIMARY KEY (`id`),
+  ADD KEY `bdsp_id` (`bdsp_id`),
+  ADD KEY `programme_id` (`programme_id`);
+
+--
+-- Indexes for table `bdsp_emp`
+--
+ALTER TABLE `bdsp_emp`
+  ADD PRIMARY KEY (`id`),
+  ADD KEY `COMPANY_NAME` (`company`);
+
+--
+-- Indexes for table `client`
+--
+ALTER TABLE `client`
+  ADD PRIMARY KEY (`id`),
+  ADD UNIQUE KEY `email` (`email`),
+  ADD UNIQUE KEY `retainer_fee` (`retainer_fee`);
+
+--
+-- Indexes for table `company_compliance`
+--
+ALTER TABLE `company_compliance`
+  ADD PRIMARY KEY (`id`);
+
+--
+-- Indexes for table `compliance_status`
+--
+ALTER TABLE `compliance_status`
+  ADD PRIMARY KEY (`id`);
+
+--
+-- Indexes for table `compliance_type`
+--
+ALTER TABLE `compliance_type`
+  ADD PRIMARY KEY (`id`);
+
+--
+-- Indexes for table `course`
+--
+ALTER TABLE `course`
+  ADD PRIMARY KEY (`id`),
+  ADD KEY `training_Institute_ID` (`training_institute_id`);
+
+--
+-- Indexes for table `documents`
+--
+ALTER TABLE `documents`
+  ADD PRIMARY KEY (`id`);
+
+--
+-- Indexes for table `generic_company`
+--
+ALTER TABLE `generic_company`
+  ADD PRIMARY KEY (`id`);
+
+--
+-- Indexes for table `migrations`
+--
+ALTER TABLE `migrations`
+  ADD PRIMARY KEY (`id`);
+
+--
+-- Indexes for table `programme`
+--
+ALTER TABLE `programme`
+  ADD PRIMARY KEY (`id`),
+  ADD KEY `programme_type` (`programme_type`),
+  ADD KEY `generic_company_id` (`generic_company_id`);
+
+--
+-- Indexes for table `programme_course`
+--
+ALTER TABLE `programme_course`
+  ADD PRIMARY KEY (`id`),
+  ADD KEY `programme_id` (`programme_id`),
+  ADD KEY `course_id` (`course_id`),
+  ADD KEY `status` (`status`);
+
+--
+-- Indexes for table `programme_course_status`
+--
+ALTER TABLE `programme_course_status`
+  ADD PRIMARY KEY (`ID`);
+
+--
+-- Indexes for table `programme_documents`
+--
+ALTER TABLE `programme_documents`
+  ADD PRIMARY KEY (`id`),
+  ADD KEY `idx_category` (`category`),
+  ADD KEY `idx_uploaded_at` (`uploaded_at`),
+  ADD KEY `programme_document_fk1` (`programme_id`);
+
+--
+-- Indexes for table `programme_type`
+--
+ALTER TABLE `programme_type`
+  ADD PRIMARY KEY (`id`),
+  ADD UNIQUE KEY `Programme Type Name` (`type_name`);
+
+--
+-- Indexes for table `raw_service_providers`
+--
+ALTER TABLE `raw_service_providers`
+  ADD PRIMARY KEY (`ID`);
+
+--
+-- Indexes for table `service_provider`
+--
+ALTER TABLE `service_provider`
+  ADD PRIMARY KEY (`id`);
+
+--
+-- Indexes for table `service_provider_ratings`
+--
+ALTER TABLE `service_provider_ratings`
+  ADD PRIMARY KEY (`id`),
+  ADD KEY `idx_service_provider_ratings_provider` (`service_provider_id`);
+
+--
+-- Indexes for table `service_provider_role`
+--
+ALTER TABLE `service_provider_role`
+  ADD PRIMARY KEY (`id`),
+  ADD KEY `service_provider_id` (`service_provider_id`),
+  ADD KEY `service_type_id` (`service_type_id`);
+
+--
+-- Indexes for table `service_type`
+--
+ALTER TABLE `service_type`
+  ADD PRIMARY KEY (`id`);
+
+--
+-- Indexes for table `smme`
+--
+ALTER TABLE `smme`
+  ADD PRIMARY KEY (`id`),
+  ADD UNIQUE KEY `smme_name` (`smme_name`);
+
+--
+-- Indexes for table `smme_appointment`
+--
+ALTER TABLE `smme_appointment`
+  ADD PRIMARY KEY (`id`),
+  ADD KEY `smme_id` (`smme_id`),
+  ADD KEY `programme_id` (`programme_id`),
+  ADD KEY `status` (`status`);
+
+--
+-- Indexes for table `smme_contacts`
+--
+ALTER TABLE `smme_contacts`
+  ADD PRIMARY KEY (`id`),
+  ADD KEY `smme_contacts_fk1` (`smme_id`);
+
+--
+-- Indexes for table `smme_emp`
+--
+ALTER TABLE `smme_emp`
+  ADD PRIMARY KEY (`id`);
+
+--
+-- Indexes for table `smme_employee_stats`
+--
+ALTER TABLE `smme_employee_stats`
+  ADD PRIMARY KEY (`id`),
+  ADD KEY `smme_employee_stats_fk1` (`smme_id`);
+
+--
+-- Indexes for table `smme_status`
+--
+ALTER TABLE `smme_status`
+  ADD PRIMARY KEY (`ID`);
+
+--
+-- Indexes for table `smme_turnover`
+--
+ALTER TABLE `smme_turnover`
+  ADD PRIMARY KEY (`id`),
+  ADD KEY `smme_turnover_fk1` (`smme_id`);
+
+--
+-- Indexes for table `timesheet`
+--
+ALTER TABLE `timesheet`
+  ADD PRIMARY KEY (`id`),
+  ADD KEY `timesheet_project_fk1` (`project_id`),
+  ADD KEY `timesheet_project_fk2` (`company_id`),
+  ADD KEY `idx_timesheet_activity` (`activity_id`),
+  ADD KEY `idx_timesheet_work_type` (`work_type_id`);
+
+--
+-- Indexes for table `timesheet_activity`
+--
+ALTER TABLE `timesheet_activity`
+  ADD PRIMARY KEY (`id`),
+  ADD UNIQUE KEY `uq_timesheet_activity_name` (`name`);
+
+--
+-- Indexes for table `timesheet_companies`
+--
+ALTER TABLE `timesheet_companies`
+  ADD PRIMARY KEY (`id`);
+
+--
+-- Indexes for table `timesheet_company_status`
+--
+ALTER TABLE `timesheet_company_status`
+  ADD PRIMARY KEY (`id`);
+
+--
+-- Indexes for table `timesheet_disbursement`
+--
+ALTER TABLE `timesheet_disbursement`
+  ADD PRIMARY KEY (`id`);
+
+--
+-- Indexes for table `timesheet_project`
+--
+ALTER TABLE `timesheet_project`
+  ADD PRIMARY KEY (`id`);
+
+--
+-- Indexes for table `timesheet_project_companies`
+--
+ALTER TABLE `timesheet_project_companies`
+  ADD PRIMARY KEY (`id`),
+  ADD KEY `project_id` (`project_id`),
+  ADD KEY `timesheet_project_companies_ibfk_3` (`status`),
+  ADD KEY `timesheet_project_companies_ibfk_2` (`company_id`);
+
+--
+-- Indexes for table `timesheet_work_type`
+--
+ALTER TABLE `timesheet_work_type`
+  ADD PRIMARY KEY (`id`),
+  ADD UNIQUE KEY `uq_timesheet_work_type_name` (`name`);
+
+--
+-- Indexes for table `training_event`
+--
+ALTER TABLE `training_event`
+  ADD PRIMARY KEY (`id`),
+  ADD KEY `programme_course_id` (`programme_course_id`),
+  ADD KEY `service_provider_id` (`service_provider_id`),
+  ADD KEY `status_id` (`status_id`),
+  ADD KEY `venue_id` (`venue_id`);
+
+--
+-- Indexes for table `training_event_attendance`
+--
+ALTER TABLE `training_event_attendance`
+  ADD PRIMARY KEY (`id`) USING BTREE,
+  ADD KEY `smme_id` (`smme_id`),
+  ADD KEY `training_event_attendance_ibfk_2` (`event_id`);
+
+--
+-- Indexes for table `training_event_invitations`
+--
+ALTER TABLE `training_event_invitations`
+  ADD PRIMARY KEY (`id`),
+  ADD UNIQUE KEY `unique_invitation` (`training_event_id`,`smme_id`),
+  ADD KEY `smme_id` (`smme_id`);
+
+--
+-- Indexes for table `training_event_status`
+--
+ALTER TABLE `training_event_status`
+  ADD PRIMARY KEY (`ID`);
+
+--
+-- Indexes for table `training_institude`
+--
+ALTER TABLE `training_institude`
+  ADD PRIMARY KEY (`id`);
+
+--
+-- Indexes for table `training_venue`
+--
+ALTER TABLE `training_venue`
+  ADD PRIMARY KEY (`id`);
+
+--
+-- Indexes for table `user`
+--
+ALTER TABLE `user`
+  ADD PRIMARY KEY (`id`),
+  ADD UNIQUE KEY `email` (`email`);
+
+--
+-- AUTO_INCREMENT for dumped tables
+--
+
+--
+-- AUTO_INCREMENT for table `bank`
+--
+ALTER TABLE `bank`
+  MODIFY `id` int(11) NOT NULL AUTO_INCREMENT;
+
+--
+-- AUTO_INCREMENT for table `bdsp`
+--
+ALTER TABLE `bdsp`
+  MODIFY `id` int(11) NOT NULL AUTO_INCREMENT;
+
+--
+-- AUTO_INCREMENT for table `bdsp_appointment`
+--
+ALTER TABLE `bdsp_appointment`
+  MODIFY `id` int(11) NOT NULL AUTO_INCREMENT;
+
+--
+-- AUTO_INCREMENT for table `bdsp_emp`
+--
+ALTER TABLE `bdsp_emp`
+  MODIFY `id` int(11) NOT NULL AUTO_INCREMENT;
+
+--
+-- AUTO_INCREMENT for table `client`
+--
+ALTER TABLE `client`
+  MODIFY `id` int(5) UNSIGNED NOT NULL AUTO_INCREMENT;
+
+--
+-- AUTO_INCREMENT for table `company_compliance`
+--
+ALTER TABLE `company_compliance`
+  MODIFY `id` int(11) NOT NULL AUTO_INCREMENT;
+
+--
+-- AUTO_INCREMENT for table `compliance_status`
+--
+ALTER TABLE `compliance_status`
+  MODIFY `id` int(11) NOT NULL AUTO_INCREMENT;
+
+--
+-- AUTO_INCREMENT for table `compliance_type`
+--
+ALTER TABLE `compliance_type`
+  MODIFY `id` int(11) NOT NULL AUTO_INCREMENT;
+
+--
+-- AUTO_INCREMENT for table `course`
+--
+ALTER TABLE `course`
+  MODIFY `id` int(11) NOT NULL AUTO_INCREMENT;
+
+--
+-- AUTO_INCREMENT for table `documents`
+--
+ALTER TABLE `documents`
+  MODIFY `id` int(11) NOT NULL AUTO_INCREMENT;
+
+--
+-- AUTO_INCREMENT for table `generic_company`
+--
+ALTER TABLE `generic_company`
+  MODIFY `id` int(11) NOT NULL AUTO_INCREMENT;
+
+--
+-- AUTO_INCREMENT for table `migrations`
+--
+ALTER TABLE `migrations`
+  MODIFY `id` bigint(20) UNSIGNED NOT NULL AUTO_INCREMENT;
+
+--
+-- AUTO_INCREMENT for table `programme`
+--
+ALTER TABLE `programme`
+  MODIFY `id` int(11) NOT NULL AUTO_INCREMENT;
+
+--
+-- AUTO_INCREMENT for table `programme_course`
+--
+ALTER TABLE `programme_course`
+  MODIFY `id` int(11) NOT NULL AUTO_INCREMENT;
+
+--
+-- AUTO_INCREMENT for table `programme_course_status`
+--
+ALTER TABLE `programme_course_status`
+  MODIFY `ID` int(11) NOT NULL AUTO_INCREMENT;
+
+--
+-- AUTO_INCREMENT for table `programme_documents`
+--
+ALTER TABLE `programme_documents`
+  MODIFY `id` int(11) NOT NULL AUTO_INCREMENT;
+
+--
+-- AUTO_INCREMENT for table `programme_type`
+--
+ALTER TABLE `programme_type`
+  MODIFY `id` int(11) NOT NULL AUTO_INCREMENT;
+
+--
+-- AUTO_INCREMENT for table `raw_service_providers`
+--
+ALTER TABLE `raw_service_providers`
+  MODIFY `ID` int(11) NOT NULL AUTO_INCREMENT;
+
+--
+-- AUTO_INCREMENT for table `service_provider`
+--
+ALTER TABLE `service_provider`
+  MODIFY `id` int(11) NOT NULL AUTO_INCREMENT;
+
+--
+-- AUTO_INCREMENT for table `service_provider_ratings`
+--
+ALTER TABLE `service_provider_ratings`
+  MODIFY `id` int(11) NOT NULL AUTO_INCREMENT;
+
+--
+-- AUTO_INCREMENT for table `service_provider_role`
+--
+ALTER TABLE `service_provider_role`
+  MODIFY `id` int(11) NOT NULL AUTO_INCREMENT;
+
+--
+-- AUTO_INCREMENT for table `service_type`
+--
+ALTER TABLE `service_type`
+  MODIFY `id` int(11) NOT NULL AUTO_INCREMENT;
+
+--
+-- AUTO_INCREMENT for table `smme`
+--
+ALTER TABLE `smme`
+  MODIFY `id` int(11) NOT NULL AUTO_INCREMENT;
+
+--
+-- AUTO_INCREMENT for table `smme_appointment`
+--
+ALTER TABLE `smme_appointment`
+  MODIFY `id` int(11) NOT NULL AUTO_INCREMENT;
+
+--
+-- AUTO_INCREMENT for table `smme_contacts`
+--
+ALTER TABLE `smme_contacts`
+  MODIFY `id` int(11) NOT NULL AUTO_INCREMENT;
+
+--
+-- AUTO_INCREMENT for table `smme_emp`
+--
+ALTER TABLE `smme_emp`
+  MODIFY `id` int(11) NOT NULL AUTO_INCREMENT;
+
+--
+-- AUTO_INCREMENT for table `smme_employee_stats`
+--
+ALTER TABLE `smme_employee_stats`
+  MODIFY `id` int(11) NOT NULL AUTO_INCREMENT;
+
+--
+-- AUTO_INCREMENT for table `smme_status`
+--
+ALTER TABLE `smme_status`
+  MODIFY `ID` int(11) NOT NULL AUTO_INCREMENT;
+
+--
+-- AUTO_INCREMENT for table `smme_turnover`
+--
+ALTER TABLE `smme_turnover`
+  MODIFY `id` int(11) NOT NULL AUTO_INCREMENT;
+
+--
+-- AUTO_INCREMENT for table `timesheet`
+--
+ALTER TABLE `timesheet`
+  MODIFY `id` int(11) NOT NULL AUTO_INCREMENT;
+
+--
+-- AUTO_INCREMENT for table `timesheet_activity`
+--
+ALTER TABLE `timesheet_activity`
+  MODIFY `id` int(11) NOT NULL AUTO_INCREMENT;
+
+--
+-- AUTO_INCREMENT for table `timesheet_companies`
+--
+ALTER TABLE `timesheet_companies`
+  MODIFY `id` int(11) NOT NULL AUTO_INCREMENT;
+
+--
+-- AUTO_INCREMENT for table `timesheet_company_status`
+--
+ALTER TABLE `timesheet_company_status`
+  MODIFY `id` int(11) NOT NULL AUTO_INCREMENT;
+
+--
+-- AUTO_INCREMENT for table `timesheet_disbursement`
+--
+ALTER TABLE `timesheet_disbursement`
+  MODIFY `id` int(11) NOT NULL AUTO_INCREMENT;
+
+--
+-- AUTO_INCREMENT for table `timesheet_project`
+--
+ALTER TABLE `timesheet_project`
+  MODIFY `id` int(11) NOT NULL AUTO_INCREMENT;
+
+--
+-- AUTO_INCREMENT for table `timesheet_project_companies`
+--
+ALTER TABLE `timesheet_project_companies`
+  MODIFY `id` int(11) NOT NULL AUTO_INCREMENT;
+
+--
+-- AUTO_INCREMENT for table `timesheet_work_type`
+--
+ALTER TABLE `timesheet_work_type`
+  MODIFY `id` int(11) NOT NULL AUTO_INCREMENT;
+
+--
+-- AUTO_INCREMENT for table `training_event`
+--
+ALTER TABLE `training_event`
+  MODIFY `id` int(11) NOT NULL AUTO_INCREMENT;
+
+--
+-- AUTO_INCREMENT for table `training_event_attendance`
+--
+ALTER TABLE `training_event_attendance`
+  MODIFY `id` int(11) NOT NULL AUTO_INCREMENT;
+
+--
+-- AUTO_INCREMENT for table `training_event_invitations`
+--
+ALTER TABLE `training_event_invitations`
+  MODIFY `id` int(11) NOT NULL AUTO_INCREMENT;
+
+--
+-- AUTO_INCREMENT for table `training_event_status`
+--
+ALTER TABLE `training_event_status`
+  MODIFY `ID` int(11) NOT NULL AUTO_INCREMENT;
+
+--
+-- AUTO_INCREMENT for table `training_institude`
+--
+ALTER TABLE `training_institude`
+  MODIFY `id` int(11) NOT NULL AUTO_INCREMENT;
+
+--
+-- AUTO_INCREMENT for table `training_venue`
+--
+ALTER TABLE `training_venue`
+  MODIFY `id` int(11) NOT NULL AUTO_INCREMENT;
+
+--
+-- AUTO_INCREMENT for table `user`
+--
+ALTER TABLE `user`
+  MODIFY `id` int(5) NOT NULL AUTO_INCREMENT;
+
+--
+-- Constraints for dumped tables
+--
+
+--
+-- Constraints for table `address`
+--
+ALTER TABLE `address`
+  ADD CONSTRAINT `address_ibfk_1` FOREIGN KEY (`smme_id`) REFERENCES `smme` (`id`) ON DELETE CASCADE ON UPDATE CASCADE;
+
+--
+-- Constraints for table `bdsp_appointment`
+--
+ALTER TABLE `bdsp_appointment`
+  ADD CONSTRAINT `bdsp_appointment_ibfk_1` FOREIGN KEY (`bdsp_id`) REFERENCES `bdsp` (`id`),
+  ADD CONSTRAINT `bdsp_appointment_ibfk_2` FOREIGN KEY (`programme_id`) REFERENCES `programme` (`id`);
+
+--
+-- Constraints for table `bdsp_emp`
+--
+ALTER TABLE `bdsp_emp`
+  ADD CONSTRAINT `bdsp_emp_ibfk_1` FOREIGN KEY (`company`) REFERENCES `bdsp` (`id`);
+
+--
+-- Constraints for table `programme`
+--
+ALTER TABLE `programme`
+  ADD CONSTRAINT `programme_ibfk_1` FOREIGN KEY (`programme_type`) REFERENCES `programme_type` (`id`),
+  ADD CONSTRAINT `programme_ibfk_2` FOREIGN KEY (`generic_company_id`) REFERENCES `generic_company` (`id`);
+
+--
+-- Constraints for table `programme_course`
+--
+ALTER TABLE `programme_course`
+  ADD CONSTRAINT `programme_course_ibfk_1` FOREIGN KEY (`programme_id`) REFERENCES `programme` (`id`),
+  ADD CONSTRAINT `programme_course_ibfk_2` FOREIGN KEY (`course_id`) REFERENCES `course` (`id`),
+  ADD CONSTRAINT `programme_course_ibfk_3` FOREIGN KEY (`status`) REFERENCES `programme_course_status` (`ID`);
+
+--
+-- Constraints for table `programme_documents`
+--
+ALTER TABLE `programme_documents`
+  ADD CONSTRAINT `programme_document_fk1` FOREIGN KEY (`programme_id`) REFERENCES `programme` (`id`) ON DELETE CASCADE ON UPDATE CASCADE;
+
+--
+-- Constraints for table `service_provider_ratings`
+--
+ALTER TABLE `service_provider_ratings`
+  ADD CONSTRAINT `fk_service_provider_ratings_provider` FOREIGN KEY (`service_provider_id`) REFERENCES `raw_service_providers` (`ID`) ON DELETE CASCADE;
+
+--
+-- Constraints for table `service_provider_role`
+--
+ALTER TABLE `service_provider_role`
+  ADD CONSTRAINT `service_provider_role_ibfk_1` FOREIGN KEY (`service_provider_id`) REFERENCES `service_provider` (`id`) ON DELETE CASCADE ON UPDATE CASCADE,
+  ADD CONSTRAINT `service_provider_role_ibfk_2` FOREIGN KEY (`service_type_id`) REFERENCES `service_type` (`id`);
+
+--
+-- Constraints for table `smme_appointment`
+--
+ALTER TABLE `smme_appointment`
+  ADD CONSTRAINT `smme_appointment_ibfk_1` FOREIGN KEY (`smme_id`) REFERENCES `smme` (`id`),
+  ADD CONSTRAINT `smme_appointment_ibfk_2` FOREIGN KEY (`programme_id`) REFERENCES `programme` (`id`),
+  ADD CONSTRAINT `smme_appointment_ibfk_3` FOREIGN KEY (`status`) REFERENCES `smme_status` (`ID`);
+
+--
+-- Constraints for table `smme_contacts`
+--
+ALTER TABLE `smme_contacts`
+  ADD CONSTRAINT `smme_contacts_fk1` FOREIGN KEY (`smme_id`) REFERENCES `smme` (`id`) ON DELETE CASCADE;
+
+--
+-- Constraints for table `smme_employee_stats`
+--
+ALTER TABLE `smme_employee_stats`
+  ADD CONSTRAINT `smme_employee_stats_fk1` FOREIGN KEY (`smme_id`) REFERENCES `smme` (`id`) ON DELETE CASCADE;
+
+--
+-- Constraints for table `smme_turnover`
+--
+ALTER TABLE `smme_turnover`
+  ADD CONSTRAINT `smme_turnover_fk1` FOREIGN KEY (`smme_id`) REFERENCES `smme` (`id`) ON DELETE CASCADE;
+
+--
+-- Constraints for table `timesheet`
+--
+ALTER TABLE `timesheet`
+  ADD CONSTRAINT `fk_timesheet_activity` FOREIGN KEY (`activity_id`) REFERENCES `timesheet_activity` (`id`),
+  ADD CONSTRAINT `fk_timesheet_work_type` FOREIGN KEY (`work_type_id`) REFERENCES `timesheet_work_type` (`id`),
+  ADD CONSTRAINT `timesheet_project_fk1` FOREIGN KEY (`project_id`) REFERENCES `timesheet_project` (`id`);
+
+--
+-- Constraints for table `training_event`
+--
+ALTER TABLE `training_event`
+  ADD CONSTRAINT `training_event_ibfk_1` FOREIGN KEY (`programme_course_id`) REFERENCES `programme_course` (`id`),
+  ADD CONSTRAINT `training_event_ibfk_2` FOREIGN KEY (`service_provider_id`) REFERENCES `service_provider` (`id`),
+  ADD CONSTRAINT `training_event_ibfk_3` FOREIGN KEY (`status_id`) REFERENCES `training_event_status` (`ID`),
+  ADD CONSTRAINT `training_event_ibfk_4` FOREIGN KEY (`venue_id`) REFERENCES `training_venue` (`id`);
+
+--
+-- Constraints for table `training_event_attendance`
+--
+ALTER TABLE `training_event_attendance`
+  ADD CONSTRAINT `training_event_attendance_ibfk_1` FOREIGN KEY (`smme_id`) REFERENCES `smme` (`id`) ON DELETE CASCADE,
+  ADD CONSTRAINT `training_event_attendance_ibfk_2` FOREIGN KEY (`event_id`) REFERENCES `training_event` (`id`) ON DELETE CASCADE;
+
+--
+-- Constraints for table `training_event_invitations`
+--
+ALTER TABLE `training_event_invitations`
+  ADD CONSTRAINT `training_event_invitations_ibfk_1` FOREIGN KEY (`training_event_id`) REFERENCES `training_event` (`id`) ON DELETE CASCADE,
+  ADD CONSTRAINT `training_event_invitations_ibfk_2` FOREIGN KEY (`smme_id`) REFERENCES `smme` (`id`) ON DELETE CASCADE;
+COMMIT;
+
+/*!40101 SET CHARACTER_SET_CLIENT=@OLD_CHARACTER_SET_CLIENT */;
+/*!40101 SET CHARACTER_SET_RESULTS=@OLD_CHARACTER_SET_RESULTS */;
+/*!40101 SET COLLATION_CONNECTION=@OLD_COLLATION_CONNECTION */;
