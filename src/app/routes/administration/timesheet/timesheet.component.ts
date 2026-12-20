@@ -1,5 +1,5 @@
 import { Component, ElementRef, OnDestroy, OnInit, ViewChild } from '@angular/core';
-import { MatDialog } from '@angular/material/dialog';
+import { MatLegacyDialog as MatDialog } from '@angular/material/legacy-dialog';
 import { MatExpansionPanel } from '@angular/material/expansion';
 import { ToastService } from 'src/app/shared/services/toast.service';
 import { TimesheetFormComponent, TimesheetFormResult } from './timesheet-form/timesheet-form.component';
