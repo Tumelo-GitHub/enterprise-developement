@@ -8,11 +8,18 @@ export class AssessmentEventService {
     { id: 1, name: 'Sample Bakery' },
     { id: 2, name: 'Sample Traders' },
   ];
+  readonly programmes = ['Enterprise Support', 'Programme B'];
+  readonly assessmentTypes = ['Baseline Diagnostic', 'Mid-Term Growth Review', 'Financial & Tax Readiness', 'Exit & Graduation Audit'];
+  readonly bdspStaff = ['Employee A', 'Employee B', 'Employee C'];
 
   private events: AssessmentEvent[] = [{
     id: 1, smme: 1, smmeName: 'Sample Bakery', programme: 'Enterprise Support',
-    assessment_date: '2027-01-15T10:00', status: 'scheduled', scheduled_by: 'Test User',
-    participants: [{ type: 'smme', name: 'Sam Sample', role: 'Owner' }],
+    assessment_types: ['Baseline Diagnostic'], assessment_date: '2027-01-15', status: 'scheduled',
+    scheduled_by: 'Test User', scheduled_date: '2026-12-22',
+    participants: [
+      { type: 'bdsp', name: 'Employee A', role: '' },
+      { type: 'smme', name: 'Sam Sample', role: 'Owner' },
+    ],
   }];
 
   getAll(): Observable<AssessmentEvent[]> {

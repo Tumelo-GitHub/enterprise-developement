@@ -21,7 +21,7 @@
 
       <ng-container *ngIf="newStatus">
         <select class="nw-input" aria-label="New status" [(ngModel)]="newStatus">
-          <option *ngFor="let s of statuses" [ngValue]="s">{{ s | titlecase }}</option>
+          <option *ngFor="let s of statuses" [ngValue]="s">{{ s.replace('_', ' ') | titlecase }}</option>
         </select>
         <button type="button" class="nw-btn-primary" [disabled]="newStatus === event.status" (click)="saveStatus()">Save status</button>
         <button type="button" class="nw-btn-ghost" (click)="newStatus = undefined">Cancel</button>
@@ -30,10 +30,40 @@
 
     <app-card>
       <div class="nw-grid">
-        <div><span class="nw-muted nw-small">Date</span><div>{{ event.assessment_date | date:'dd MMM yyyy, HH:mm' }}</div></div>
-        <div><span class="nw-muted nw-small">Programme</span><div>{{ event.programme }}</div></div>
-        <div><span class="nw-muted nw-small">Scheduled by</span><div>{{ event.scheduled_by || '-' }}</div></div>
-        <div class="full"><span class="nw-muted nw-small">Related assessments</span><div>{{ event.related_assessments || '-' }}</div></div>
+        <div>
+          <span class="nw-muted nw-small">Date</span>
+          <div>
+            {{ event.assessment_date | date:'dd MMM yyyy' }}
+          </div>
+        </div>
+
+        <div>
+          <span class="nw-muted nw-small">Programme</span>
+          <div>
+            {{ event.programme }}
+          </div>
+        </div>
+
+        <div>
+          <span class="nw-muted nw-small">Scheduled by</span>
+          <div>
+            {{ event.scheduled_by || '-' }}
+          </div>
+        </div>
+
+        <div class="full">
+          <span class="nw-muted nw-small">Related assessments</span>
+          <div>
+            {{ event.related_assessments || '-' }}
+          </div>
+        </div>
+      </div>
+
+      <div>
+        <span class="nw-muted nw-small">Assessment types</span>
+        <div>
+          {{ event.assessment_types.join(', ') || '-' }}
+        </div>
       </div>
     </app-card>
 

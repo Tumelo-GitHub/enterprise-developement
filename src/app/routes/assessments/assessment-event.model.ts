@@ -1,4 +1,4 @@
-export type EventStatus = 'requested' | 'scheduled' | 'completed' | 'postponed' | 'cancelled';
+export type EventStatus = 'draft' | 'scheduled' | 'in_progress' | 'assessed' | 'under_review' | 'approved' | 'declined';
 
 export interface Participant {
   type: 'bdsp' | 'smme' | 'other';
@@ -11,9 +11,12 @@ export interface AssessmentEvent {
   smme: number;
   smmeName: string;
   programme: string;
+  assessment_types: string[];
   assessment_date: string;
   status: EventStatus;
   related_assessments?: string;
-  scheduled_by?: string;
+  scheduled_by: string;
+  scheduled_date: string;
+  status_comment?: string;
   participants: Participant[];
 }

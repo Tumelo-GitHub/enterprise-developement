@@ -15,7 +15,7 @@
           <tr class="clickable" *ngFor="let e of events" (click)="open(e.id)">
             <td>{{ e.smmeName }}</td>
             <td>{{ e.programme }}</td>
-            <td>{{ e.assessment_date | date:'dd MMM yyyy, HH:mm' }}</td>
+            <td>{{ e.assessment_date | date:'dd MMM yyyy' }}</td>
             <td><app-status-chip [status]="e.status"></app-status-chip></td>
           </tr>
         </tbody>
