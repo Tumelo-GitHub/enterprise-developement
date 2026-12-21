@@ -1,1 +1,49 @@
-<p>event-detail works!</p>
+<div class="nw-stack">
+  <p *ngIf="loading" class="nw-muted">Loading...</p>
+  <p *ngIf="!loading && !event" class="nw-muted">Event not found.</p>
+
+  <ng-container *ngIf="event">
+    <div>
+      <button type="button" class="nw-btn-ghost" (click)="back()">← Events</button>
+    </div>
+
+    <app-page-header [title]="event.smmeName">
+      <button type="button" class="nw-btn-ghost" (click)="edit()">Edit</button>
+      <button type="button" class="nw-btn-primary" disabled title="Coming with the Business Assessment issue">
+        Start business assessment
+      </button>
+    </app-page-header>
+
+    <div>
+      <app-status-chip [status]="event.status"></app-status-chip>
+    </div>
+
+    <app-card>
+      <div class="nw-grid">
+        <div><span class="nw-muted nw-small">Date</span><div>{{ event.assessment_date | date:'dd MMM yyyy, HH:mm' }}</div></div>
+        <div><span class="nw-muted nw-small">Programme</span><div>{{ event.programme }}</div></div>
+        <div><span class="nw-muted nw-small">Scheduled by</span><div>{{ event.scheduled_by || '-' }}</div></div>
+        <div class="full"><span class="nw-muted nw-small">Related assessments</span><div>{{ event.related_assessments || '-' }}</div></div>
+      </div>
+    </app-card>
+
+    <app-card title="Participants">
+      <p class="nw-muted nw-small" *ngIf="!event.participants?.length">No participants.</p>
+      <ul class="plist">
+        <li *ngFor="let p of event.participants">
+          <span class="avatar">{{ p.name[0] }}</span>
+          <span class="strong">{{ p.name }}</span>
+          <span class="nw-muted nw-small">{{ p.role }} · {{ p.type }}</span>
+        </li>
+      </ul>
+    </app-card>
+
+    <app-card title="Change status">
+      <div class="actions left">
+        <button type="button" class="nw-btn-ghost" (click)="setStatus('completed')">Completed</button>
+        <button type="button" class="nw-btn-ghost" (click)="setStatus('postponed')">Postponed</button>
+        <button type="button" class="nw-btn-ghost" (click)="setStatus('cancelled')">Cancelled</button>
+      </div>
+    </app-card>
+  </ng-container>
+</div>

@@ -1,65 +1,54 @@
-import { Component, OnInit } from '@angular/core';
-
-import { FormArray, FormBuilder, FormGroup, Validators } from '@angular/forms';
+import { Component, OnInit, inject } from '@angular/core';
+import { FormArray, FormBuilder, Validators } from '@angular/forms';
 import { ActivatedRoute, Router } from '@angular/router';
-
+import { EventStatus, Participant } from '../assessment-event.model';
 import { AssessmentEventService } from '../services/assessment-event.service';
 
 @Component({
   selector: 'app-event-form',
+  standalone: false,
   templateUrl: './event-form.component.html',
-  styleUrl: './event-form.component.scss'
+  styleUrls: ['./event-form.component.scss'],
 })
-
 export class EventFormComponent implements OnInit {
-  id?: number;
-  savings = false;
-  form: FormGroup;
-  statuses = ['requested', 'scheduled', 'completed', 'postponed', 'cancelled'];
-  smmes = [{ id: 1, name: 'Sample Bakery'}, { id: 2 , name: 'Sample Tech Co' }]; // Replace with API to pull actual smmes
+  private fb = inject(FormBuilder);
+  private route = inject(ActivatedRoute);
+  private router = inject(Router);
+  private service = inject(AssessmentEventService);
 
-  constructor(
-    private fb: FormBuilder,
-    private route: ActivatedRoute,
-    private router: Router,
-    private service: AssessmentEventService,
-  ) {
-      this.form = this.fb.group({
-        ssme: [null, Validators.required],
-        programme: ['', Validators.required],
-        assessment_date: ['', Validators.required],
-        status: ['', Validators.required],
-        related_assessments: [''],
-        partcipants: this.fb.array([]),
-      });
+  id = 0;
+  saving = false;
+  smmes = this.service.smmes;
+  statuses: EventStatus[] = ['requested', 'scheduled', 'completed', 'postponed', 'cancelled'];
+
+  form = this.fb.nonNullable.group({
+    smme: this.fb.control<number | null>(null, Validators.required),
+    programme: ['', Validators.required],
+    assessment_date: ['', Validators.required],
+    status: this.fb.nonNullable.control<EventStatus>('scheduled'),
+    related_assessments: [''],
+    participants: this.fb.array<any>([]),
+  });
+
+  get participants(): FormArray {
+    return this.form.controls.participants;
   }
-
-  get participants(): FormArray { return this.form.get('participants') as FormArray; }
 
   ngOnInit(): void {
-    const id = this.route.snapshot.paramMap.get('id');
-    
-    if (id) {
-      this.id = +id;
-      this.service.get(this.id).subscribe((e: any) => {
-
-        if (!e) { return; }
-
-        (e.partcipants || []).forEach((p: any)=> this.addParticipant(p));
-        this.form.patchValue(e);
-      });
-    }
+    this.id = Number(this.route.snapshot.paramMap.get('id'));
+    if (!this.id) return;
+    this.service.get(this.id).subscribe(event => {
+      if (!event) return;
+      event.participants.forEach(p => this.addParticipant(p));
+      this.form.patchValue(event);
+    });
   }
 
-  addParticipant(p?: { type?: string; name?: string; role?: string }): void {
-    this.participants.push(this.fb.group({
-      type: [p?.type || 'bdsp'],
-      name: [p?.name || '', Validators.required],
-      role: [p?.role || ''],
-    }));
+  addParticipant(p: Participant = { type: 'bdsp', name: '', role: '' }): void {
+    this.participants.push(this.fb.nonNullable.group({ ...p }));
   }
 
-  removeParticipant(i: number): void { 
+  removeParticipant(i: number): void {
     this.participants.removeAt(i);
   }
 
@@ -68,15 +57,14 @@ export class EventFormComponent implements OnInit {
       this.form.markAllAsTouched();
       return;
     }
-
-    this.savings = true;
-    const v = this.form.value;
-    const smmeName = this.smmes.find(s => s.id === +v.smme)?.name;
-
-    this.service.save({ ...v, id: this.id, smme: +v.smme, smmeName }).subscirbe(e => {
-      this.saving = false;
-      this.router.navigate(['/assessments/events', e.id]);
-    })
+    this.saving = true;
+    const value = this.form.getRawValue();
+    const data = { ...value, smme: value.smme!, participants: value.participants as Participant[] };
+    const request = this.id ? this.service.update(this.id, data) : this.service.create(data);
+    request.subscribe(() => this.cancel());
   }
 
+  cancel(): void {
+    this.router.navigate(['/assessments/events']);
+  }
 }

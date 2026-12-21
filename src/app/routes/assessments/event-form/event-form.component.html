@@ -1,13 +1,60 @@
-<div class="page">
-    <div class="page-header">
-        <div>
-            <h1>{{ id ? 'Edit event' : 'Schedule event' }}</h1>
-            <p class="muted">Set up an assessment event for an SMME</p>
+<div class="nw-stack">
+  <app-page-header
+    [title]="id ? 'Edit event' : 'Schedule event'"
+    subtitle="Set up an assessment event for an SMME">
+  </app-page-header>
+
+  <form [formGroup]="form" (ngSubmit)="submit()" class="form">
+    <app-card>
+      <div class="nw-grid">
+        <label>SMME *
+          <select class="nw-input" formControlName="smme">
+            <option [ngValue]="null" disabled>Select SMME</option>
+            <option *ngFor="let s of smmes" [ngValue]="s.id">{{ s.name }}</option>
+          </select>
+          <span class="error" *ngIf="form.get('smme')?.touched && form.get('smme')?.invalid">Required</span>
+        </label>
+        <label>Programme *
+          <input class="nw-input" formControlName="programme" placeholder="e.g. Enterprise Support">
+          <span class="error" *ngIf="form.get('programme')?.touched && form.get('programme')?.invalid">Required</span>
+        </label>
+        <label>Date and time *
+          <input class="nw-input" type="datetime-local" formControlName="assessment_date">
+          <span class="error" *ngIf="form.get('assessment_date')?.touched && form.get('assessment_date')?.invalid">Required</span>
+        </label>
+        <label>Status
+          <select class="nw-input" formControlName="status">
+            <option *ngFor="let s of statuses" [value]="s">{{ s | titlecase }}</option>
+          </select>
+        </label>
+        <label class="full">Related assessments
+          <input class="nw-input" formControlName="related_assessments" placeholder="Optional notes or references">
+        </label>
+      </div>
+    </app-card>
+
+    <app-card title="Participants">
+      <button card-actions type="button" class="nw-btn-ghost" (click)="addParticipant()">+ Add participant</button>
+      <p class="nw-muted nw-small" *ngIf="!participants.length">No participants added yet.</p>
+      <div class="participants" formArrayName="participants">
+        <div class="participant" *ngFor="let p of participants.controls; let i = index" [formGroupName]="i">
+          <select class="nw-input" formControlName="type">
+            <option value="bdsp">BDSP staff</option>
+            <option value="smme">SMME contact</option>
+            <option value="other">Other</option>
+          </select>
+          <input class="nw-input" formControlName="name" placeholder="Full name">
+          <input class="nw-input" formControlName="role" placeholder="Role">
+          <button type="button" class="nw-icon-btn" aria-label="Remove" (click)="removeParticipant(i)">
+            <mat-icon>delete</mat-icon>
+          </button>
         </div>
+      </div>
+    </app-card>
+
+    <div class="actions">
+      <button type="button" class="nw-btn-ghost" (click)="cancel()">Cancel</button>
+      <button type="submit" class="nw-btn-primary" [disabled]="saving">{{ id ? 'Save changes' : 'Schedule event' }}</button>
     </div>
-
-    <form [formGroup]="form" (ngSubmit)="submit()" class="form">
-        
-    </form>
-
+  </form>
 </div>
