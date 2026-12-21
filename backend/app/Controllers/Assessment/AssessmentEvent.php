@@ -11,10 +11,6 @@ use Exception;
 
 class AssessmentEvent extends BaseController
 {
-    /**
-     * Get all assessment events
-     * @return Response
-     */
     public function getAll()
     {
         $model = new AssessmentEventModel();
@@ -23,7 +19,7 @@ class AssessmentEvent extends BaseController
         try {
             $events = $model->findAll();
 
-            if (!$events || count($events) == 0)
+            if (!$events)
                 return $this->response
                     ->setStatusCode(ResponseInterface::HTTP_NOT_FOUND)
                     ->setJSON([
@@ -45,4 +41,35 @@ class AssessmentEvent extends BaseController
         }
 
     }
+
+    public function getEventById($id)
+    {
+        $model = new AssessmentEventModel();
+
+        try {
+            $event = $model->find($id);
+
+            if (!$event)
+                return $this->response
+                    ->setStatusCode(ResponseInterface::HTTP_NOT_FOUND)
+                    ->setJSON([
+                        'message' => 'No event found'
+                    ]);
+
+            return $this->response
+                ->setStatusCode(ResponseInterface::HTTP_OK)
+                ->setJSON([
+                    'message' => 'success',
+                    'data' => $event
+                ]);
+
+        } catch (Exception $ex) {
+            return $this->response
+                ->setStatusCode(ResponseInterface::HTTP_INTERNAL_SERVER_ERROR)
+                ->setJSON([
+                    'message' => 'Error fetching events'
+                ]);
+        }
+    }
+
 }
