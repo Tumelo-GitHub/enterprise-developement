@@ -51,7 +51,7 @@ class SmmeModel extends Model
         $db = db_connect();
         $smme = $this->db->query('SELECT smme.*, street_address_1, street_address_2, city, province, code, country, address_note FROM smme, address WHERE smme.ID = address.smme_id')->getResultArray();
     
-        if (!$smme) throw new Exception('Could not find Smme for specified ID');
+        if (!$smme) throw new Exception('Could not find Smme for specified ID'); //this exception should be updated
 
         return $smme;
     }
