@@ -154,6 +154,9 @@ $routes->group('api', ['namespace' => 'App\Controllers', 'filter' => 'staff'], s
     // programme documents
     $routes->get('programme-documents/programme/(:num)', 'ProgrammeDocument::index/$1');
     $routes->post('programme-documents', 'ProgrammeDocument::create');
+
+    // Assessments
+    $routes->get('assessment/events', "AssessmentEvent::getAll");
 });
 
 // Timesheet setup: projects, companies and companies within projects. Admin only.
