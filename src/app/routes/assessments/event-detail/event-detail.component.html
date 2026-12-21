@@ -14,8 +14,18 @@
       </button>
     </app-page-header>
 
-    <div>
+    <div class="status-bar">
+      <span class="nw-muted">Status</span>
       <app-status-chip [status]="event.status"></app-status-chip>
+      <button *ngIf="!newStatus" type="button" class="nw-btn-ghost" (click)="newStatus = event.status">Change status</button>
+
+      <ng-container *ngIf="newStatus">
+        <select class="nw-input" aria-label="New status" [(ngModel)]="newStatus">
+          <option *ngFor="let s of statuses" [ngValue]="s">{{ s | titlecase }}</option>
+        </select>
+        <button type="button" class="nw-btn-primary" [disabled]="newStatus === event.status" (click)="saveStatus()">Save status</button>
+        <button type="button" class="nw-btn-ghost" (click)="newStatus = undefined">Cancel</button>
+      </ng-container>
     </div>
 
     <app-card>
@@ -37,13 +47,6 @@
         </li>
       </ul>
     </app-card>
-
-    <app-card title="Change status">
-      <div class="actions left">
-        <button type="button" class="nw-btn-ghost" (click)="setStatus('completed')">Completed</button>
-        <button type="button" class="nw-btn-ghost" (click)="setStatus('postponed')">Postponed</button>
-        <button type="button" class="nw-btn-ghost" (click)="setStatus('cancelled')">Cancelled</button>
-      </div>
-    </app-card>
+    
   </ng-container>
 </div>
