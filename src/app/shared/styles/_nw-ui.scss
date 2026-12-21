@@ -1,0 +1,114 @@
+.nw-btn-primary {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 20px;
+  border: 0;
+  border-radius: 999px;
+  background: #086868;
+  color: #fff;
+  font:
+    500 14px Inter,
+    sans-serif;
+  cursor: pointer;
+  &:hover {
+    background: #064e4e;
+  }
+  &:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+  }
+}
+.nw-btn-ghost {
+  padding: 6px 14px;
+  border-radius: 999px;
+  border: 1px solid var(--nw-border, #dce6e6);
+  background: var(--nw-surface, #fff);
+  color: var(--nw-text, #12302f);
+  cursor: pointer;
+  &:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+  }
+}
+.nw-icon-btn {
+  border: 0;
+  background: transparent;
+  border-radius: 999px;
+  width: 32px;
+  height: 32px;
+  cursor: pointer;
+  color: var(--nw-muted, #5b7372);
+  &:hover {
+    background: var(--nw-tint, #e6f2f2);
+    color: #086868;
+  }
+}
+
+.nw-input {
+  width: 100%;
+  padding: 8px 12px;
+  border-radius: 10px;
+  font:
+    400 14px Inter,
+    sans-serif;
+  background: var(--nw-bg, #f5f8f8);
+  color: var(--nw-text, #12302f);
+  border: 1px solid var(--nw-border, #dce6e6);
+  &:focus {
+    outline: 2px solid #0898a8;
+    background: var(--nw-surface, #fff);
+  }
+}
+
+.nw-table-wrap {
+  overflow-x: auto;
+  border: 1px solid var(--nw-border, #dce6e6);
+  border-radius: 10px;
+}
+.nw-table {
+  width: 100%;
+  border-collapse: collapse;
+  text-align: left;
+  font-size: 14px;
+  color: var(--nw-text, #12302f);
+  th {
+    background: var(--nw-bg, #f5f8f8);
+    color: var(--nw-muted, #5b7372);
+    font:
+      500 12px Inter,
+      sans-serif;
+    padding: 12px;
+    height: 44px;
+  }
+  td {
+    padding: 8px 12px;
+    height: 44px;
+    border-top: 1px solid var(--nw-border, #dce6e6);
+  }
+  tbody tr.clickable {
+    cursor: pointer;
+    &:hover {
+      background: var(--nw-tint, #e6f2f2);
+    }
+  }
+}
+
+.nw-muted {
+  color: var(--nw-muted, #5b7372);
+}
+.nw-small {
+  font-size: 12px;
+}
+.nw-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  gap: 16px;
+}
+.nw-stack {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  max-width: 1440px;
+  margin: 0 auto;
+}
