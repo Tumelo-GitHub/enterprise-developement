@@ -2,7 +2,7 @@
 
 namespace App\Controllers\BDSP;
 
-use App\Models\BdspEmpModel;
+use App\Models\BDSP\BdspEmpModel;
 use App\Controllers\BaseController;
 use CodeIgniter\HTTP\Response;
 use CodeIgniter\HTTP\ResponseInterface;

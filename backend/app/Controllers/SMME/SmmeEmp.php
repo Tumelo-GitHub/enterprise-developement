@@ -2,7 +2,7 @@
 
 namespace App\Controllers\SMME;
 
-use App\Models\SmmeEmpModel;
+use App\Models\SMME\SmmeEmpModel;
 use App\Controllers\BaseController;
 use CodeIgniter\HTTP\Response;
 use CodeIgniter\HTTP\ResponseInterface;

@@ -2,11 +2,11 @@
 
 namespace App\Controllers\SMME;
 
-use App\Models\SmmeModel;
+use App\Models\SMME\SmmeModel;
 use App\Models\AddressModel;
-use App\Models\SmmeContactModel;
+use App\Models\SMME\SmmeContactModel;
 use App\Models\AnnualTurnoverModel;
-use App\Models\SmmeEmpStatsModel;
+use App\Models\SMME\SmmeEmpStatsModel;
 use App\Controllers\BaseController;
 use CodeIgniter\HTTP\Response;
 use CodeIgniter\HTTP\ResponseInterface;

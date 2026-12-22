@@ -2,8 +2,8 @@
 
 namespace App\Controllers\Timesheet;
 
-// use App\Controllers\BaseController;
-use App\Models\TimesheetDisbursementModel;
+use App\Controllers\BaseController;
+use App\Models\Training\TimesheetDisbursementModel;
 use CodeIgniter\HTTP\Response;
 use CodeIgniter\HTTP\ResponseInterface;
 use Exception;

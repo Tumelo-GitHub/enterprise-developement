@@ -2,9 +2,10 @@
 
 namespace App\Controllers\Timesheet;
 
-use App\Models\TimesheetCompanyModel;
-use App\Models\TimesheetProjectCompanyModel;
-use App\Models\TimesheetProjectModel;
+use App\Controllers\BaseController;
+use App\Models\Timesheet\TimesheetCompanyModel;
+use App\Models\Timesheet\TimesheetProjectCompanyModel;
+use App\Models\Timesheet\TimesheetProjectModel;
 use CodeIgniter\HTTP\ResponseInterface;
 
 /**

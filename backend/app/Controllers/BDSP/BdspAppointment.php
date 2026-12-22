@@ -2,7 +2,7 @@
 
 namespace App\Controllers\BDSP;
 
-use App\Models\BdspAppointmentModel;
+use App\Models\BDSP\BdspAppointmentModel;
 use App\Controllers\BaseController;
 use CodeIgniter\HTTP\Response;
 use CodeIgniter\HTTP\ResponseInterface;

@@ -1,9 +1,9 @@
 <?php
 
-namespace App\Controllers;
+namespace App\Controllers\Progamme;
 
-use App\Models\ProgrammeDocumentModel;
-// use App\Controllers\BaseController;
+use App\Models\Programme\ProgrammeDocumentModel;
+use App\Controllers\BaseController;
 use CodeIgniter\HTTP\Response;
 use CodeIgniter\HTTP\ResponseInterface;
 use Exception;

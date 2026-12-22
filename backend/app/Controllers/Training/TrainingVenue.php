@@ -2,7 +2,7 @@
 
 namespace App\Controllers\Training;
 
-use App\Models\TrainingVenueModel;
+use App\Models\Training\TrainingVenueModel;
 use App\Controllers\BaseController;
 use CodeIgniter\HTTP\Response;
 use CodeIgniter\HTTP\ResponseInterface;

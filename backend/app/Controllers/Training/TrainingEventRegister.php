@@ -2,7 +2,7 @@
 
 namespace App\Controllers\Training;
 
-use App\Models\TrainingEventRegisterModel;
+use App\Models\Training\TrainingEventRegisterModel;
 use App\Controllers\BaseController;
 use CodeIgniter\HTTP\Response;
 use CodeIgniter\HTTP\ResponseInterface;

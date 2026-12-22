@@ -3,8 +3,8 @@
 namespace App\Controllers\ServiceProvider;
 
 use App\Controllers\BaseController;
-use App\Models\RawServiceProviderModel;
-use App\Models\ServiceProviderRatingModel;
+use App\Models\ServiceProvider\RawServiceProviderModel;
+use App\Models\ServiceProvider\ServiceProviderRatingModel;
 use CodeIgniter\HTTP\Response;
 use CodeIgniter\HTTP\ResponseInterface;
 use Exception;

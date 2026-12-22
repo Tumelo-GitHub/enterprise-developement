@@ -1,6 +1,6 @@
 <?php
 
-namespace App\Models;
+namespace App\Models\SMME;
 
 use CodeIgniter\Model;
 use Exception;

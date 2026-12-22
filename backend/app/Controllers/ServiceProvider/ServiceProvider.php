@@ -2,8 +2,8 @@
 
 namespace App\Controllers\ServiceProvider;
 
-use App\Models\ServiceProviderModel;
-use App\Models\ServiceProviderRoleModel;
+use App\Models\ServiceProvider\ServiceProviderModel;
+use App\Models\ServiceProvider\ServiceProviderRoleModel;
 use App\Controllers\BaseController;
 use CodeIgniter\HTTP\Response;
 use CodeIgniter\HTTP\ResponseInterface;

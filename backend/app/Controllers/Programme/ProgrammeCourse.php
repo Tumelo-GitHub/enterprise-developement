@@ -1,9 +1,9 @@
 <?php
 
-namespace App\Controllers;
+namespace App\Controllers\Programme;
 
-use App\Models\ProgrammeCourseModel;
-// use App\Controllers\BaseController;
+use App\Models\Programme\ProgrammeCourseModel;
+use App\Controllers\BaseController;
 use CodeIgniter\HTTP\Response;
 use CodeIgniter\HTTP\ResponseInterface;
 use Exception;

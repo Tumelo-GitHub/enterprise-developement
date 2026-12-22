@@ -2,12 +2,12 @@
 
 namespace App\Controllers\Training;
 
-use App\Models\TrainingEventModel;
-use App\Models\TrainingEventInvitedSmmeModel;
-use App\Models\ProgrammeCourseModel;
+use App\Models\Training\TrainingEventModel;
+use App\Models\Training\TrainingEventInvitedSmmeModel;
+use App\Models\Programme\ProgrammeCourseModel;
 use App\Libraries\MyMobileAPI;
-use App\Models\SmmeContactModel;
-use App\Models\TrainingEventRegisterModel;
+use App\Models\SMME\SmmeContactModel;
+use App\Models\Training\TrainingEventRegisterModel;
 use App\Controllers\BaseController;
 use CodeIgniter\HTTP\Response;
 use CodeIgniter\HTTP\ResponseInterface;

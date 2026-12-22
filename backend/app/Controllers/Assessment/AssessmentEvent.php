@@ -3,13 +3,12 @@
 namespace App\Controllers\Assessment;
 
 use App\Controllers\BaseController;
-use App\Enums\AssessmentEventStatus;
-use App\Models\AssessmentEventModel;
+use App\Enums\Assessment\AssessmentEventStatus;
+use App\Models\Assessment\AssessmentEventModel;
 
 use CodeIgniter\HTTP\ResponseInterface;
 use Exception;
 
-use App\Enums\AssessmentEventStatus;
 class AssessmentEvent extends BaseController
 {
     public function getAll()
@@ -74,14 +73,15 @@ class AssessmentEvent extends BaseController
     }
 
     public function create()
-    {
+    { 
+    
         $statuses = implode(',', array_column(AssessmentEventStatus::cases(), 'value'));
 
         $rules = [
             'smme_id' => 'required',
             'programme_id' => 'required',
             'assessment_date' => 'required',
-            'status' => 'required|in_list[$statuses]',
+            'status' => "required|in_list[$statuses]",
             'bdsp_participant' => 'required'
         ];
 

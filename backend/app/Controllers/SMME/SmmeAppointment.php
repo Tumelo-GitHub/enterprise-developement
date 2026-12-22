@@ -2,7 +2,7 @@
 
 namespace App\Controllers\SMME;
 
-use App\Models\SmmeAppointmentModel;
+use App\Models\SMME\SmmeAppointmentModel;
 use App\Controllers\BaseController;
 use CodeIgniter\HTTP\Response;
 use CodeIgniter\HTTP\ResponseInterface;
