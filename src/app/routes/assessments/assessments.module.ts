@@ -9,6 +9,7 @@ import { EventListComponent } from './event-list/event-list.component';
 import { EventFormComponent } from './event-form/event-form.component';
 import { EventDetailComponent } from './event-detail/event-detail.component';
 import { AssessmentTypesComponent } from './assessment-types/assessment-types.component';
+import { BusinessAssessmentComponent } from './business-assessment/business-assessment.component';
 
 
 @NgModule({
@@ -16,7 +17,8 @@ import { AssessmentTypesComponent } from './assessment-types/assessment-types.co
     EventListComponent,
     EventFormComponent,
     EventDetailComponent,
-    AssessmentTypesComponent
+    AssessmentTypesComponent,
+    BusinessAssessmentComponent
   ],
   imports: [
     CommonModule,
