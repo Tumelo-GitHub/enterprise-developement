@@ -35,6 +35,7 @@
         "sort-packages": true
     },
     "scripts": {
-        "test": "@php vendor/bin/phpunit"
+        "test": "@php vendor/bin/phpunit",
+        "start": "php8.5 spark serve"
     }
 }
