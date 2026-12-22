@@ -1023,3 +1023,13 @@
   .submenu-item.active::before { background: #6fd0d0; }
   .modern-toolbar { background: #064e4e !important; box-shadow: none; border-bottom-color: #24403f; }
 }
+// Bigger top bar
+.sidenav-header { height: 72px; }
+.modern-toolbar { height: 72px; }
+.page-content { top: 72px; }
+.modern-toolbar .toolbar-action-btn { width: 44px; height: 44px; }
+.modern-toolbar .toolbar-action-btn mat-icon { font-size: 24px; width: 24px; height: 24px; }
+.modern-toolbar .toolbar-action-btn.profile-menu-btn mat-icon { font-size: 30px; width: 30px; height: 30px; }
+.modern-toolbar .company-branding { padding: 8px 18px; }
+.modern-toolbar .company-branding .company-name { font-size: 16px; }
+.sidenav .sidenav-header .brand-text { font-size: 20px; }

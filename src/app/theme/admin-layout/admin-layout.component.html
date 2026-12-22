@@ -18,34 +18,6 @@
       </div>
     </div>
 
-    <!-- Modern User Panel -->
-    <div class="user-panel">
-      <mat-card class="user-card">
-        <mat-card-content class="user-card-content">
-          <div class="user-avatar">
-            <img src="../../../assets/images/logo-no-bg-3.png" alt="profile" />
-          </div>
-          <div class="user-info">
-            <h4 class="user-name">
-              {{ user.first_name + " " + user.last_name }}
-            </h4>
-            <p class="user-email">{{ user.email }}</p>
-          </div>
-          <div class="user-actions">
-            <button
-              mat-icon-button
-              class="action-btn logout-btn"
-              matTooltip="Logout"
-              matTooltipPosition="right"
-              (click)="logout()"
-            >
-              <mat-icon>exit_to_app</mat-icon>
-            </button>
-          </div>
-        </mat-card-content>
-      </mat-card>
-    </div>
-
     <!-- Navigation Menu -->
     <div class="navigation-menu">
       <!-- Dashboard Link -->
