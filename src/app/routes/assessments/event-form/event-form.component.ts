@@ -3,6 +3,7 @@ import { FormArray, FormBuilder, Validators } from '@angular/forms';
 import { ActivatedRoute, Router } from '@angular/router';
 import { EventStatus, Participant } from '../assessment-event.model';
 import { AssessmentEventService } from '../services/assessment-event.service';
+import { AssessmentTypeService } from '../assessment-types/assessment-types.component';
 
 @Component({
   selector: 'app-event-form',
@@ -47,6 +48,7 @@ export class EventFormComponent implements OnInit {
   form = this.fb.nonNullable.group({
     smme: this.fb.control<number | null>(null, Validators.required),
     programme: ['', Validators.required],
+    // assessment_types: this.fb.nonNullable.control<string[]>([]),
     assessment_types: this.fb.nonNullable.control<string[]>([]),
     assessment_date: ['', Validators.required],
     related_assessments: [''],

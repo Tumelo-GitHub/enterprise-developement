@@ -8,13 +8,15 @@ import { AssessmentsRoutingModule } from './assessments-routing.module';
 import { EventListComponent } from './event-list/event-list.component';
 import { EventFormComponent } from './event-form/event-form.component';
 import { EventDetailComponent } from './event-detail/event-detail.component';
+import { AssessmentTypesComponent } from './assessment-types/assessment-types.component';
 
 
 @NgModule({
   declarations: [
     EventListComponent,
     EventFormComponent,
-    EventDetailComponent
+    EventDetailComponent,
+    AssessmentTypesComponent
   ],
   imports: [
     CommonModule,
