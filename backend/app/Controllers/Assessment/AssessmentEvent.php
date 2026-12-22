@@ -1,6 +1,6 @@
 <?php
 
-namespace App\Controllers;
+namespace App\Controllers\Assessment;
 
 use App\Controllers\BaseController;
 use App\Enums\AssessmentEventStatus;

@@ -1,6 +1,6 @@
 <?php
 
-namespace App\Controllers;
+namespace App\Controllers\Timesheet;
 
 use App\Models\TimesheetCompanyModel;
 use App\Models\TimesheetProjectCompanyModel;
