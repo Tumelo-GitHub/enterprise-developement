@@ -32,19 +32,6 @@ export class AssessmentTypeService {
         <button type="button" class="nw-btn-primary" (click)="openType()">+ New type</button>
       </app-page-header>
 
-      <app-card *ngIf="draft" [title]="editing ? 'Edit type' : 'New type'">
-        <label>Type name *
-          <input class="nw-input" [(ngModel)]="draft.name">
-        </label>
-        <label>Type description
-          <textarea class="nw-input" rows="3" [(ngModel)]="draft.description"></textarea>
-        </label>
-        <div class="row end">
-          <button type="button" class="nw-btn-ghost" (click)="draft = undefined">Cancel</button>
-          <button type="button" class="nw-btn-primary" [disabled]="!draft.name.trim()" (click)="saveType()">Save type</button>
-        </div>
-      </app-card>
-
       <div class="layout">
         <app-card title="Types">
           <p class="nw-muted" *ngIf="!types.length">No types yet. Add one with New type.</p>
@@ -55,11 +42,24 @@ export class AssessmentTypeService {
           </button>
         </app-card>
 
-        <app-card *ngIf="selected" [title]="selected.name">
+        <app-card *ngIf="draft" [title]="editing ? 'Edit type' : 'New type'">
+          <label>Type name *
+            <input class="nw-input" [(ngModel)]="draft.name">
+          </label>
+          <label>Type description
+            <textarea class="nw-input" rows="3" [(ngModel)]="draft.description"></textarea>
+          </label>
+          <div class="row end">
+            <button type="button" class="nw-btn-ghost" (click)="draft = undefined">Cancel</button>
+            <button type="button" class="nw-btn-primary" [disabled]="!draft.name.trim()" (click)="saveType()">Save type</button>
+          </div>
+        </app-card>
+
+        <app-card *ngIf="selected && !draft" [title]="selected.name">
           <p class="nw-muted">{{ selected.description }}</p>
           <div class="row">
-            <button type="button" class="nw-btn-ghost" (click)="openType(selected)">Edit type</button>
-            <button type="button" class="nw-btn-ghost" (click)="ask(selected)">Delete type</button>
+            <button type="button" class="nw-btn-ghost" (click)="openType(selected)"><mat-icon>edit</mat-icon>Edit type</button>
+            <button type="button" class="nw-btn-ghost danger" (click)="ask(selected)"><mat-icon>delete</mat-icon>Delete type</button>
           </div>
           <div class="row" *ngIf="pending === selected">
             <span>Delete this type and all its categories?</span>
@@ -87,7 +87,7 @@ export class AssessmentTypeService {
               <button type="button" class="nw-btn-ghost" (click)="addCheck(c, text, sub)">Add check</button>
             </div>
             <div class="row">
-              <button type="button" class="nw-btn-ghost" (click)="ask(c)">Delete category</button>
+              <button type="button" class="nw-btn-ghost danger" (click)="ask(c)"><mat-icon>delete</mat-icon>Delete category</button>
               <ng-container *ngIf="pending === c">
                 <span>This also removes {{ c.checks.length }} checks.</span>
                 <button type="button" class="nw-btn-primary" (click)="removeCategory(c)">Confirm delete</button>
@@ -99,6 +99,13 @@ export class AssessmentTypeService {
       </div>
     </div>`,
   styles: [`
+    .nw-btn-ghost { display: inline-flex; align-items: center; gap: 6px; border: 1.5px solid #086868; color: #086868; font-weight: 600; }
+    .nw-btn-ghost:hover { background: var(--nw-tint, #E6F2F2); }
+    .nw-btn-ghost.danger { border-color: #8F1D1D; color: #8F1D1D; }
+    .nw-btn-ghost.danger:hover { background: #FDECEC; }
+    .nw-btn-ghost:focus-visible { outline: 2px solid #0898A8; outline-offset: 2px; }
+    .nw-btn-ghost mat-icon { font-size: 18px; width: 18px; height: 18px; }
+    app-card label { margin-bottom: 16px; }
     .layout { display: grid; grid-template-columns: minmax(220px, 1fr) 3fr; gap: 24px; align-items: start; }
     @media (max-width: 900px) { .layout { grid-template-columns: 1fr; } }
     .type { display: flex; flex-direction: column; gap: 4px; width: 100%; text-align: left; padding: 12px; margin-bottom: 8px;
