@@ -17,7 +17,7 @@
   background: linear-gradient(
     180deg,
     var(--surface, #ffffff) 0%,
-    var(--surface-2, #f8f9fa) 100%
+    var(--surface-2, #f5f8f8) 100%
   );
 
   ::ng-deep .mat-drawer-inner-container {
@@ -122,14 +122,14 @@
   margin: 0 0 4px 0;
   font-size: 16px;
   font-weight: 600;
-  color: var(--text, #1f2937);
+  color: var(--text, #12302f);
   line-height: 1.4;
 }
 
 .user-email {
   margin: 0;
   font-size: 12px;
-  color: var(--text-muted, #6b7280);
+  color: var(--text-muted, #5b7372);
   overflow: hidden;
   text-overflow: ellipsis;
   white-space: nowrap;
@@ -140,7 +140,7 @@
   justify-content: center;
   gap: 8px;
   padding-top: 12px;
-  border-top: 1px solid var(--border, #e5e7eb);
+  border-top: 1px solid var(--border, #dce6e6);
 
   .action-btn {
     width: 36px;
@@ -163,14 +163,14 @@
 
     &.logout-btn {
       mat-icon {
-        color: var(--danger-fg, #dc2626);
+        color: var(--danger-fg, #d93b3b);
       }
 
       &:hover {
         background: rgba(220, 38, 38, 0.1);
 
         mat-icon {
-          color: var(--danger-fg, #b91c1c);
+          color: var(--danger-fg, #8f1d1d);
         }
       }
     }
@@ -197,7 +197,7 @@
   margin: 4px 0;
   border-radius: 12px;
   text-decoration: none;
-  color: var(--text-muted, #4b5563);
+  color: var(--text-muted, #3e5251);
   font-size: 14px;
   font-weight: 500;
   transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
@@ -347,7 +347,7 @@
     display: flex;
     align-items: center;
     gap: 12px;
-    color: var(--text-muted, #4b5563);
+    color: var(--text-muted, #3e5251);
     font-size: 14px;
     font-weight: 500;
     transition: all 0.3s ease;
@@ -381,7 +381,7 @@
   gap: 12px;
   padding: 10px 16px 10px 52px;
   text-decoration: none;
-  color: var(--text-muted, #6b7280);
+  color: var(--text-muted, #5b7372);
   font-size: 13px;
   font-weight: 400;
   transition: all 0.2s ease;
@@ -391,7 +391,7 @@
     width: 6px;
     height: 6px;
     border-radius: 50%;
-    background: #d1d5db;
+    background: #c5d4d4;
     transition: all 0.3s ease;
   }
 
@@ -612,14 +612,14 @@
 
     &.logout-item {
       mat-icon {
-        color: var(--danger-fg, #dc2626);
+        color: var(--danger-fg, #d93b3b);
       }
 
       &:hover {
         background: rgba(220, 38, 38, 0.08);
 
         mat-icon {
-          color: var(--danger-fg, #b91c1c);
+          color: var(--danger-fg, #8f1d1d);
         }
       }
     }
@@ -691,7 +691,7 @@
 
 .dark-theme-mode {
   .sidenav {
-    background: linear-gradient(180deg, #1f2937 0%, #111827 100%);
+    background: linear-gradient(180deg, #12302f 0%, #111827 100%);
     box-shadow: 2px 0 12px rgba(0, 0, 0, 0.5);
   }
 
@@ -700,7 +700,7 @@
   }
 
   .user-card {
-    background: #374151;
+    background: #12302f;
     border-color: rgba(79, 70, 229, 0.3);
     box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3);
 
@@ -714,15 +714,15 @@
   }
 
   .user-email {
-    color: #9ca3af;
+    color: #8aa3a1;
   }
 
   .user-actions {
-    border-top-color: #4b5563;
+    border-top-color: #3e5251;
   }
 
   .menu-item {
-    color: #d1d5db;
+    color: #c5d4d4;
 
     .menu-icon {
       color: #818cf8;
@@ -752,7 +752,7 @@
   }
 
   .expansion-title {
-    color: #d1d5db;
+    color: #c5d4d4;
 
     .menu-icon {
       color: #818cf8;
@@ -795,10 +795,10 @@
   }
 
   .submenu-item {
-    color: #9ca3af;
+    color: #8aa3a1;
 
     .submenu-dot {
-      background: #6b7280;
+      background: #5b7372;
     }
 
     &:hover {
