@@ -78,11 +78,10 @@ class AssessmentEvent extends BaseController
         $statuses = implode(',', array_column(AssessmentEventStatus::cases(), 'value'));
 
         $rules = [
-            'smme_id' => 'required',
-            'programme_id' => 'required',
+            'smme' => 'required',
+            'programme' => 'required',
             'assessment_date' => 'required',
-            'status' => "required|in_list[$statuses]",
-            'bdsp_participant' => 'required'
+            'status' => "required|in_list[$statuses]"
         ];
 
         $input = $this->getRequestInput($this->request);
@@ -96,7 +95,6 @@ class AssessmentEvent extends BaseController
         if ($input['status'] == AssessmentEventStatus::Scheduled->value) {
             $rules = [
                 'scheduled_by' => 'required',
-                'scheduled_date' => 'required'
             ];
 
             if (!$this->validateRequest($input, $rules)) {
