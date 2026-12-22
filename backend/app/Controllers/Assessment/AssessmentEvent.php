@@ -73,18 +73,36 @@ class AssessmentEvent extends BaseController
     }
 
     public function create()
-    { 
-    
+    {
+
         $statuses = implode(',', array_column(AssessmentEventStatus::cases(), 'value'));
 
         $rules = [
-            'smme' => 'required',
-            'programme' => 'required',
-            'assessment_date' => 'required',
-            'status' => "required|in_list[$statuses]"
+            'smme' => 'required|is_not_unique[smme.id]',
+            'programme' => 'required|is_not_unique[programme.id]',
+            'assessment_date' => 'required|valid_date[Y-m-d]',
+            'status' => "required|in_list[$statuses]",
+            'bdsp_participant' => 'required|is_not_unique[bdsp_emp.id]',
         ];
 
         $input = $this->getRequestInput($this->request);
+
+        if ($input['status'] == AssessmentEventStatus::Scheduled->value) {
+            $rules['scheduled_by'] = 'required';
+        }
+
+        if (!empty($input['smme_participant'])) {
+            $rules['smme_participant.*'] = 'required|is_not_unique[smme_emp.id]';
+        }
+
+        if (!empty($input['related_assessments'])) {
+            $rules['related_assessments.*'] = 'required|is_not_unique[assessment.id]';
+        }
+        if (!empty($input['generic_participant'])) {
+            $rules['generic_participant.*.full_name'] = 'required|max_length[50]';
+            $rules['generic_participant.*.role'] = 'required|max_length[50]';
+        }
+
         if (!$this->validateRequest($input, $rules)) {
             return $this->getResponse(
                 $this->validator->getErrors(),
@@ -92,22 +110,8 @@ class AssessmentEvent extends BaseController
             );
         }
 
-        if ($input['status'] == AssessmentEventStatus::Scheduled->value) {
-            $rules = [
-                'scheduled_by' => 'required',
-            ];
-
-            if (!$this->validateRequest($input, $rules)) {
-                return $this->getResponse(
-                    $this->validator->getErrors(),
-                    ResponseInterface::HTTP_BAD_REQUEST
-                );
-            }
-        }
-
         $model = new AssessmentEventModel();
-        $data = array_intersect_key($input, array_flip($model->allowedFields));
-        $id = $model->insert($data);
+        $id = $model->create($input);
 
         if ($id === false) {
             return $this->getResponse(
