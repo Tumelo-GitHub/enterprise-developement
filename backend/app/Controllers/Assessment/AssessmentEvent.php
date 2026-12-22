@@ -126,6 +126,53 @@ class AssessmentEvent extends BaseController
         );
     }
 
+    public function update($id)
+    {
+        $statuses = implode(',', array_column(AssessmentEventStatus::cases(), 'value'));
+
+        $input = $this->getRequestInput($this->request);
+        if (!is_array($input)) {
+            $input = [];
+        }
+
+        $model = new AssessmentEventModel();
+        $event = $model->find($id);
+
+        if (!$event) {
+            return $this->getResponse(['message' => 'No event found'], ResponseInterface::HTTP_NOT_FOUND);
+        }
+
+        $allRules = [
+            'smme' => 'required|is_not_unique[smme.id]',
+            'programme' => 'required|is_not_unique[programme.id]',
+            'assessment_date' => 'required|valid_date[Y-m-d]',
+            'status' => "required|in_list[$statuses]",
+            'scheduled_by' => 'required|max_length[50]',
+            'scheduled_date' => 'required|valid_date[Y-m-d]',
+        ];
+
+        // Only check and save the fields that were sent
+        $rules = array_intersect_key($allRules, $input);
+
+        if (!$rules) {
+            return $this->getResponse(['message' => 'Nothing to update'], ResponseInterface::HTTP_BAD_REQUEST);
+        }
+
+        if (($input['status'] ?? null) === AssessmentEventStatus::Scheduled->value && empty($event['scheduled_by'])) {
+            $rules['scheduled_by'] = $allRules['scheduled_by'];
+        }
+
+        if (!$this->validateRequest($input, $rules)) {
+            return $this->getResponse($this->validator->getErrors(), ResponseInterface::HTTP_BAD_REQUEST);
+        }
+
+        if (!$model->update($id, array_intersect_key($input, $rules))) {
+            return $this->getResponse(['message' => 'Could not update event'], ResponseInterface::HTTP_INTERNAL_SERVER_ERROR);
+        }
+
+        return $this->getResponse(['message' => 'success', 'data' => $model->find($id)]);
+    }
+
     public function updateStatus($id) 
     {
         $statuses = implode(',', array_column(AssessmentEventStatus::cases(), 'value'));
@@ -149,7 +196,7 @@ class AssessmentEvent extends BaseController
             $rules = ['status' => "required|string|in_list[$statuses]",];
 
             if(($input['status'] ?? null) === AssessmentEventStatus::Scheduled-> value && empty($event['scheduled_by'])) {
-                $rules = ['status' => "required|string|in_list[$statuses]",];
+                $rules['scheduled_by'] = 'required|string|max_length[50]';
             } elseif (isset($input['scheduled_by'])) {
                 $rules['scheduled_by'] = 'string|max_length[50]';
             }

@@ -1,13 +1,30 @@
-import { Injectable } from '@angular/core';
-import { Observable, of } from 'rxjs';
-import { AssessmentEvent } from '../assessment-event.model';
+import { Injectable, inject } from '@angular/core';
+import { Observable, forkJoin, of, throwError } from 'rxjs';
+import { AssessmentEvent, EventStatus, Participant } from '../assessment-event.model';
+import { HttpClient, HttpErrorResponse } from '@angular/common/http';
+import { catchError, map, switchMap } from 'rxjs/operators';
+
+interface ApiEvent {
+  id: string;
+  smme: string;
+  programme: string;
+  assessment_date: string;
+  status: string;
+  scheduled_by: string | null;
+  scheduled_date: string | null;
+  participants?: Participant[];
+}
 
 @Injectable({ providedIn: 'root' })
 export class AssessmentEventService {
+  private http = inject(HttpClient);
+  private readonly api = 'api/assessment/events';
+
   readonly smmes = [
     { id: 1, name: 'Sample Bakery' },
     { id: 2, name: 'Sample Traders' },
   ];
+
   readonly programmes = ['Enterprise Support', 'Programme B'];
   readonly assessmentTypes = ['Baseline Diagnostic', 'Mid-Term Growth Review', 'Financial & Tax Readiness', 'Exit & Graduation Audit'];
   readonly bdspStaff = ['Employee A', 'Employee B', 'Employee C'];
@@ -27,7 +44,10 @@ export class AssessmentEventService {
   }
 
   get(id: number): Observable<AssessmentEvent | undefined> {
-    return of(this.events.find(e => e.id === id));
+    return this.http.get<{ data: ApiEvent }>(`${this.api}/${id}`).pipe(
+      switchMap(res => this.toEvent(res.data)),
+      catchError((error: HttpErrorResponse) => (error.status === 404 ? of(undefined): throwError(() => error))),
+    );
   }
 
   create(data: Omit<AssessmentEvent, 'id' | 'smmeName'>): Observable<AssessmentEvent> {
@@ -41,6 +61,42 @@ export class AssessmentEventService {
     const merged = { ...this.events[i], ...changes };
     this.events[i] = { ...merged, smmeName: this.nameOf(merged.smme) };
     return of(this.events[i]);
+  }
+
+  updateStatus(id: number, status: EventStatus, scheduledBy?: string): Observable<AssessmentEvent> {
+    const body = {
+      status: status.charAt(0).toUpperCase() + status.slice(1),
+      ...(scheduledBy ? { scheduled_by: scheduledBy } : {}),
+    };
+    return this.http
+      .post<{ data: ApiEvent }>(`${this.api}/${id}/status`, body)
+      .pipe(switchMap(res => this.toEvent(res.data)));
+  }
+
+  private toEvent(row: ApiEvent): Observable<AssessmentEvent> {
+    const name = (url: string, field: string, fallback: string) =>
+      this.http.get<{ data: Record<string, string> }>(url).pipe(
+        map(res => res.data?.[field] || fallback),
+        catchError(() => of(fallback)),
+      );
+
+      return forkJoin({
+        smmeName: name(`api/smme/${row.smme}`, 'smme_name', `SMME #${row.smme}`),
+        programme: name(`api/programme/${row.programme}`, 'programme_name', `Programme #${row.programme}`),
+      }).pipe(
+        map(names => ({
+        ...names,
+        id: Number(row.id),
+        smme: Number(row.smme),
+        assessment_date: row.assessment_date.slice(0, 10),
+        status: row.status.toLowerCase() as EventStatus,
+        scheduled_by: row.scheduled_by ?? '',
+        scheduled_date: row.scheduled_date?.slice(0, 10) ?? '',
+        participants: row.participants ?? [],
+        // Not returned by the API
+        assessment_types: [],
+      })),
+      );
   }
 
   private nameOf(id: number): string {

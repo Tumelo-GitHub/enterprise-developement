@@ -1,4 +1,6 @@
-export type EventStatus = 'draft' | 'scheduled' | 'in_progress' | 'assessed' | 'under_review' | 'approved' | 'declined';
+export type EventStatus = 'draft' | 'scheduled' | 'in_progress' | 'assessed' | 'under_review' | 'approved' | 'declined' | 'postponed' | 'completed' | 'cancelled' | 'requested';
+
+
 
 export interface Participant {
   type: 'bdsp' | 'smme' | 'other';
