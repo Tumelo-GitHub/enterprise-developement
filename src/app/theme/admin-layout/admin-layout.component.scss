@@ -882,3 +882,144 @@
     }
   }
 }
+
+// ===================================
+// Naswenda brand shell (overrides)
+// ===================================
+
+.sidenav {
+  width: 240px;
+  background: var(--surface, #fff);
+  border-right: 1px solid var(--border, #dce6e6);
+  box-shadow: none;
+}
+.sidenav-header {
+  height: 56px;
+  display: flex;
+  align-items: center;
+  padding: 0 16px;
+  background: #086868 !important;
+  color: #fff;
+  box-shadow: none;
+}
+.sidenav .sidenav-header .brand-icon,
+.sidenav .sidenav-header .brand-text { color: #fff; }
+
+.sidenav mat-card.user-card {
+  background: var(--surface, #fff);
+  border: 1px solid var(--border, #dce6e6);
+  border-radius: 14px;
+  box-shadow: none !important;
+  transform: none !important;
+}
+
+.navigation-menu .menu-item,
+.modern-accordion .modern-expansion-header {
+  border-radius: 10px;
+  transform: none;
+  transition: background 0.12s ease-out, color 0.12s ease-out;
+  &::before { display: none; }
+}
+.navigation-menu .menu-item .menu-icon,
+.modern-accordion .expansion-title .menu-icon {
+  color: var(--nw-muted, #5b7372);
+  transform: none;
+}
+.navigation-menu .menu-item:hover,
+.navigation-menu .menu-item.active {
+  background: var(--nw-primary-tint, #e6f2f2);
+  color: #086868;
+  transform: none;
+  box-shadow: none;
+}
+.navigation-menu .menu-item.active { font-weight: 600; }
+.navigation-menu .menu-item:hover .menu-icon,
+.navigation-menu .menu-item.active .menu-icon { color: #086868; transform: none; }
+.navigation-menu .menu-item.active .menu-indicator { background: #086868; box-shadow: none; }
+
+.modern-accordion .modern-expansion-header:hover,
+.modern-accordion .modern-expansion-header.mat-expanded {
+  background: var(--nw-primary-tint, #e6f2f2);
+  border-bottom: 0;
+  transform: none;
+}
+.modern-accordion .modern-expansion-header:hover .expansion-title,
+.modern-accordion .modern-expansion-header.mat-expanded .expansion-title,
+.modern-accordion .modern-expansion-header:hover .expansion-title .menu-icon,
+.modern-accordion .modern-expansion-header.mat-expanded .expansion-title .menu-icon {
+  color: #086868 !important;
+  transform: none !important;
+}
+
+.submenu-container { background: transparent; }
+.submenu-item:hover,
+.submenu-item.active {
+  background: var(--nw-primary-tint, #e6f2f2);
+  color: #086868;
+  padding-left: 52px;
+}
+.submenu-item:hover .submenu-dot,
+.submenu-item.active .submenu-dot { background: #086868; transform: none; box-shadow: none; }
+.submenu-item.active::before { background: #086868; }
+
+.modern-toolbar {
+  height: 56px;
+  background: #086868 !important;
+  box-shadow: none;
+  border-bottom: 1px solid #064e4e;
+}
+.modern-toolbar .menu-toggle-btn:hover,
+.modern-toolbar .toolbar-action-btn:hover,
+.modern-toolbar .toolbar-action-btn.theme-btn:hover {
+  background: rgba(255, 255, 255, 0.12);
+  transform: none;
+}
+.modern-toolbar .company-branding {
+  background: #064e4e;
+  border-radius: 999px;
+  padding: 6px 14px;
+}
+.modern-toolbar .company-branding .company-name { font-size: 14px; font-weight: 500; letter-spacing: 0; }
+.modern-toolbar .toolbar-action-btn.notification-btn:hover { animation: none; }
+.modern-toolbar .toolbar-action-btn.notification-btn ::ng-deep .mat-badge-content {
+  background: #d93b3b;
+  animation: none;
+}
+.page-content { top: 56px; }
+
+::ng-deep .modern-menu .menu-header { background: #086868; }
+::ng-deep .modern-menu .menu-item-with-icon:hover { background: var(--nw-primary-tint, #e6f2f2); padding-left: 20px; }
+::ng-deep .modern-menu .menu-item-with-icon:hover mat-icon { color: #086868; transform: none; }
+
+.modern-progress ::ng-deep .mat-mdc-progress-bar-fill::after { background: #0898a8; }
+
+.dark-theme-mode {
+  .sidenav { background: #061f1f; border-right-color: #24403f; box-shadow: none; }
+  .sidenav .sidenav-header { background: #064e4e !important; }
+  .sidenav mat-card.user-card { background: #122424; border-color: #24403f; box-shadow: none !important; }
+  .navigation-menu .menu-item { color: #e3f0ef; }
+  .navigation-menu .menu-item .menu-icon,
+  .modern-accordion .expansion-title .menu-icon { color: #93aeac; }
+  .navigation-menu .menu-item:hover,
+  .navigation-menu .menu-item.active {
+    background: #173838;
+    color: #6fd0d0;
+  }
+  .navigation-menu .menu-item:hover .menu-icon,
+  .navigation-menu .menu-item.active .menu-icon { color: #6fd0d0; }
+  .modern-accordion .modern-expansion-header:hover,
+  .modern-accordion .modern-expansion-header.mat-expanded { background: #173838; border-bottom-color: transparent; }
+  .modern-accordion .modern-expansion-header:hover .expansion-title,
+  .modern-accordion .modern-expansion-header.mat-expanded .expansion-title,
+  .modern-accordion .modern-expansion-header:hover .expansion-title .menu-icon,
+  .modern-accordion .modern-expansion-header.mat-expanded .expansion-title .menu-icon { color: #6fd0d0 !important; }
+  .submenu-container { background: transparent; }
+  .submenu-item { color: #93aeac; }
+  .submenu-item .submenu-dot { background: #24403f; }
+  .submenu-item:hover,
+  .submenu-item.active { background: #173838; color: #6fd0d0; }
+  .submenu-item:hover .submenu-dot,
+  .submenu-item.active .submenu-dot { background: #6fd0d0; box-shadow: none; }
+  .submenu-item.active::before { background: #6fd0d0; }
+  .modern-toolbar { background: #064e4e !important; box-shadow: none; border-bottom-color: #24403f; }
+}
