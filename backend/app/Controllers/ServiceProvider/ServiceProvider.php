@@ -1,10 +1,10 @@
 <?php
 
-namespace App\Controllers;
+namespace App\Controllers\ServiceProvider;
 
 use App\Models\ServiceProviderModel;
 use App\Models\ServiceProviderRoleModel;
-// use App\Controllers\BaseController;
+use App\Controllers\BaseController;
 use CodeIgniter\HTTP\Response;
 use CodeIgniter\HTTP\ResponseInterface;
 use Exception;

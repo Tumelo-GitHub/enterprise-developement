@@ -1,13 +1,13 @@
 <?php
 
-namespace App\Controllers;
+namespace App\Controllers\SMME;
 
 use App\Models\SmmeModel;
 use App\Models\AddressModel;
 use App\Models\SmmeContactModel;
 use App\Models\AnnualTurnoverModel;
 use App\Models\SmmeEmpStatsModel;
-// use App\Controllers\BaseController;
+use App\Controllers\BaseController;
 use CodeIgniter\HTTP\Response;
 use CodeIgniter\HTTP\ResponseInterface;
 use Exception;

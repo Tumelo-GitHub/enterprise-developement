@@ -1,6 +1,6 @@
 <?php
 
-namespace App\Controllers;
+namespace App\Controllers\Training;
 
 use App\Models\TrainingEventModel;
 use App\Models\TrainingEventInvitedSmmeModel;
@@ -8,7 +8,7 @@ use App\Models\ProgrammeCourseModel;
 use App\Libraries\MyMobileAPI;
 use App\Models\SmmeContactModel;
 use App\Models\TrainingEventRegisterModel;
-// use App\Controllers\BaseController;
+use App\Controllers\BaseController;
 use CodeIgniter\HTTP\Response;
 use CodeIgniter\HTTP\ResponseInterface;
 use Exception;

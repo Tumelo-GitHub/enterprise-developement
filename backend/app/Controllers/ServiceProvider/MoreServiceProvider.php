@@ -1,7 +1,8 @@
 <?php
 
-namespace App\Controllers;
+namespace App\Controllers\ServiceProvider;
 
+use App\Controllers\BaseController;
 use App\Models\RawServiceProviderModel;
 use App\Models\ServiceProviderRatingModel;
 use CodeIgniter\HTTP\Response;

@@ -47,20 +47,20 @@ $routes->group('api', ['namespace' => 'App\Controllers', 'filter' => 'staff'], s
     $routes->post('generic-company/(:num)', 'GenericCompany::update/$1');
     $routes->delete('generic-company/(:num)', 'GenericCompany::delete/$1');
     // SMME
-    $routes->resource('smme', ['controller' => 'Smme', 'except' => 'new,edit,update']);
-    $routes->post('smme/(:num)', 'Smme::update/$1');
+    $routes->resource('smme', ['controller' => 'SMME\Smme', 'except' => 'new,edit,update']);
+    $routes->post('smme/(:num)', 'SMME\Smme::update/$1');
     // BDSP
     $routes->resource('bdsp', ['controller' => 'BusinessDevCompany', 'except' => 'new,edit,update']);
     $routes->post('bdsp/(:num)', 'BusinessDevCompany::update/$1');
     // SMME EMP
-    $routes->get('smmeemp/employee/(:num)', 'SmmeEmp::show/$1');
-    $routes->get('smmeemp/(:num)', 'SmmeEmp::index/$1'); // employees of company $1
-    $routes->resource('smmeemp', ['controller' => 'SmmeEmp', 'except' => 'index,show,new,edit,update']);
-    $routes->post('smmeemp/(:num)', 'SmmeEmp::update/$1');
+    $routes->get('smmeemp/employee/(:num)', 'SMME\SmmeEmp::show/$1');
+    $routes->get('smmeemp/(:num)', 'SMME\SmmeEmp::index/$1'); // employees of company $1
+    $routes->resource('smmeemp', ['controller' => 'SMME\SmmeEmp', 'except' => 'index,show,new,edit,update']);
+    $routes->post('smmeemp/(:num)', 'SMME\SmmeEmp::update/$1');
     // BDSP EMP
-    $routes->get('bdspemp/(:num)', 'BdspEmp::index/$1');
-    $routes->resource('bdspemp', ['controller' => 'BdspEmp', 'except' => 'index,show,new,edit,update']);
-    $routes->post('bdspemp/(:num)', 'BdspEmp::update/$1');
+    $routes->get('bdspemp/(:num)', 'BDSP\BdspEmp::index/$1');
+    $routes->resource('bdspemp', ['controller' => 'BDSP\BdspEmp', 'except' => 'index,show,new,edit,update']);
+    $routes->post('bdspemp/(:num)', 'BDSP\BdspEmp::update/$1');
     // COMPLIANCE
     $routes->get('compliance/status', 'Compliance::getComplianceStatus');
     $routes->get('compliance/types', 'Compliance::getComplianceTypes');
@@ -71,89 +71,89 @@ $routes->group('api', ['namespace' => 'App\Controllers', 'filter' => 'staff'], s
     $routes->get('document/(:num)', 'Document::display/$1');
     $routes->post('document', 'Document::create');
     // PROGRAMME
-    $routes->get('programme', 'Programme::index');
-    $routes->get('programme/(:num)', 'Programme::show/$1');
-    $routes->post('programme', 'Programme::create');
-    $routes->post('programme/(:num)', 'Programme::update/$1');
-    $routes->delete('programme/(:num)', 'Programme::delete/$1');
-    $routes->get('programme-types', 'Programme::getProgrammeTypes');
+    $routes->get('programme', 'Programme\Programme::index');
+    $routes->get('programme/(:num)', 'Programme\Programme::show/$1');
+    $routes->post('programme', 'Programme\Programme::create');
+    $routes->post('programme/(:num)', 'Programme\Programme::update/$1');
+    $routes->delete('programme/(:num)', 'Programme\Programme::delete/$1');
+    $routes->get('programme-types', 'Programme\Programme::getProgrammeTypes');
     // APPOINT SMME
-    $routes->get('appoint/smme/(:num)', 'SmmeAppointment::index/$1');
-    $routes->post('appoint/smme/(:num)', 'SmmeAppointment::update/$1');
-    $routes->resource('appoint/smme', ['controller' => 'SmmeAppointment', 'except' => 'index,new,edit,update']);
-    $routes->get('programme/course/(:num)', 'ProgrammeCourse::index/$1');
-    $routes->post('programme/course', 'ProgrammeCourse::create');
-    $routes->post('programme/course/(:num)', 'ProgrammeCourse::update/$1');
-    $routes->delete('programme/course/(:num)', 'ProgrammeCourse::delete/$1');
+    $routes->get('appoint/smme/(:num)', 'SMME\SmmeAppointment::index/$1');
+    $routes->post('appoint/smme/(:num)', 'SMME\SmmeAppointment::update/$1');
+    $routes->resource('appoint/smme', ['controller' => 'SMME\SmmeAppointment', 'except' => 'index,new,edit,update']);
+    $routes->get('programme/course/(:num)', 'Programme\ProgrammeCourse::index/$1');
+    $routes->post('programme/course', 'Programme\ProgrammeCourse::create');
+    $routes->post('programme/course/(:num)', 'Programme\ProgrammeCourse::update/$1');
+    $routes->delete('programme/course/(:num)', 'Programme\ProgrammeCourse::delete/$1');
     // Course
     $routes->get('course', 'Course::index');
     $routes->post('course', 'Course::create');
     $routes->post('course/(:num)', 'Course::update/$1');
     $routes->delete('course/(:num)', 'Course::delete/$1');
     // BDSP Appointment
-    $routes->get('appoint/bdsp/(:num)', 'BdspAppointment::index/$1');
-    $routes->post('appoint/bdsp', 'BdspAppointment::create');
-    $routes->post('appoint/bdsp/(:num)', 'BdspAppointment::update/$1');
-    $routes->delete('appoint/bdsp/(:num)', 'BdspAppointment::delete/$1');
+    $routes->get('appoint/bdsp/(:num)', 'BDSP\BdspAppointment::index/$1');
+    $routes->post('appoint/bdsp', 'BDSP\BdspAppointment::create');
+    $routes->post('appoint/bdsp/(:num)', 'BDSP\BdspAppointment::update/$1');
+    $routes->delete('appoint/bdsp/(:num)', 'BDSP\BdspAppointment::delete/$1');
     // SERVICE PROVIDER
-    $routes->get('service-provider', 'ServiceProvider::index');
-    $routes->get('service-provider/role/(:num)', 'ServiceProvider::getByRole/$1');
-    $routes->post('service-provider', 'ServiceProvider::create');
-    $routes->post('service-provider/(:num)', 'ServiceProvider::update/$1');
-    $routes->delete('service-provider/(:num)', 'ServiceProvider::delete/$1');
+    $routes->get('service-provider', 'ServiceProvider\ServiceProvider::index');
+    $routes->get('service-provider/role/(:num)', 'ServiceProvider\ServiceProvider::getByRole/$1');
+    $routes->post('service-provider', 'ServiceProvider\ServiceProvider::create');
+    $routes->post('service-provider/(:num)', 'ServiceProvider\ServiceProvider::update/$1');
+    $routes->delete('service-provider/(:num)', 'ServiceProvider\ServiceProvider::delete/$1');
     // OTHER SERVICE PROVIDER
-    $routes->get('other-service-provider', 'MoreServiceProvider::index');
-    $routes->get('other-service-provider/(:num)', 'MoreServiceProvider::show/$1');
-    $routes->post('other-service-provider', 'MoreServiceProvider::create');
-    $routes->post('other-service-provider/(:num)', 'MoreServiceProvider::update/$1');
-    $routes->delete('other-service-provider/(:num)', 'MoreServiceProvider::delete/$1');
+    $routes->get('other-service-provider', 'ServiceProvider\MoreServiceProvider::index');
+    $routes->get('other-service-provider/(:num)', 'ServiceProvider\MoreServiceProvider::show/$1');
+    $routes->post('other-service-provider', 'ServiceProvider\MoreServiceProvider::create');
+    $routes->post('other-service-provider/(:num)', 'ServiceProvider\MoreServiceProvider::update/$1');
+    $routes->delete('other-service-provider/(:num)', 'ServiceProvider\MoreServiceProvider::delete/$1');
     // Backward-compatible alias used by current frontend route
-    $routes->get('service-provider-more', 'MoreServiceProvider::index');
-    $routes->get('service-provider-more/(:num)', 'MoreServiceProvider::show/$1');
-    $routes->post('service-provider-more', 'MoreServiceProvider::create');
-    $routes->post('service-provider-more/(:num)', 'MoreServiceProvider::update/$1');
-    $routes->delete('service-provider-more/(:num)', 'MoreServiceProvider::delete/$1');
+    $routes->get('service-provider-more', 'ServiceProvider\MoreServiceProvider::index');
+    $routes->get('service-provider-more/(:num)', 'ServiceProvider\MoreServiceProvider::show/$1');
+    $routes->post('service-provider-more', 'ServiceProvider\MoreServiceProvider::create');
+    $routes->post('service-provider-more/(:num)', 'ServiceProvider\MoreServiceProvider::update/$1');
+    $routes->delete('service-provider-more/(:num)', 'ServiceProvider\MoreServiceProvider::delete/$1');
     // SERVICE PROVIDER FEEDBACK / RATINGS
-    $routes->get('service-provider-rating/(:num)', 'ServiceProviderRating::index/$1');
-    $routes->post('service-provider-rating', 'ServiceProviderRating::create');
-    $routes->post('service-provider-rating/(:num)', 'ServiceProviderRating::update/$1');
-    $routes->delete('service-provider-rating/(:num)', 'ServiceProviderRating::delete/$1');
+    $routes->get('service-provider-rating/(:num)', 'ServiceProvider\ServiceProviderRating::index/$1');
+    $routes->post('service-provider-rating', 'ServiceProvider\ServiceProviderRating::create');
+    $routes->post('service-provider-rating/(:num)', 'ServiceProvider\ServiceProviderRating::update/$1');
+    $routes->delete('service-provider-rating/(:num)', 'ServiceProvider\ServiceProviderRating::delete/$1');
     // TRAINING EVENT
-    $routes->get('training/event', 'TrainingEvent::index');
-    $routes->get('training/event/(:num)', 'TrainingEvent::show/$1');
-    $routes->get('training/venue', 'TrainingEvent::getTrainingVenue');
-    $routes->post('training/event', 'TrainingEvent::create');
-    $routes->post('training/event/(:num)', 'TrainingEvent::update/$1');
-    $routes->delete('training/event/(:num)', 'TrainingEvent::delete/$1');
+    $routes->get('training/event', 'Training\TrainingEvent::index');
+    $routes->get('training/event/(:num)', 'Training\TrainingEvent::show/$1');
+    $routes->get('training/venue', 'Training\TrainingEvent::getTrainingVenue');
+    $routes->post('training/event', 'Training\TrainingEvent::create');
+    $routes->post('training/event/(:num)', 'Training\TrainingEvent::update/$1');
+    $routes->delete('training/event/(:num)', 'Training\TrainingEvent::delete/$1');
     // TRAINING VENUE
-    $routes->get('training-venue', 'TrainingVenue::index');
-    $routes->post('training-venue', 'TrainingVenue::create');
-    $routes->post('training-venue/(:num)', 'TrainingVenue::update/$1');
-    $routes->delete('training-venue/(:num)', 'TrainingVenue::delete/$1');
+    $routes->get('training-venue', 'Training\TrainingVenue::index');
+    $routes->post('training-venue', 'Training\TrainingVenue::create');
+    $routes->post('training-venue/(:num)', 'Training\TrainingVenue::update/$1');
+    $routes->delete('training-venue/(:num)', 'Training\TrainingVenue::delete/$1');
     // TRAINING ATTENDANCE
-    $routes->get('training/register', 'TrainingEventRegister::index');
-    $routes->post('training/register', 'TrainingEventRegister::create');
-    $routes->post('training/register/(:num)', 'TrainingEventRegister::update/$1');
-    $routes->post('training/register/autofill/(:num)', 'TrainingEvent::autofillRegister/$1');
-    $routes->delete('training/register/(:num)', 'TrainingEventRegister::delete/$1');
+    $routes->get('training/register', 'Training\TrainingEventRegister::index');
+    $routes->post('training/register', 'Training\TrainingEventRegister::create');
+    $routes->post('training/register/(:num)', 'Training\TrainingEventRegister::update/$1');
+    $routes->post('training/register/autofill/(:num)', 'Training\TrainingEvent::autofillRegister/$1');
+    $routes->delete('training/register/(:num)', 'Training\TrainingEventRegister::delete/$1');
     // INVITED SMME
-    $routes->get('training/smme/(:num)', 'TrainingEvent::getSmmeByEventId/$1');
-    $routes->get('training/event/(:num)/invitations', 'TrainingEvent::getEventInvitations/$1');
-    $routes->get('training/event/(:num)/invitation-stats', 'TrainingEvent::getEventInvitationStats/$1');
-    $routes->get('training/invitation/(:num)', 'TrainingEvent::getInvitationById/$1');
-    $routes->post('training/invitation/(:num)/status', 'TrainingEvent::UpdateInvitationStatus/$1');
-    $routes->post('training/invitation', 'TrainingEvent::inviteBeneficiary');
-    $routes->post('training/invitation/(:num)', 'TrainingEvent::UpdateInvitationStatus/$1');
-    $routes->post('training/invitation/remove', 'TrainingEvent::deleteInvitation');
-    $routes->delete('training/invitation/(:num)', 'TrainingEvent::deleteSingleInvitation/$1');
+    $routes->get('training/smme/(:num)', 'Training\TrainingEvent::getSmmeByEventId/$1');
+    $routes->get('training/event/(:num)/invitations', 'Training\TrainingEvent::getEventInvitations/$1');
+    $routes->get('training/event/(:num)/invitation-stats', 'Training\TrainingEvent::getEventInvitationStats/$1');
+    $routes->get('training/invitation/(:num)', 'Training\TrainingEvent::getInvitationById/$1');
+    $routes->post('training/invitation/(:num)/status', 'Training\TrainingEvent::UpdateInvitationStatus/$1');
+    $routes->post('training/invitation', 'Training\TrainingEvent::inviteBeneficiary');
+    $routes->post('training/invitation/(:num)', 'Training\TrainingEvent::UpdateInvitationStatus/$1');
+    $routes->post('training/invitation/remove', 'Training\TrainingEvent::deleteInvitation');
+    $routes->delete('training/invitation/(:num)', 'Training\TrainingEvent::deleteSingleInvitation/$1');
 
     $routes->get('business-industry', 'Home::business_industries');
     $routes->get('banking', 'Home::banking_options');
     $routes->get('smme-programs', 'Home::smme_program_options');
 
     // programme documents
-    $routes->get('programme-documents/programme/(:num)', 'ProgrammeDocument::index/$1');
-    $routes->post('programme-documents', 'ProgrammeDocument::create');
+    $routes->get('programme-documents/programme/(:num)', 'Programme\ProgrammeDocument::index/$1');
+    $routes->post('programme-documents', 'Programme\ProgrammeDocument::create');
 
     // Assessments
     $routes->get('assessment/events', "Assessment\AssessmentEvent::getAll");
