@@ -19,7 +19,7 @@ class AssessmentEventModel extends Model
 
     public function create($input)
     {
-        $this->db->transStatus();
+        $this->db->transStart();
 
         $id = $this->insert(array_intersect_key($input, array_flip($this->allowedFields)));
 

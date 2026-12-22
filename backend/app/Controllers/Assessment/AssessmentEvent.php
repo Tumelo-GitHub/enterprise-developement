@@ -126,4 +126,53 @@ class AssessmentEvent extends BaseController
         );
     }
 
+    public function updateStatus($id) 
+    {
+        $statuses = implode(',', array_column(AssessmentEventStatus::cases(), 'value'));
+
+        $input = $this->getRequestInput($this->request);
+        if(!is_array($input))
+        {
+            $input = [];
+        }
+
+        $model = new AssessmentEventModel();
+
+        try {
+            $event = $model->find($id);
+
+            // Empty
+            if(!$event) {
+                return $this->getResponse(['message' => 'No event found'],ResponseInterface::HTTP_NOT_FOUND);
+            }
+
+            $rules = ['status' => "required|string|in_list[$statuses]",];
+
+            if(($input['status'] ?? null) === AssessmentEventStatus::Scheduled-> value && empty($event['scheduled_by'])) {
+                $rules = ['status' => "required|string|in_list[$statuses]",];
+            } elseif (isset($input['scheduled_by'])) {
+                $rules['scheduled_by'] = 'string|max_length[50]';
+            }
+
+            if(!$this->validateRequest($input, $rules)) {
+                return $this->getResponse($this->validator->getErrors(), ResponseInterface::HTTP_BAD_REQUEST);
+            }
+
+            $data = ['status' => $input['status']];
+
+            if(!empty($input['scheduled_by'])) {
+                $data['scheduled_by'] = $input['scheduled_by'];
+            }
+
+            if(!$model->update($id, $data)) {
+                return $this->getResponse(['message' => 'Could no update event status'], ResponseInterface::HTTP_INTERNAL_SERVER_ERROR);
+            }
+
+            return $this->getResponse(['message' => 'success', 'data' => $model->find($id)]);
+
+        } catch (Exception $ex) {
+            return $this->getResponse(['message' => 'Error updating event status'],ResponseInterface::HTTP_INTERNAL_SERVER_ERROR);
+        }
+    }
+
 }
