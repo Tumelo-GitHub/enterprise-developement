@@ -14,7 +14,8 @@ class AssessmentEventModel extends Model
             'programme',
             'assessment_date',
             'status',
-            'scheduled_by'
+            'scheduled_by',
+            'scheduled_date',
         ];
 
     public function create($input)

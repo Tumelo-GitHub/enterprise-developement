@@ -25,6 +25,11 @@
         <select class="nw-input" aria-label="New status" [(ngModel)]="newStatus">
           <option *ngFor="let s of statuses" [ngValue]="s">{{ s.replace('_', ' ') | titlecase }}</option>
         </select>
+
+        <input *ngIf="newStatus === 'scheduled' && !event.scheduled_by"
+          class="nw-input" aria-label="Scheduled by" placeholder="Scheduled by"
+          maxlength="50" [(ngModel)]="scheduledBy">
+
         <button type="button" class="nw-btn-primary" [disabled]="newStatus === event.status" (click)="saveStatus()">
           Save status
         </button>

@@ -33,13 +33,20 @@ export class EventDetailComponent implements OnInit {
     this.router.navigate(['/assessments/events', this.event!.id, 'edit']);
   }
 
-  statuses: EventStatus[] = ['draft', 'scheduled', 'in_progress', 'assessed', 'under_review', 'approved', 'declined'];
+  statuses: EventStatus[] = ['scheduled', 'postponed', 'completed', 'cancelled', 'requested'];
   newStatus?: EventStatus;
+  scheduledBy = '';
 
   saveStatus(): void {
-    this.service.update(this.event!.id, { status: this.newStatus! }).subscribe(event => {
-      this.event = event;
-      this.newStatus = undefined;
+    if(!this.newStatus) return;
+
+    this.service.updateStatus(this.event!.id, this.newStatus, this.scheduledBy.trim()).subscribe({
+      next: event => {
+        this.event = event;
+        this.newStatus = undefined;
+        this.scheduledBy = '';
+      },
+      error: err => console.error(err.status, err.error),
     });
   }
 

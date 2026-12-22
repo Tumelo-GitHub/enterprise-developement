@@ -1,5 +1,5 @@
 import { Injectable, inject } from '@angular/core';
-import { Observable, forkJoin, of, throwError } from 'rxjs';
+import { Observable, forkJoin, of, scheduled, throwError } from 'rxjs';
 import { AssessmentEvent, EventStatus, Participant } from '../assessment-event.model';
 import { HttpClient, HttpErrorResponse } from '@angular/common/http';
 import { catchError, map, switchMap } from 'rxjs/operators';
@@ -14,6 +14,8 @@ interface ApiEvent {
   scheduled_date: string | null;
   participants?: Participant[];
 }
+
+const toApiStatus = (status: EventStatus) => status.charAt(0).toUpperCase() + status.slice(1);
 
 @Injectable({ providedIn: 'root' })
 export class AssessmentEventService {
@@ -57,10 +59,20 @@ export class AssessmentEventService {
   }
 
   update(id: number, changes: Partial<AssessmentEvent>): Observable<AssessmentEvent> {
-    const i = this.events.findIndex(e => e.id === id);
-    const merged = { ...this.events[i], ...changes };
-    this.events[i] = { ...merged, smmeName: this.nameOf(merged.smme) };
-    return of(this.events[i]);
+    const fields = {
+      smme: changes.smme,
+      programme: changes.programmeId,
+      assessment_date: changes.assessment_date,
+      status: changes.status ? toApiStatus(changes.status) : undefined,
+      scheduled_by: changes.scheduled_by,
+      scheduled_date: changes.scheduled_date,
+    };
+
+    const body = Object.fromEntries(Object.entries(fields).filter(([, value]) => !!value));
+
+    return this.http
+      .post<{ data: ApiEvent }>(`${this.api}/${id}`, body)
+      .pipe(switchMap(res => this.toEvent(res.data)));
   }
 
   updateStatus(id: number, status: EventStatus, scheduledBy?: string): Observable<AssessmentEvent> {
@@ -88,6 +100,7 @@ export class AssessmentEventService {
         ...names,
         id: Number(row.id),
         smme: Number(row.smme),
+        programmeId: Number(row.programme),
         assessment_date: row.assessment_date.slice(0, 10),
         status: row.status.toLowerCase() as EventStatus,
         scheduled_by: row.scheduled_by ?? '',
@@ -101,5 +114,17 @@ export class AssessmentEventService {
 
   private nameOf(id: number): string {
     return this.smmes.find(s => s.id === id)?.name ?? 'Unknown';
+  }
+
+  getProgrammes() {
+    return this.http.get<{ data: { id: string; programme_name: string }[] }>('api/programme').pipe(
+      map(res => res.data.map(p => ({ id: Number(p.id), name: p.programme_name }))),
+    );
+  }
+
+  getSmmes() {
+    return this.http.get<{ data: { id: string; smme_name: string }[] }>('api/smme').pipe(
+      map(res => res.data.map(s => ({ id: Number(s.id), name: s.smme_name }))),
+    );
   }
 }

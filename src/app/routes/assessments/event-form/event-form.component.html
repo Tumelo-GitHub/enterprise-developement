@@ -14,18 +14,21 @@
     <div class="step" *ngIf="step === 1">
       <app-card title="Event details">
         <div class="nw-grid">
+
           <label>SMME *
             <select class="nw-input" formControlName="smme">
               <option [ngValue]="null" disabled>Select SMME</option>
               <option *ngFor="let s of smmes" [ngValue]="s.id">{{ s.name }}</option>
             </select>
           </label>
+
           <label>Programme *
-            <select class="nw-input" formControlName="programme">
-              <option value="" disabled>Select programme</option>
-              <option *ngFor="let p of programmes" [value]="p">{{ p }}</option>
+            <select class="nw-input" formControlName="programmeId">
+              <option [ngValue]="null" disabled>Select programme</option>
+              <option *ngFor="let p of programmes" [ngValue]="p.id">{{ p.name }}</option>
             </select>
           </label>
+
           <div class="full">
             <span>Planned assessment types (optional)</span>
             <div class="checks">
