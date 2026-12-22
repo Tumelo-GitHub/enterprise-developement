@@ -157,7 +157,7 @@ $routes->group('api', ['namespace' => 'App\Controllers', 'filter' => 'staff'], s
 
     // Assessments
     $routes->get('assessment/events', "Assessment\AssessmentEvent::getAll");
-    $routes->get('assessment/events/(:id)', 'Assessment\AssessmentEvent::getEventById/$1');
+    $routes->get('assessment/events/(:num)', 'Assessment\AssessmentEvent::getEventById/$1');
     $routes->post('assessment/events','Assessment\AssessmentEvent::create');
 });
 
