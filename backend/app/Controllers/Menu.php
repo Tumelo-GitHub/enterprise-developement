@@ -121,6 +121,28 @@ class Menu extends BaseController
             //     ]
             // ],
             [
+                "route" => "assessments",
+                "name" => "Assessments",
+                "type" => "link",
+                "icon" => "fact_check",
+                "children" => [
+                    [
+                        "route" => "events",
+                        "name" => "Events",
+                        "type" => "link"
+                    ],
+                    [
+                        "route" => "business",
+                        "name" => "Business Assessment",
+                        "type" => "link"
+                    ]
+                ],
+                "permissions" => [
+                    "only" => [],
+                    "except" => ["consultant"]
+                ]
+            ],
+            [
                 "route" => "support",
                 "name" => "Business Support",
                 "type" => "link",

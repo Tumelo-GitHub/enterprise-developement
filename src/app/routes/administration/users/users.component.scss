@@ -1,7 +1,7 @@
-$accent: #667eea;
-$border: var(--border, #e5e7eb);
-$muted: var(--text-muted, #6b7280);
-$ink: var(--text, #1f2937);
+$accent: #086868;
+$border: var(--border, #dce6e6);
+$muted: var(--text-muted, #5b7372);
+$ink: var(--text, #12302f);
 $card-shadow: 0 1px 3px rgba(0, 0, 0, 0.08);
 
 .tab-body {
@@ -29,7 +29,7 @@ $card-shadow: 0 1px 3px rgba(0, 0, 0, 0.08);
 
 .segmented {
   display: inline-flex;
-  background: var(--surface-3, #f3f4f6);
+  background: var(--surface-3, #eef4f4);
   border-radius: 10px;
   padding: 4px;
   gap: 2px;
@@ -38,7 +38,7 @@ $card-shadow: 0 1px 3px rgba(0, 0, 0, 0.08);
   button {
     border: 0;
     background: transparent;
-    color: var(--text-muted, #4b5563);
+    color: var(--text-muted, #3e5251);
     font: inherit;
     font-size: 14px;
     font-weight: 500;
@@ -94,7 +94,7 @@ $card-shadow: 0 1px 3px rgba(0, 0, 0, 0.08);
     font-size: 48px;
     width: 48px;
     height: 48px;
-    color: var(--text-subtle, #d1d5db);
+    color: var(--text-subtle, #c5d4d4);
   }
 
   h3 {
@@ -148,7 +148,7 @@ $card-shadow: 0 1px 3px rgba(0, 0, 0, 0.08);
   margin-left: 6px;
   padding: 0 6px;
   border-radius: 9px;
-  background: var(--surface-3, #e5e7eb);
+  background: var(--surface-3, #dce6e6);
   font-size: 12px;
   line-height: 18px;
   text-align: center;
@@ -179,7 +179,7 @@ $card-shadow: 0 1px 3px rgba(0, 0, 0, 0.08);
   align-items: center;
   gap: 16px;
   padding: 14px 20px;
-  border-bottom: 1px solid var(--border, #f3f4f6);
+  border-bottom: 1px solid var(--border, #eef4f4);
 
   &:last-of-type {
     border-bottom: 0;
@@ -227,7 +227,7 @@ $card-shadow: 0 1px 3px rgba(0, 0, 0, 0.08);
     margin-left: 6px;
     padding: 1px 6px;
     border-radius: 6px;
-    background: var(--surface-3, #f3f4f6);
+    background: var(--surface-3, #eef4f4);
     color: $muted;
     font-size: 11px;
     font-weight: 600;
@@ -266,7 +266,7 @@ $card-shadow: 0 1px 3px rgba(0, 0, 0, 0.08);
   }
 
   &.deactivated {
-    background: var(--surface-3, #f3f4f6);
+    background: var(--surface-3, #eef4f4);
     color: $muted;
   }
 }
@@ -287,10 +287,10 @@ $card-shadow: 0 1px 3px rgba(0, 0, 0, 0.08);
 }
 
 .approve-btn:not(:disabled) {
-  background: #10b981;
+  background: #08a858;
   color: #fff;
 }
 
 .danger-btn:not(:disabled) {
-  color: var(--danger-fg, #b91c1c);
+  color: var(--danger-fg, #8f1d1d);
 }

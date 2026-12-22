@@ -1,7 +1,7 @@
 // Dashboard Container
 .dashboard-container {
   padding: 24px;
-  background: linear-gradient(135deg, var(--surface-2, #f8fafc) 0%, var(--border, #e2e8f0) 100%);
+  background: linear-gradient(135deg, var(--surface-2, #f5f8f8) 0%, var(--border, #e2e8f0) 100%);
   min-height: 100vh;
 }
 
@@ -28,7 +28,7 @@
         font-size: 36px;
         width: 36px;
         height: 36px;
-        color: #667eea;
+        color: #086868;
       }
     }
 
@@ -138,7 +138,7 @@
         font-weight: 600;
 
         &.positive {
-          color: #10b981;
+          color: #08a858;
         }
 
         &.negative {
@@ -191,7 +191,7 @@
         font-size: 24px;
         width: 24px;
         height: 24px;
-        color: #667eea;
+        color: #086868;
       }
     }
 
@@ -203,7 +203,7 @@
         color: var(--text-muted, #718096);
 
         &:hover {
-          color: #667eea;
+          color: #086868;
         }
       }
     }
@@ -334,19 +334,19 @@
       }
 
       &.activity-registration {
-        background: linear-gradient(135deg, #667eea, #764ba2);
+        background: linear-gradient(135deg, #086868, #064e4e);
       }
 
       &.activity-completion {
-        background: linear-gradient(135deg, #10b981, #059669);
+        background: linear-gradient(135deg, #08a858, #055e31);
       }
 
       &.activity-document {
-        background: linear-gradient(135deg, #f59e0b, #d97706);
+        background: linear-gradient(135deg, #f86828, #d4551a);
       }
 
       &.activity-system {
-        background: linear-gradient(135deg, #6b7280, #4b5563);
+        background: linear-gradient(135deg, #5b7372, #3e5251);
       }
     }
 
@@ -362,7 +362,7 @@
       }
 
       .activity-user {
-        color: #667eea;
+        color: #086868;
         font-size: 13px;
         margin-bottom: 2px;
         font-weight: 500;

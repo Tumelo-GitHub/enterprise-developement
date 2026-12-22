@@ -9,15 +9,15 @@
   font-weight: 500;
   border-radius: 12px;
   background-color: var(--info-bg, #e3f2fd);
-  color: var(--info-fg, #1976d2);
+  color: var(--info-fg, #0898a8);
   border: 1px solid #bbdefb;
 }
 
 .registration-number {
   font-family: 'Courier New', monospace;
   font-weight: 600;
-  color: var(--text-2, #374151);
-  background-color: var(--surface-3, #f3f4f6);
+  color: var(--text-2, #12302f);
+  background-color: var(--surface-3, #eef4f4);
   padding: 4px 8px;
   border-radius: 4px;
   font-size: 13px;
@@ -25,10 +25,10 @@
 
 .date-info {
   font-size: 13px;
-  color: var(--text-muted, #6b7280);
+  color: var(--text-muted, #5b7372);
   
   &.expired {
-    color: var(--danger-fg, #dc2626);
+    color: var(--danger-fg, #d93b3b);
     font-weight: 600;
     background-color: var(--danger-bg, #fee2e2);
     padding: 4px 8px;
@@ -36,7 +36,7 @@
   }
   
   &.expiring-soon {
-    color: var(--warning-fg, #d97706);
+    color: var(--warning-fg, #d4551a);
     font-weight: 600;
     background-color: var(--warning-bg, #fef3c7);
     padding: 4px 8px;
@@ -51,14 +51,14 @@
   font-weight: 500;
   
   &.active {
-    background-color: var(--success-bg, #e8f5e8);
+    background-color: var(--success-bg, #e6f7ee);
     color: var(--success-fg, #2e7d32);
     border: 1px solid #c8e6c9;
   }
   
   &.pending {
     background-color: var(--warning-bg, #fff3e0);
-    color: var(--warning-fg, #f57c00);
+    color: var(--warning-fg, #f86828);
     border: 1px solid #ffcc02;
   }
   
@@ -69,9 +69,9 @@
   }
   
   &.unknown {
-    background-color: var(--surface-3, #f3f4f6);
-    color: var(--text-2, #374151);
-    border: 1px solid var(--border-strong, #d1d5db);
+    background-color: var(--surface-3, #eef4f4);
+    color: var(--text-2, #12302f);
+    border: 1px solid var(--border-strong, #c5d4d4);
   }
 }
 
@@ -82,14 +82,14 @@
   font-weight: 500;
   
   &.verified {
-    background-color: var(--success-bg, #e8f5e8);
+    background-color: var(--success-bg, #e6f7ee);
     color: var(--success-fg, #2e7d32);
     border: 1px solid #c8e6c9;
   }
   
   &.not-verified {
     background-color: var(--warning-bg, #fff3e0);
-    color: var(--warning-fg, #f57c00);
+    color: var(--warning-fg, #f86828);
     border: 1px solid #ffcc02;
   }
 }
@@ -105,7 +105,7 @@
   justify-content: center;
   
   .no-document {
-    color: var(--text-subtle, #9ca3af);
+    color: var(--text-subtle, #8aa3a1);
     font-style: italic;
     font-size: 12px;
   }
@@ -120,7 +120,7 @@
   
   .no-data-content {
     text-align: center;
-    color: var(--text-subtle, #9ca3af);
+    color: var(--text-subtle, #8aa3a1);
     
     .no-data-icon {
       font-size: 64px;
@@ -134,7 +134,7 @@
       margin: 0 0 8px 0;
       font-size: 18px;
       font-weight: 600;
-      color: var(--text-muted, #6b7280);
+      color: var(--text-muted, #5b7372);
     }
     
     p {

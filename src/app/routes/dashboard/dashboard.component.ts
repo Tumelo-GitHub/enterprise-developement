@@ -18,7 +18,7 @@ export class DashboardComponent {
       change: '+12%',
       changeType: 'positive',
       icon: 'people',
-      color: '#667eea'
+      color: '#086868'
     },
     {
       title: 'Active Programs',
@@ -26,7 +26,7 @@ export class DashboardComponent {
       change: '+3',
       changeType: 'positive',
       icon: 'school',
-      color: '#10b981'
+      color: '#08a858'
     },
     {
       title: 'Completion Rate',
@@ -35,7 +35,7 @@ export class DashboardComponent {
       change: '+5.2%',
       changeType: 'positive',
       icon: 'trending_up',
-      color: '#f59e0b'
+      color: '#f86828'
     },
     {
       title: 'Monthly Budget',
@@ -86,21 +86,21 @@ export class DashboardComponent {
       title: 'Add Beneficiary',
       description: 'Register new individual or company',
       icon: 'add_circle',
-      color: '#667eea',
+      color: '#086868',
       route: '/administration/beneficiaries'
     },
     {
       title: 'Generate Report',
       description: 'Create monthly progress report',
       icon: 'assessment',
-      color: '#10b981',
+      color: '#08a858',
       route: '/reports'
     },
     {
       title: 'Manage Programs',
       description: 'View and edit training programs',
       icon: 'school',
-      color: '#f59e0b',
+      color: '#f86828',
       route: '/administration/course'
     },
     {
@@ -114,9 +114,9 @@ export class DashboardComponent {
 
   // Chart data for program progress
   programProgress = [
-    { name: 'Business Development', completed: 85, total: 100, color: '#667eea' },
-    { name: 'Technical Skills', completed: 72, total: 90, color: '#10b981' },
-    { name: 'Leadership Training', completed: 64, total: 80, color: '#f59e0b' },
+    { name: 'Business Development', completed: 85, total: 100, color: '#086868' },
+    { name: 'Technical Skills', completed: 72, total: 90, color: '#08a858' },
+    { name: 'Leadership Training', completed: 64, total: 80, color: '#f86828' },
     { name: 'Financial Literacy', completed: 91, total: 110, color: '#ef4444' }
   ];
 

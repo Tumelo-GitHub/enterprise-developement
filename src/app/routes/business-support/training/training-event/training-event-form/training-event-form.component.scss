@@ -17,7 +17,7 @@
 }
 
 .form-header {
-  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  background: linear-gradient(135deg, #086868 0%, #064e4e 100%);
   color: white;
   padding: 24px;
   
@@ -61,9 +61,9 @@
 }
 
 .form-actions {
-  background-color: var(--surface-2, #f8f9fa);
+  background-color: var(--surface-2, #f5f8f8);
   padding: 20px 24px;
-  border-top: 1px solid var(--border, #e0e0e0);
+  border-top: 1px solid var(--border, #dce6e6);
   margin: 0;
   display: flex;
   justify-content: flex-end;
@@ -85,7 +85,7 @@
   }
   
   .submit-btn {
-    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    background: linear-gradient(135deg, #086868 0%, #064e4e 100%);
     border: none;
     color: white;
     font-weight: 600;
