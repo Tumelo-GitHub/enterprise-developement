@@ -18,21 +18,21 @@
       font-size: 40px;
       width: 40px;
       height: 40px;
-      color: #667eea;
+      color: #086868;
     }
   }
 
   .employee-details {
     .employee-name {
       font-weight: 600;
-      color: var(--text, #1f2937);
+      color: var(--text, #12302f);
       font-size: 14px;
       margin-bottom: 4px;
     }
 
     .employee-email {
       font-size: 13px;
-      color: var(--text-muted, #6b7280);
+      color: var(--text-muted, #5b7372);
     }
   }
 }
@@ -45,7 +45,7 @@
 
   .position, .role {
     font-size: 13px;
-    color: var(--text-2, #374151);
+    color: var(--text-2, #12302f);
   }
 
   .position {
@@ -53,13 +53,13 @@
   }
 
   .role {
-    color: var(--text-muted, #6b7280);
+    color: var(--text-muted, #5b7372);
   }
 
   .no-info {
     .text-muted {
       font-size: 13px;
-      color: var(--text-subtle, #9ca3af);
+      color: var(--text-subtle, #8aa3a1);
       font-style: italic;
     }
   }
@@ -81,7 +81,7 @@
       font-size: 16px;
       width: 16px;
       height: 16px;
-      color: #667eea;
+      color: #086868;
     }
   }
 }

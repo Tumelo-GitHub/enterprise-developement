@@ -22,21 +22,6 @@ $routes->group('api', ['namespace' => 'App\Controllers', 'filter' => 'auth'], st
     $routes->get('users', 'API\User::getAllUsers');
     // menu
     $routes->get('menu', 'Menu::index');
-    // Timesheet
-    $routes->get('timesheet', 'Timesheet::index');
-    $routes->get('timesheet/company-report', 'Timesheet::companyReport');
-    $routes->get('timesheet/companies', 'Timesheet::getCompanies');
-    $routes->get('timesheet/projects', 'Timesheet::getProjects');
-    $routes->get('timesheet/activities', 'Timesheet::getActivities');
-    $routes->get('timesheet/work-types', 'Timesheet::getWorkTypes');
-    $routes->get('timesheet/companies/(:num)', 'Timesheet::getCompaniesByProjectId/$1');
-    $routes->post('timesheet', 'Timesheet::create');
-    $routes->post('timesheet/(:num)', 'Timesheet::update/$1');
-    $routes->delete('timesheet/(:num)', 'Timesheet::delete/$1');
-    // disbursement
-    $routes->post('disbursement', 'TimesheetDisbursement::create');
-    $routes->post('disbursement/(:num)', 'TimesheetDisbursement::update/$1');
-    $routes->delete('disbursement/(:num)', 'TimesheetDisbursement::delete/$1');
 });
 
 // Staff only: every signed-in user except consultants ('staff' also validates the JWT).
@@ -154,37 +139,6 @@ $routes->group('api', ['namespace' => 'App\Controllers', 'filter' => 'staff'], s
     // programme documents
     $routes->get('programme-documents/programme/(:num)', 'ProgrammeDocument::index/$1');
     $routes->post('programme-documents', 'ProgrammeDocument::create');
-});
-
-// Timesheet setup: projects, companies and companies within projects. Admin only.
-// 'admin' filter also validates the JWT, so it replaces 'auth' here.
-$routes->group('api/timesheet-admin', ['namespace' => 'App\Controllers', 'filter' => 'admin'], static function ($routes) {
-    $routes->get('statuses', 'TimesheetAdmin::statuses');
-
-    $routes->get('projects', 'TimesheetAdmin::projects');
-    $routes->post('projects', 'TimesheetAdmin::createProject');
-    $routes->post('projects/(:num)', 'TimesheetAdmin::updateProject/$1');
-    $routes->delete('projects/(:num)', 'TimesheetAdmin::deleteProject/$1');
-
-    $routes->get('projects/(:num)/companies', 'TimesheetAdmin::projectCompanies/$1');
-    $routes->post('projects/(:num)/companies', 'TimesheetAdmin::addProjectCompanies/$1');
-    $routes->post('project-companies/(:num)', 'TimesheetAdmin::updateProjectCompany/$1');
-    $routes->delete('project-companies/(:num)', 'TimesheetAdmin::deleteProjectCompany/$1');
-
-    $routes->get('companies', 'TimesheetAdmin::companies');
-    $routes->post('companies', 'TimesheetAdmin::createCompany');
-    $routes->post('companies/(:num)', 'TimesheetAdmin::updateCompany/$1');
-    $routes->delete('companies/(:num)', 'TimesheetAdmin::deleteCompany/$1');
-
-    $routes->get('activities', 'TimesheetAdmin::activities');
-    $routes->post('activities', 'TimesheetAdmin::createActivity');
-    $routes->post('activities/(:num)', 'TimesheetAdmin::updateActivity/$1');
-    $routes->delete('activities/(:num)', 'TimesheetAdmin::deleteActivity/$1');
-
-    $routes->get('work-types', 'TimesheetAdmin::workTypes');
-    $routes->post('work-types', 'TimesheetAdmin::createWorkType');
-    $routes->post('work-types/(:num)', 'TimesheetAdmin::updateWorkType/$1');
-    $routes->delete('work-types/(:num)', 'TimesheetAdmin::deleteWorkType/$1');
 });
 
 // User management: approve sign-ups, activate/deactivate, roles. Admin only.

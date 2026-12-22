@@ -1,0 +1,85 @@
+<div class="nw-stack">
+  <p *ngIf="loading" class="nw-muted">Loading...</p>
+  <p *ngIf="!loading && !event" class="nw-muted">Event not found.</p>
+
+  <ng-container *ngIf="event">
+    <div>
+      <button type="button" class="nw-btn-ghost" (click)="back()">← Events</button>
+    </div>
+
+    <app-page-header [title]="event.smmeName">
+      <button type="button" class="nw-btn-ghost" (click)="edit()">Edit</button>
+      <button type="button" class="nw-btn-primary" (click)="startAssessment()">
+        Start business assessment
+      </button>
+    </app-page-header>
+
+    <div class="status-bar">
+      <span class="nw-muted">Status</span>
+      <app-status-chip [status]="event.status"></app-status-chip>
+      <button *ngIf="!newStatus" type="button" class="nw-btn-ghost" (click)="newStatus = event.status">
+        Change status
+      </button>
+
+      <ng-container *ngIf="newStatus">
+        <select class="nw-input" aria-label="New status" [(ngModel)]="newStatus">
+          <option *ngFor="let s of statuses" [ngValue]="s">{{ s.replace('_', ' ') | titlecase }}</option>
+        </select>
+        <button type="button" class="nw-btn-primary" [disabled]="newStatus === event.status" (click)="saveStatus()">
+          Save status
+        </button>
+        <button type="button" class="nw-btn-ghost" (click)="newStatus = undefined">Cancel</button>
+      </ng-container>
+    </div>
+
+    <app-card>
+      <div class="nw-grid">
+        <div>
+          <span class="nw-muted nw-small">Date</span>
+          <div>
+            {{ event.assessment_date | date: 'dd MMM yyyy' }}
+          </div>
+        </div>
+
+        <div>
+          <span class="nw-muted nw-small">Programme</span>
+          <div>
+            {{ event.programme }}
+          </div>
+        </div>
+
+        <div>
+          <span class="nw-muted nw-small">Scheduled by</span>
+          <div>
+            {{ event.scheduled_by || '-' }}
+          </div>
+        </div>
+
+        <div class="full">
+          <span class="nw-muted nw-small">Related assessments</span>
+          <div>
+            {{ event.related_assessments || '-' }}
+          </div>
+        </div>
+      </div>
+
+      <div>
+        <span class="nw-muted nw-small">Assessment types</span>
+        <div>
+          {{ event.assessment_types.join(', ') || '-' }}
+        </div>
+      </div>
+    </app-card>
+
+    <app-card title="Participants">
+      <p class="nw-muted nw-small" *ngIf="!event.participants?.length">No participants.</p>
+      <ul class="plist">
+        <li *ngFor="let p of event.participants">
+          <span class="avatar">{{ p.name[0] }}</span>
+          <span class="strong">{{ p.name }}</span>
+          <span class="nw-muted nw-small">{{ p.role }} · {{ p.type }}</span>
+        </li>
+      </ul>
+    </app-card>
+  </ng-container>
+</div>
