@@ -9,7 +9,7 @@
 
     <app-page-header [title]="event.smmeName">
       <button type="button" class="nw-btn-ghost" (click)="edit()">Edit</button>
-      <button type="button" class="nw-btn-primary" disabled title="Coming with the Business Assessment issue">
+      <button type="button" class="nw-btn-primary" (click)="startAssessment()">
         Start business assessment
       </button>
     </app-page-header>
@@ -17,13 +17,17 @@
     <div class="status-bar">
       <span class="nw-muted">Status</span>
       <app-status-chip [status]="event.status"></app-status-chip>
-      <button *ngIf="!newStatus" type="button" class="nw-btn-ghost" (click)="newStatus = event.status">Change status</button>
+      <button *ngIf="!newStatus" type="button" class="nw-btn-ghost" (click)="newStatus = event.status">
+        Change status
+      </button>
 
       <ng-container *ngIf="newStatus">
         <select class="nw-input" aria-label="New status" [(ngModel)]="newStatus">
           <option *ngFor="let s of statuses" [ngValue]="s">{{ s.replace('_', ' ') | titlecase }}</option>
         </select>
-        <button type="button" class="nw-btn-primary" [disabled]="newStatus === event.status" (click)="saveStatus()">Save status</button>
+        <button type="button" class="nw-btn-primary" [disabled]="newStatus === event.status" (click)="saveStatus()">
+          Save status
+        </button>
         <button type="button" class="nw-btn-ghost" (click)="newStatus = undefined">Cancel</button>
       </ng-container>
     </div>
@@ -33,7 +37,7 @@
         <div>
           <span class="nw-muted nw-small">Date</span>
           <div>
-            {{ event.assessment_date | date:'dd MMM yyyy' }}
+            {{ event.assessment_date | date: 'dd MMM yyyy' }}
           </div>
         </div>
 
@@ -77,6 +81,5 @@
         </li>
       </ul>
     </app-card>
-    
   </ng-container>
 </div>

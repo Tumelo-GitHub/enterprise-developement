@@ -42,4 +42,10 @@ export class EventDetailComponent implements OnInit {
       this.newStatus = undefined;
     });
   }
+
+  startAssessment(): void {
+    this.router.navigate(['/assessments/business'], {
+      queryParams: { event: this.event!.id },
+    });
+  }
 }
