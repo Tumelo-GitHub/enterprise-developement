@@ -75,6 +75,7 @@ export class EventFormComponent implements OnInit {
       participants.filter(p => p.type !== 'bdsp').forEach(p => this.addParticipant(p));
       this.form.patchValue({
         ...details,
+        assessment_date: details.assessment_date.slice(0, 10),
         smme: details.smme.id,
         programme: details.programme.id,
         bdsp: participants.filter(p => p.type === 'bdsp').map(p => p.id!),

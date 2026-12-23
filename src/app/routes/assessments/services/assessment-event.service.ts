@@ -49,12 +49,12 @@ export class AssessmentEventService {
 
   update(id: number, changes: any): Observable<AssessmentEvent> {
     const fields = {
-      smme: changes.smme!.id,
-      programme: changes.programme!.id,
-      assessment_date: changes.assessment_date,
+      smme: changes.smme,
+      programme: changes.programme,
+      assessment_date: changes.assessment_date?.slice(0, 10),
       status: changes.status ? toApiStatus(changes.status) : undefined,
       scheduled_by: changes.scheduled_by,
-      scheduled_date: changes.scheduled_date,
+      scheduled_date: changes.scheduled_date?.slice(0, 10),
     };
 
     const body = Object.fromEntries(Object.entries(fields).filter(([, value]) => !!value));
