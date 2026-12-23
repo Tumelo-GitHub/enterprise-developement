@@ -135,7 +135,12 @@ class Menu extends BaseController
                         "route" => "business",
                         "name" => "Business Assessment",
                         "type" => "link"
-                    ]
+                    ],
+                    [
+                        "route" => "types",
+                        "name" => "Types and Categories",
+                        "type" => "link"
+                    ],
                 ],
                 "permissions" => [
                     "only" => [],
