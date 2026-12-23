@@ -25,6 +25,17 @@ class BdspEmp extends BaseController
         );
     }
 
+    public function getEmp()
+    {
+        $model = new BdspEmpModel();
+        return $this->getResponse(
+            [
+                'message' => 'success',
+                'data' => $model->getAllEmp()
+            ]
+        );
+    }
+
     /**
      * Create a new employee
      */
@@ -42,9 +53,9 @@ class BdspEmp extends BaseController
 
         if (!$this->validateRequest($input, $rules)) {
             return $this->getResponse(
-                    $this->validator->getErrors(),
-                    ResponseInterface::HTTP_BAD_REQUEST
-                );
+                $this->validator->getErrors(),
+                ResponseInterface::HTTP_BAD_REQUEST
+            );
         }
 
         $model = new BdspEmpModel();
@@ -101,10 +112,10 @@ class BdspEmp extends BaseController
             $model->delete($id);
 
             return $this->getResponse(
-                    [
-                        'message' => 'Employee deleted successfully',
-                    ]
-                );
+                [
+                    'message' => 'Employee deleted successfully',
+                ]
+            );
         } catch (Exception $exception) {
             return $this->getResponse(
                 [

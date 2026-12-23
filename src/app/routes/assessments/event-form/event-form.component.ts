@@ -1,5 +1,5 @@
 import { Component, OnInit, inject } from '@angular/core';
-import { FormArray, FormBuilder, Validators } from '@angular/forms';
+import { FormArray, FormBuilder, FormControl, Validators } from '@angular/forms';
 import { ActivatedRoute, Router } from '@angular/router';
 import { EventStatus, Participant } from '../assessment-event.model';
 import { AssessmentEventService } from '../services/assessment-event.service';
@@ -24,9 +24,8 @@ export class EventFormComponent implements OnInit {
 
   smmes: { id: number; name: string }[] = [];
   programmes: { id: number; name: string }[] = [];
-  assessmentTypes = this.service.assessmentTypes;
-  bdspStaff = this.service.bdspStaff;
-  statuses: EventStatus[] = ['scheduled', 'postponed', 'completed', 'cancelled', 'requested'];
+  bdsp_staff: { id: number; name: string }[] = [];
+  statuses: EventStatus[] = Object.values(EventStatus)
   groups = [
     { type: 'smme' as const, title: 'SMME participants' },
     { type: 'other' as const, title: 'Generic participants' },
@@ -34,15 +33,14 @@ export class EventFormComponent implements OnInit {
 
   form = this.fb.nonNullable.group({
     smme: this.fb.control<number | null>(null, Validators.required),
-    programmeId: this.fb.control<number | null>(null, Validators.required),
-    assessment_types: this.fb.nonNullable.control<string[]>([]),
+    programme: this.fb.control<number | null>(null, Validators.required),
     assessment_date: ['', Validators.required],
-    related_assessments: [''],
-    status: this.fb.nonNullable.control<EventStatus>('scheduled'),
+    related_assessments: this.fb.nonNullable.control<number[]>([]),
+    status: this.fb.nonNullable.control<EventStatus>(EventStatus.Scheduled),
     scheduled_by: ['', Validators.required],
     scheduled_date: [new Date().toLocaleDateString('en-CA'), Validators.required],
     status_comment: [''],
-    bdsp: this.fb.nonNullable.control<string[]>([], Validators.required),
+    bdsp: this.fb.nonNullable.control<number[]>([], Validators.required),
     participants: this.fb.array<any>([]),
   });
 
@@ -53,11 +51,12 @@ export class EventFormComponent implements OnInit {
   ngOnInit(): void {
     this.service.getProgrammes().subscribe(list => (this.programmes = list));
     this.service.getSmmes().subscribe(list => (this.smmes = list));
+    this.service.getBdspStaff().subscribe(list => (this.bdsp_staff = list));
 
     this.form.controls.status.valueChanges.subscribe(status => {
       const { scheduled_by, scheduled_date } = this.form.controls;
       for (const control of [scheduled_by, scheduled_date]) {
-        status === 'scheduled' ? control.enable() : control.disable();
+        status === EventStatus.Scheduled ? control.enable() : control.disable();
       }
     });
 
@@ -67,22 +66,25 @@ export class EventFormComponent implements OnInit {
 
     this.form.controls.bdsp.clearValidators();
     this.form.controls.bdsp.updateValueAndValidity();
-    
+
     this.service.get(this.id).subscribe(event => {
       if (!event) return;
-      
+      if (!this.statuses.includes(event.status)) this.statuses = [...this.statuses, event.status];
+
       const { participants, ...details } = event;
       participants.filter(p => p.type !== 'bdsp').forEach(p => this.addParticipant(p));
       this.form.patchValue({
         ...details,
-        bdsp: participants.filter(p => p.type === 'bdsp').map(p => p.name),
+        smme: details.smme.id,
+        programme: details.programme.id,
+        bdsp: participants.filter(p => p.type === 'bdsp').map(p => p.id!),
       });
     });
   }
 
   next(): void {
     const c = this.form.controls;
-    const fields = [c.smme, c.programmeId, c.assessment_date, c.status, c.scheduled_by, c.scheduled_date];
+    const fields = [c.smme, c.programme, c.assessment_date, c.status, c.scheduled_by, c.scheduled_date];
     this.showError = fields.some(f => f.invalid);
     if (!this.showError) this.step = 2;
   }
@@ -100,10 +102,10 @@ export class EventFormComponent implements OnInit {
     this.participants.removeAt(i);
   }
 
-  toggle(field: 'assessment_types' | 'bdsp', name: string): void {
-    const control = this.form.controls[field];
+  toggle(field:  'bdsp', value: string | number): void {
+    const control = this.form.controls[field] as FormControl<(string | number)[]>;
     const list = control.value;
-    control.setValue(list.includes(name) ? list.filter(n => n !== name) : [...list, name]);
+    control.setValue(list.includes(value) ? list.filter(v => v !== value) : [...list, value]);
     control.markAsTouched();
   }
 
@@ -116,15 +118,20 @@ export class EventFormComponent implements OnInit {
     if (this.showError) return;
 
     this.saving = true;
-    const { bdsp, participants, smme, programmeId, ...details } = this.form.getRawValue();
-    const staff: Participant[] = bdsp.map(name => ({ type: 'bdsp', name, role: '' }));
+    const { bdsp, participants, smme, ...details } = this.form.getRawValue();
+    const staff: Participant[] = bdsp.map(id => (
+      {
+        type: 'bdsp',
+        id,
+        name: this.bdsp_staff.find(e => e.id === id)?.name ?? '',
+        role: ''
+      }));
     const data = {
       ...details,
       smme: smme!,
-      programmeId: programmeId!,
-      programme: this.programmes.find(p => p.id === programmeId)?.name ?? '',
-      participants: [...staff, ...(participants as Participant[])],
+      participants: [...staff, ...(participants as Participant[])]
     };
+
 
     const request = this.id ? this.service.update(this.id, data) : this.service.create(data);
     request.subscribe({

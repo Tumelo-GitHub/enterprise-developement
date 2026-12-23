@@ -1,23 +1,34 @@
-export type EventStatus = 'scheduled' | 'postponed' | 'completed' | 'cancelled' | 'requested';
+export enum EventStatus {
+  Requested = 'Requested',
+  Scheduled = 'Scheduled',
+  Postponed = 'Postponed',
+  Completed = 'Completed',
+  Cancelled = 'Cancelled',
+}
 
 export interface Participant {
   type: 'bdsp' | 'smme' | 'other';
+  id?: number;
   name: string;
   role: string;
 }
 
 export interface AssessmentEvent {
   id: number;
-  smme: number;
-  programmeId?: number;
-  smmeName: string;
-  programme: string;
-  assessment_types: string[];
+  smme: {
+    id: number,
+    name: string
+  };
+  programme: {
+    id: number,
+    name: string
+  };
   assessment_date: string;
   status: EventStatus;
-  related_assessments?: string;
+  related_assessments?: number[];
   scheduled_by: string;
   scheduled_date: string;
   status_comment?: string;
   participants: Participant[];
 }
+
