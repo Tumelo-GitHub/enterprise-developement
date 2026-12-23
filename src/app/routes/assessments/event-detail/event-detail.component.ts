@@ -37,6 +37,7 @@ export class EventDetailComponent implements OnInit {
   newStatus?: EventStatus;
   scheduledBy = '';
 
+
   saveStatus(): void {
     if(!this.newStatus) return;
 
