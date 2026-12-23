@@ -30,7 +30,7 @@ export class AssessmentEventService {
   }
 
   get(id: number): Observable<AssessmentEvent | undefined> {
-  return this.getAll().pipe(map(events => events.find(e => Number(e.id) === id)));
+  return this.getAll().pipe(map(events => events.find(e => Number(e.id) === Number(id))));
 }
 
   create(data: any): Observable<AssessmentEvent> {

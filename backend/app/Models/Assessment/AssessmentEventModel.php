@@ -9,14 +9,14 @@ class AssessmentEventModel extends Model
     protected $table         = 'assessment';
     protected $primaryKey    = 'id';
     protected $allowedFields =
-        [
-            'smme',
-            'programme',
-            'assessment_date',
-            'status',
-            'scheduled_by',
-            'scheduled_date',
-        ];
+    [
+        'smme',
+        'programme',
+        'assessment_date',
+        'status',
+        'scheduled_by',
+        'scheduled_date',
+    ];
 
     public function create($input)
     {
@@ -29,10 +29,12 @@ class AssessmentEventModel extends Model
             return false;
         }
 
-        $this->db->table('assessment_bdsp_participant')->insert([
-            'assessment_id' => $id,
-            'bdsp_emp'      => $input['bdsp_participant'],
-        ]);
+        foreach ($input['bdsp_participant'] as $empId) {
+            $this->db->table('assessment_bdsp_participant')->insert([
+                'assessment_id' => $id,
+                'bdsp_emp'      => $empId,
+            ]);
+        }
 
         foreach (array_unique($input['smme_participant'] ?? []) as $empId) {
             $this->db->table('assessment_smme_participant')
