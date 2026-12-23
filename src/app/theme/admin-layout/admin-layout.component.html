@@ -13,8 +13,8 @@
     <!-- Modern Header -->
     <div class="sidenav-header">
       <div class="sidenav-brand">
-        <mat-icon class="brand-icon">business</mat-icon>
-        <span class="brand-text">Naswenda</span>
+        <img src="assets/images/naswenda-logo.png" alt="Naswenda" class="sidenav-logo">
+        <title>Naswenda</title>
       </div>
     </div>
 
@@ -96,6 +96,16 @@
 
       <!-- Right Section -->
       <div class="toolbar-right">
+        <!-- Search -->
+        <button
+          mat-icon-button
+          class="toolbar-action-btn search-btn"
+          matTooltip="Search"
+          matTooltipPosition="below"
+        >
+          <mat-icon>search</mat-icon>
+        </button>
+
         <a
           mat-icon-button
           class="toolbar-action-btn"
@@ -119,15 +129,7 @@
           <mat-icon>{{ isDarkTheme ? "light_mode" : "dark_mode" }}</mat-icon>
         </button>
 
-        <!-- Search -->
-        <button
-          mat-icon-button
-          class="toolbar-action-btn search-btn"
-          matTooltip="Search"
-          matTooltipPosition="below"
-        >
-          <mat-icon>search</mat-icon>
-        </button>
+        
 
         <!-- Fullscreen -->
         <button
@@ -141,17 +143,7 @@
         </button>
 
         <!-- Notifications -->
-        <button
-          mat-icon-button
-          class="toolbar-action-btn notification-btn"
-          (click)="printScreen()"
-          matBadge="15"
-          matBadgeColor="warn"
-          matTooltip="Notifications"
-          matTooltipPosition="below"
-        >
-          <mat-icon>notifications</mat-icon>
-        </button>
+        <!-- Removed because it doesn't work as intended -->
 
         <!-- Profile Menu -->
         <button
