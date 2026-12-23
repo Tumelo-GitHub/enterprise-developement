@@ -1,0 +1,762 @@
+openapi: 3.0.3
+info: {title: Naswenda Assessments API, version: 0.2.0, description: "Aligned with the Angular service: same routes,\
+    \ snake_case, {data} envelope, POST for updates.\nSummaries are tagged [existing] or [new], based on the frontend\
+    \ code only.\n\nASSUMPTION, to confirm with the team\n- EventStatus keeps the five existing values and adds\
+    \ Draft, InProgress, UnderReview, Approved, Declined.\n  The wireframe label \"Assessed\" maps to Completed.\n\
+    - Event ids are integers, as in the TypeScript model. Lookup ids stay strings, as the service converts them.\n\
+    - Validation errors are {message, errors}.\n- Scores are weighted averages rounded half up.\n\nNot covered:\
+    \ Gaps, Outcomes, Timeline, check rating, types and categories editing."}
+servers:
+- {url: /api}
+security:
+- bearerAuth: []
+paths:
+  /assessment/events:
+    get:
+      operationId: listEvents
+      summary: '[existing, extended] Without page, returns every match as today'
+      parameters:
+      - name: q
+        in: query
+        required: false
+        schema: {type: string}
+      - name: programme_id
+        in: query
+        required: false
+        schema: {type: integer}
+      - name: assessor_id
+        in: query
+        required: false
+        schema: {type: integer}
+      - name: status
+        in: query
+        required: false
+        schema: {$ref: '#/components/schemas/EventStatus'}
+      - name: smme_id
+        in: query
+        required: false
+        schema: {type: integer}
+      - name: from
+        in: query
+        required: false
+        schema: {type: string, format: date}
+      - name: to
+        in: query
+        required: false
+        schema: {type: string, format: date}
+      - name: page
+        in: query
+        required: false
+        schema: {type: integer, minimum: 1}
+      - name: per_page
+        in: query
+        required: false
+        schema: {type: integer, minimum: 1, maximum: 100}
+      responses:
+        '200':
+          description: OK
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  data:
+                    type: array
+                    items: {$ref: '#/components/schemas/AssessmentEvent'}
+                  meta: {$ref: '#/components/schemas/Meta'}
+                required: [data]
+        default: {$ref: '#/components/responses/Error'}
+    post:
+      operationId: createEvent
+      summary: '[existing, extended]'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: {$ref: '#/components/schemas/EventCreate'}
+      responses:
+        '201':
+          description: OK
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  data: {$ref: '#/components/schemas/AssessmentEvent'}
+                required: [data]
+        default: {$ref: '#/components/responses/Error'}
+  /assessment/events/{id}:
+    parameters:
+    - name: id
+      in: path
+      required: true
+      schema: {type: integer}
+    get:
+      operationId: getEvent
+      summary: '[new] Replaces fetching the whole list to find one event'
+      responses:
+        '200':
+          description: OK
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  data: {$ref: '#/components/schemas/AssessmentEventDetail'}
+                required: [data]
+        default: {$ref: '#/components/responses/Error'}
+    post:
+      operationId: updateEvent
+      summary: '[existing, extended] Partial update. Omitted fields are unchanged, null clears'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: {$ref: '#/components/schemas/EventFields'}
+      responses:
+        '200':
+          description: OK
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  data: {$ref: '#/components/schemas/AssessmentEvent'}
+                required: [data]
+        default: {$ref: '#/components/responses/Error'}
+    delete:
+      operationId: deleteEvent
+      summary: '[new]'
+      responses:
+        '204': {description: OK}
+        default: {$ref: '#/components/responses/Error'}
+  /assessment/events/{id}/status:
+    parameters:
+    - name: id
+      in: path
+      required: true
+      schema: {type: integer}
+    post:
+      operationId: updateEventStatus
+      summary: '[existing, extended]'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                status: {$ref: '#/components/schemas/EventStatus'}
+                scheduled_by: {type: string}
+                status_comment: {type: string}
+              required: [status]
+      responses:
+        '200':
+          description: OK
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  data: {$ref: '#/components/schemas/AssessmentEvent'}
+                required: [data]
+        default: {$ref: '#/components/responses/Error'}
+  /assessment/events/{id}/assessments:
+    parameters:
+    - name: id
+      in: path
+      required: true
+      schema: {type: integer}
+    post:
+      operationId: addAssessment
+      summary: '[new]'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                type_id: {type: integer}
+                category_id: {type: integer, nullable: true}
+                assessor_id: {type: integer}
+              required: [type_id, assessor_id]
+      responses:
+        '201':
+          description: OK
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  data: {$ref: '#/components/schemas/Assessment'}
+                required: [data]
+        default: {$ref: '#/components/responses/Error'}
+  /assessment/assessments:
+    get:
+      operationId: listAssessments
+      summary: '[new]'
+      parameters:
+      - name: q
+        in: query
+        required: false
+        schema: {type: string}
+      - name: assessor_id
+        in: query
+        required: false
+        schema: {type: integer}
+      - name: type_id
+        in: query
+        required: false
+        schema: {type: integer}
+      - name: status
+        in: query
+        required: false
+        schema: {$ref: '#/components/schemas/AssessmentStatus'}
+      - name: page
+        in: query
+        required: false
+        schema: {type: integer, minimum: 1}
+      - name: per_page
+        in: query
+        required: false
+        schema: {type: integer, minimum: 1, maximum: 100}
+      responses:
+        '200':
+          description: OK
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  data:
+                    type: array
+                    items: {$ref: '#/components/schemas/Assessment'}
+                  meta: {$ref: '#/components/schemas/Meta'}
+                  average_score: {type: number, nullable: true}
+                required: [data, meta, average_score]
+        default: {$ref: '#/components/responses/Error'}
+  /assessment/assessments/export:
+    get:
+      operationId: exportAssessments
+      summary: '[new] CSV'
+      parameters:
+      - name: q
+        in: query
+        required: false
+        schema: {type: string}
+      - name: assessor_id
+        in: query
+        required: false
+        schema: {type: integer}
+      - name: type_id
+        in: query
+        required: false
+        schema: {type: integer}
+      - name: status
+        in: query
+        required: false
+        schema: {$ref: '#/components/schemas/AssessmentStatus'}
+      responses:
+        '200':
+          description: CSV file
+          content:
+            text/csv:
+              schema: {type: string}
+        default: {$ref: '#/components/responses/Error'}
+  /assessment/assessments/{id}:
+    parameters:
+    - name: id
+      in: path
+      required: true
+      schema: {type: integer}
+    get:
+      operationId: getAssessment
+      summary: '[new]'
+      responses:
+        '200':
+          description: OK
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  data: {$ref: '#/components/schemas/Assessment'}
+                required: [data]
+        default: {$ref: '#/components/responses/Error'}
+  /assessment/assessments/{id}/status:
+    parameters:
+    - name: id
+      in: path
+      required: true
+      schema: {type: integer}
+    post:
+      operationId: updateAssessmentStatus
+      summary: '[new]'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                status: {$ref: '#/components/schemas/AssessmentStatus'}
+              required: [status]
+      responses:
+        '200':
+          description: OK
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  data: {$ref: '#/components/schemas/Assessment'}
+                required: [data]
+        default: {$ref: '#/components/responses/Error'}
+  /assessment/assessments/{id}/sections:
+    parameters:
+    - name: id
+      in: path
+      required: true
+      schema: {type: integer}
+    get:
+      operationId: listSections
+      summary: '[new] Questionnaire tabs'
+      responses:
+        '200':
+          description: OK
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  data:
+                    type: array
+                    items: {$ref: '#/components/schemas/SectionSummary'}
+                required: [data]
+        default: {$ref: '#/components/responses/Error'}
+  /assessment/assessments/{id}/sections/{key}:
+    parameters:
+    - name: id
+      in: path
+      required: true
+      schema: {type: integer}
+    - name: key
+      in: path
+      required: true
+      schema: {type: string}
+    get:
+      operationId: getSection
+      summary: '[new]'
+      responses:
+        '200':
+          description: OK
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  data: {$ref: '#/components/schemas/Section'}
+                required: [data]
+        default: {$ref: '#/components/responses/Error'}
+    put:
+      operationId: saveSection
+      summary: '[new] Replaces section data. Partial is valid unless mark_complete'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                data: {$ref: '#/components/schemas/SectionData'}
+                mark_complete: {type: boolean}
+                version: {type: integer}
+              required: [data, mark_complete, version]
+      responses:
+        '200':
+          description: OK
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  data: {$ref: '#/components/schemas/Section'}
+                required: [data]
+        default: {$ref: '#/components/responses/Error'}
+  /assessment/types:
+    get:
+      operationId: listTypes
+      summary: '[new]'
+      responses:
+        '200':
+          description: OK
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  data:
+                    type: array
+                    items: {$ref: '#/components/schemas/Ref'}
+                required: [data]
+        default: {$ref: '#/components/responses/Error'}
+  /assessment/categories:
+    get:
+      operationId: listCategories
+      summary: '[new]'
+      responses:
+        '200':
+          description: OK
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  data:
+                    type: array
+                    items: {$ref: '#/components/schemas/Ref'}
+                required: [data]
+        default: {$ref: '#/components/responses/Error'}
+  /programme:
+    get:
+      operationId: getProgrammes
+      summary: '[existing] smme_id filter is new'
+      parameters:
+      - name: smme_id
+        in: query
+        required: false
+        schema: {type: integer}
+      responses:
+        '200':
+          description: OK
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  data:
+                    type: array
+                    items:
+                      type: object
+                      properties:
+                        id: {type: string}
+                        programme_name: {type: string}
+                      required: [id, programme_name]
+                required: [data]
+        default: {$ref: '#/components/responses/Error'}
+  /smme:
+    get:
+      operationId: getSmmes
+      summary: '[existing]'
+      responses:
+        '200':
+          description: OK
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  data:
+                    type: array
+                    items:
+                      type: object
+                      properties:
+                        id: {type: string}
+                        smme_name: {type: string}
+                      required: [id, smme_name]
+                required: [data]
+        default: {$ref: '#/components/responses/Error'}
+  /smme/{id}/contacts:
+    get:
+      operationId: getSmmeContacts
+      summary: '[new] Source of smme_participant ids'
+      parameters:
+      - name: id
+        in: path
+        required: true
+        schema: {type: integer}
+      responses:
+        '200':
+          description: OK
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  data:
+                    type: array
+                    items:
+                      type: object
+                      properties:
+                        id: {type: string}
+                        name: {type: string}
+                        role: {type: string, nullable: true}
+                      required: [id, name, role]
+                required: [data]
+        default: {$ref: '#/components/responses/Error'}
+  /bdsp/employees:
+    get:
+      operationId: getBdspStaff
+      summary: '[existing]'
+      responses:
+        '200':
+          description: OK
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  data:
+                    type: array
+                    items:
+                      type: object
+                      properties:
+                        id: {type: string}
+                        name: {type: string}
+                      required: [id, name]
+                required: [data]
+        default: {$ref: '#/components/responses/Error'}
+components:
+  securitySchemes:
+    bearerAuth: {type: http, scheme: bearer}
+  responses:
+    Error:
+      description: Error
+      content:
+        application/json:
+          schema: {$ref: '#/components/schemas/Error'}
+  schemas:
+    EventStatus:
+      type: string
+      enum: [Draft, Requested, Scheduled, Postponed, InProgress, Completed, UnderReview, Approved, Declined, Cancelled]
+    AssessmentStatus:
+      type: string
+      enum: [Draft, InProgress, Completed]
+    Ref:
+      type: object
+      properties:
+        id: {type: integer}
+        name: {type: string}
+      required: [id, name]
+    Meta:
+      type: object
+      properties:
+        page: {type: integer}
+        per_page: {type: integer}
+        total: {type: integer}
+      required: [page, per_page, total]
+    Participant:
+      type: object
+      properties:
+        type:
+          type: string
+          enum: [bdsp, smme, other]
+        id: {type: integer}
+        name: {type: string}
+        role: {type: string}
+        is_lead: {type: boolean}
+      required: [type, name, role]
+    AssessmentEvent:
+      type: object
+      properties:
+        id: {type: integer}
+        smme: {$ref: '#/components/schemas/Ref'}
+        programme:
+          type: object
+          allOf:
+          - {$ref: '#/components/schemas/Ref'}
+          nullable: true
+        assessment_date: {type: string, format: date, nullable: true}
+        assessment_time: {type: string, nullable: true}
+        status: {$ref: '#/components/schemas/EventStatus'}
+        is_overdue: {type: boolean}
+        related_assessments:
+          type: array
+          items: {type: integer}
+        types:
+          type: array
+          items: {$ref: '#/components/schemas/Ref'}
+        scheduled_by: {type: string, nullable: true}
+        scheduled_date: {type: string, format: date, nullable: true}
+        status_comment: {type: string, nullable: true}
+        participants:
+          type: array
+          items: {$ref: '#/components/schemas/Participant'}
+      required: [id, smme, programme, assessment_date, assessment_time, status, is_overdue, related_assessments,
+        types, scheduled_by, scheduled_date, participants]
+    AssessmentEventDetail:
+      allOf:
+      - {$ref: '#/components/schemas/AssessmentEvent'}
+      - type: object
+        properties:
+          allowed_transitions:
+            type: array
+            items: {$ref: '#/components/schemas/EventStatus'}
+          assessments:
+            type: array
+            items: {$ref: '#/components/schemas/Assessment'}
+          assessment_progress: {$ref: '#/components/schemas/Progress'}
+        required: [allowed_transitions, assessments, assessment_progress]
+    EventFields:
+      type: object
+      properties:
+        smme: {type: integer}
+        programme: {type: integer}
+        assessment_date: {type: string, format: date}
+        assessment_time: {type: string, pattern: '^\d{2}:\d{2}$', nullable: true}
+        status: {$ref: '#/components/schemas/EventStatus'}
+        status_comment: {type: string, nullable: true}
+        related_assessments:
+          type: array
+          items: {type: integer}
+        planned_types:
+          type: array
+          items: {type: integer}
+        scheduled_by: {type: string}
+        scheduled_date: {type: string, format: date}
+        bdsp_participant:
+          type: array
+          items: {type: integer}
+        smme_participant:
+          type: array
+          items: {type: integer}
+        generic_participant:
+          type: array
+          items:
+            type: object
+            properties:
+              full_name: {type: string}
+              role: {type: string}
+            required: [full_name, role]
+        lead_assessor_id: {type: integer, nullable: true}
+    EventCreate:
+      description: Draft needs only smme. Otherwise programme and assessment_date are required.
+      allOf:
+      - {$ref: '#/components/schemas/EventFields'}
+      - type: object
+        required: [smme, status]
+    Progress:
+      type: object
+      required: [completed, total, percent]
+      properties:
+        completed: {type: integer, example: 2}
+        total: {type: integer, example: 5}
+        percent: {type: integer, minimum: 0, maximum: 100, example: 40}
+    Assessment:
+      type: object
+      properties:
+        id: {type: integer}
+        event_id: {type: integer}
+        smme: {$ref: '#/components/schemas/Ref'}
+        type: {$ref: '#/components/schemas/Ref'}
+        category:
+          type: object
+          allOf:
+          - {$ref: '#/components/schemas/Ref'}
+          nullable: true
+        assessor: {$ref: '#/components/schemas/Ref'}
+        status: {$ref: '#/components/schemas/AssessmentStatus'}
+        score: {type: integer, nullable: true}
+        date: {type: string, format: date}
+        started_at: {type: string, format: date-time, nullable: true}
+        ended_at: {type: string, format: date-time, nullable: true}
+        summary: {type: string, nullable: true}
+        notes: {type: string, nullable: true}
+        checks: {$ref: '#/components/schemas/Progress'}
+        section_progress: {$ref: '#/components/schemas/Progress'}
+        scorecard:
+          type: array
+          items:
+            type: object
+            properties:
+              category: {type: string}
+              weight: {type: integer}
+              score: {type: integer, nullable: true}
+            required: [category, weight, score]
+      required: [id, event_id, smme, type, category, assessor, status, score, date, started_at, ended_at, summary,
+        notes, checks, section_progress, scorecard]
+    SectionSummary:
+      type: object
+      properties:
+        key: {type: string}
+        number: {type: integer}
+        title: {type: string}
+        is_complete: {type: boolean}
+      required: [key, number, title, is_complete]
+    Section:
+      allOf:
+      - {$ref: '#/components/schemas/SectionSummary'}
+      - type: object
+        properties:
+          data: {$ref: '#/components/schemas/SectionData'}
+          version: {type: integer}
+        required: [data, version]
+    SectionData:
+      type: object
+      additionalProperties: true
+      description: For business_details see BusinessDetails. Sections 2 to 12 are not defined yet.
+      example:
+        business_name: Kgomotso Logistics (Pty) Ltd
+        trading_name: Kgomotso Logistics
+        business_sector: Freight & Supply Chain Logistics
+        registration_number: 2019/418290/07
+        vat_number: null
+        business_owners: [Kgomotso Mokoena, Sipho Sithole]
+        landline: null
+        mobile: null
+        email: null
+        web_address: null
+        physical_address: null
+        core_business: null
+        employee_count: null
+        operations_start_month: 2019-03
+        accreditations: null
+        bbbee_level: '1'
+        enterprise_size: eme
+        black_ownership_pct: 100
+        black_women_ownership_pct: 51
+        youth_ownership_pct: 40
+    BusinessDetails:
+      description: Typed shape of SectionData for business_details
+      type: object
+      properties:
+        business_name: {type: string}
+        trading_name: {type: string, nullable: true}
+        business_sector: {type: string, nullable: true}
+        registration_number: {type: string, nullable: true}
+        vat_number: {type: string, nullable: true}
+        business_owners:
+          type: array
+          items: {type: string}
+        landline: {type: string, nullable: true}
+        mobile: {type: string, nullable: true}
+        email: {type: string, format: email, nullable: true}
+        web_address: {type: string, format: uri, nullable: true}
+        physical_address: {type: string, nullable: true}
+        core_business: {type: string, nullable: true}
+        employee_count: {type: integer, minimum: 0, nullable: true}
+        operations_start_month: {type: string, pattern: '^\d{4}-\d{2}$', nullable: true}
+        accreditations: {type: string, nullable: true}
+        bbbee_level:
+          type: string
+          enum: ['1', '2', '3', '4', '5', '6', '7', '8', non_compliant]
+          nullable: true
+        enterprise_size:
+          type: string
+          enum: [eme, qse, generic]
+          nullable: true
+        black_ownership_pct: {type: number, minimum: 0, maximum: 100, nullable: true}
+        black_women_ownership_pct: {type: number, minimum: 0, maximum: 100, nullable: true}
+        youth_ownership_pct: {type: number, minimum: 0, maximum: 100, nullable: true}
+    Error:
+      type: object
+      properties:
+        message: {type: string}
+        errors:
+          type: object
+          additionalProperties:
+            type: array
+            items: {type: string}
+          description: Keyed by request field name
+      required: [message]
