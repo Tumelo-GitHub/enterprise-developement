@@ -46,7 +46,7 @@ const emptyBlock = (): Block => ({ type: '', category: '', sub: '', findings: ''
           <select class="nw-input" [(ngModel)]="eventId">
             <option [ngValue]="null" disabled>Select an event</option>
             <option *ngFor="let e of events" [ngValue]="e.id">
-              {{ e.smmeName }}, {{ e.assessment_date | date: 'dd MMM yyyy' }}
+              {{ e.smme.name }}, {{ e.assessment_date | date: 'dd MMM yyyy' }}
             </option>
           </select>
         </label>
@@ -282,7 +282,7 @@ export class BusinessAssessmentComponent implements OnInit {
   }
 
   submit(): void {
-    const smme = this.events.find((e) => e.id === this.eventId)!.smmeName;
+    const smme = this.events.find((e) => e.id === this.eventId)!.smme.name;
     this.store.submitted.push(
       ...this.blocks.map(({ type, category, findings }) => ({ smme, type, category, findings, date: new Date() })),
     );

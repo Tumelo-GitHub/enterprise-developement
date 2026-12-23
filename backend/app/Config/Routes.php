@@ -49,9 +49,12 @@ $routes->group('api', ['namespace' => 'App\Controllers', 'filter' => 'staff'], s
     // SMME
     $routes->resource('smme', ['controller' => 'SMME\Smme', 'except' => 'new,edit,update']);
     $routes->post('smme/(:num)', 'SMME\Smme::update/$1');
+    $routes->get('smme', 'SMME\Smme::index');
     // BDSP
+    $routes->get('bdsp/employees', 'BDSP\BdspEmp::getEmp');
     $routes->resource('bdsp', ['controller' => 'BusinessDevCompany', 'except' => 'new,edit,update']);
     $routes->post('bdsp/(:num)', 'BusinessDevCompany::update/$1');
+
     // SMME EMP
     $routes->get('smmeemp/employee/(:num)', 'SMME\SmmeEmp::show/$1');
     $routes->get('smmeemp/(:num)', 'SMME\SmmeEmp::index/$1'); // employees of company $1
@@ -159,8 +162,8 @@ $routes->group('api', ['namespace' => 'App\Controllers', 'filter' => 'staff'], s
     // Events
     $routes->get('assessment/events', "Assessment\AssessmentEvent::getAll");
     $routes->get('assessment/events/(:num)', 'Assessment\AssessmentEvent::getEventById/$1');
-    $routes->post('assessment/events','Assessment\AssessmentEvent::create');
-    $routes->post('assessment/events/(:num)/status','Assessment\AssessmentEvent::updateStatus/$1');
+    $routes->post('assessment/events', 'Assessment\AssessmentEvent::create');
+    $routes->post('assessment/events/(:num)/status', 'Assessment\AssessmentEvent::updateStatus/$1');
     $routes->post('assessment/events/(:num)', 'Assessment\AssessmentEvent::update/$1');
 });
 

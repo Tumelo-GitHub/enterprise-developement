@@ -24,7 +24,7 @@ class AssessmentEventModel extends Model
 
         $id = $this->insert(array_intersect_key($input, array_flip($this->allowedFields)));
 
-        if($id === false){
+        if ($id === false) {
             $this->db->transComplete();
             return false;
         }
@@ -52,7 +52,49 @@ class AssessmentEventModel extends Model
                 ->insert(['assessment_id' => $id, 'related_assessment' => $relatedId]);
         }
 
-         $this->db->transComplete();
-         return $id;
+        $this->db->transComplete();
+        return $id;
+    }
+
+    public function getAll()
+    {
+        $db = db_connect();
+
+        $assessments = $db->query(
+            'SELECT a.*, s.smme_name, p.programme_name
+            FROM assessment a
+            JOIN smme s ON s.id = a.smme
+            JOIN programme p ON p.id = a.programme
+            '
+        )->getResultArray();
+
+        $sql = "
+            SELECT 'bdsp' AS type, e.id, CONCAT_WS(' ', e.name, e.surname) AS name, e.role
+            FROM assessment_bdsp_participant x
+            JOIN bdsp_emp e ON e.id = x.bdsp_emp
+            WHERE x.assessment_id = ?
+
+            UNION ALL
+
+            SELECT 'smme', e.id, CONCAT_WS(' ', e.name, e.surname), e.role
+            FROM assessment_smme_participant x
+            JOIN smme_emp e ON e.id = x.smme_emp
+            WHERE x.assessment_id = ?
+
+            UNION ALL
+
+            SELECT 'other', NULL, full_name, role
+            FROM assessment_generic_participant
+            WHERE assessment_id = ?
+        ";
+
+        foreach ($assessments as &$a) {
+            $a['participants'] = $db->query($sql, [$a['id'], $a['id'], $a['id']])->getResultArray();
+            $a['smme'] = ['id' => (int) $a['smme'], 'name' => $a['smme_name']];
+            $a['programme'] = ['id' => (int) $a['programme'], 'name' => $a['programme_name']];
+            unset($a['smme_name'], $a['programme_name']);
+        }
+
+        return $assessments;
     }
 }

@@ -17,7 +17,7 @@ class AssessmentEvent extends BaseController
 
 
         try {
-            $events = $model->findAll();
+            $events = $model->getAll();
 
             if (!$events)
                 return $this->response

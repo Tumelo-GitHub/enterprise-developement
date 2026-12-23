@@ -23,20 +23,13 @@
           </label>
 
           <label>Programme *
-            <select class="nw-input" formControlName="programmeId">
+            <select class="nw-input" formControlName="programme">
               <option [ngValue]="null" disabled>Select programme</option>
               <option *ngFor="let p of programmes" [ngValue]="p.id">{{ p.name }}</option>
             </select>
           </label>
 
           <div class="full">
-            <span>Planned assessment types (optional)</span>
-            <div class="checks">
-              <label *ngFor="let t of assessmentTypes">
-                <input type="checkbox" [checked]="form.controls.assessment_types.value.includes(t)" (change)="toggle('assessment_types', t)">
-                {{ t }}
-              </label>
-            </div>
           </div>
           <label>Assessment date *
             <input class="nw-input" type="date" formControlName="assessment_date">
@@ -56,7 +49,7 @@
             </select>
           </label>
 
-          <ng-container *ngIf="form.controls.status.value === 'scheduled'">
+          <ng-container *ngIf="form.controls.status.value === 'Scheduled'">
 
             <label>Scheduled by *
               <input class="nw-input" formControlName="scheduled_by" placeholder="Name and surname">
@@ -79,9 +72,9 @@
     <div class="step" *ngIf="step === 2">
       <app-card title="BDSP participants *">
         <div class="checks">
-          <label *ngFor="let name of bdspStaff">
-            <input type="checkbox" [checked]="form.controls.bdsp.value.includes(name)" (change)="toggle('bdsp', name)">
-            {{ name }}
+          <label *ngFor="let name of bdsp_staff">
+            <input type="checkbox" [checked]="form.controls.bdsp.value.includes(name.id)" (change)="toggle('bdsp', name.id)">
+            {{ name.name}}
           </label>
         </div>
       </app-card>

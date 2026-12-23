@@ -33,7 +33,7 @@ export class EventDetailComponent implements OnInit {
     this.router.navigate(['/assessments/events', this.event!.id, 'edit']);
   }
 
-  statuses: EventStatus[] = ['scheduled', 'postponed', 'completed', 'cancelled', 'requested'];
+  statuses: EventStatus[] = Object.values(EventStatus);
   newStatus?: EventStatus;
   scheduledBy = '';
 
