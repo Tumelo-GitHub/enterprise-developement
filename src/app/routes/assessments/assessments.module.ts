@@ -5,12 +5,12 @@ import { FormsModule, ReactiveFormsModule } from '@angular/forms';
 import { SharedModule } from '../../shared/shared.module';
 
 import { AssessmentsRoutingModule } from './assessments-routing.module';
-import { EventListComponent } from './event-list/event-list.component';
-import { EventFormComponent } from './event-form/event-form.component';
-import { EventDetailComponent } from './event-detail/event-detail.component';
-import { AssessmentTypesComponent } from './assessment-types/assessment-types.component';
+import { EventListComponent } from './assessment-event/event-list/event-list.component';
+import { EventFormComponent } from './assessment-event/event-form/event-form.component';
+import { EventDetailComponent } from './assessment-event/event-detail/event-detail.component';
+import { AssessmentTypesComponent } from './types-categories/assessment-types/assessment-types.component';
 import { BusinessAssessmentComponent } from './business-assessment/business-assessment.component';
-import { QuestionnaireComponent } from './questionnaire/questionnaire.component';
+import { QuestionnaireComponent } from './business-assessment/questionnaire/questionnaire.component';
 
 @NgModule({
   declarations: [

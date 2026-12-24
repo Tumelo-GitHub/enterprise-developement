@@ -1,8 +1,8 @@
 import { Component, Injectable, OnInit, inject } from '@angular/core';
 import { ActivatedRoute } from '@angular/router';
-import { AssessmentEvent } from '../assessment-event.model';
-import { AssessmentEventService } from '../services/assessment-event.service';
-import { AssessmentTypeService, Check } from '../assessment-types/assessment-types.component';
+import { AssessmentEvent } from '../assessment-event/assessment-event.model';
+import { AssessmentEventService } from '../assessment-event/services/assessment-event.service';
+import { AssessmentTypeService, Check } from '../types-categories/assessment-types/assessment-types.component';
 
 interface Block {
   type: string;
