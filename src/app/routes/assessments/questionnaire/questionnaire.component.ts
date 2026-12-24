@@ -2,8 +2,7 @@ import { Component } from '@angular/core';
 
 @Component({
   selector: 'app-questionnaire',
-  standalone: true,
-  imports: [],
+  standalone: false,
   templateUrl: './questionnaire.component.html',
   styleUrl: './questionnaire.component.scss'
 })

@@ -41,6 +41,7 @@ const emptyBlock = (): Block => ({ type: '', category: '', sub: '', findings: ''
     <p class="done" role="status" *ngIf="message">{{ message }}</p>
 
     <ng-container *ngIf="view === 'form'">
+      <a *ngIf="eventId" class="nw-btn-primary" [routerLink]="['/assessments/business', eventId]">Open questionnaire</a>
       <app-card>
         <label
           >Assessment event *
