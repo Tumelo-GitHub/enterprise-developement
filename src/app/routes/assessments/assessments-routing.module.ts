@@ -7,6 +7,7 @@ import { EventDetailComponent } from './assessment-event/event-detail/event-deta
 import { AssessmentTypesComponent } from './types-categories/assessment-types/assessment-types.component';
 import { BusinessAssessmentComponent } from './business-assessment/business-assessment.component';
 import { QuestionnaireComponent } from './business-assessment/questionnaire/questionnaire.component';
+import { AssessmentDetailComponent } from './business-assessment/assessment-detail/assessment-detail.component';
 
 const routes: Routes = [
   { path: '', redirectTo: 'events', pathMatch: 'full' },
@@ -16,7 +17,8 @@ const routes: Routes = [
   { path: 'events/:id/edit', component: EventFormComponent },
   { path: 'types', component: AssessmentTypesComponent },
   { path: 'business', component: BusinessAssessmentComponent },
-  { path: 'business/:id', component: QuestionnaireComponent },
+  { path: 'business/:id', component: AssessmentDetailComponent },
+  { path: 'business/:id/questionnaire', component: QuestionnaireComponent },
 ];
 
 @NgModule({

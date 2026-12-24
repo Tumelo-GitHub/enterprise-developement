@@ -1,42 +1,71 @@
-<div class="nw-stack questionnaire-page">
+<div class="nw-stack business-page">
   <p class="error" *ngIf="error" role="alert">{{ error }}</p>
 
   <ng-container *ngIf="assessment as a">
-    <app-page-header
-      title="Business Assessment Questionnaire"
-      [subtitle]="a.smme.name + ' • ' + (a.category?.name || a.type.name) + ' • Assessor: ' + a.assessor.name"
-    ></app-page-header>
-
-    <app-card>
+    <div class="row">
+      <a class="nw-btn-ghost back" [routerLink]="['/assessments/business', a.id]">← Assessment Overview</a>
       <div class="row">
-        <strong>Page {{ index + 1 }} of {{ sections.length }}</strong>
         <span class="nw-muted" role="status">{{ busy ? 'Please wait...' : isDirty ? 'Unsaved changes' : notice }}</span>
         <button type="button" class="nw-btn-ghost" [disabled]="busy" (click)="save()">Save Draft</button>
       </div>
+    </div>
+
+    <div class="panel panel-body">
+      <div class="row">
+        <h1>Business Assessment Questionnaire</h1>
+        <div class="row">
+          <span class="badge" [attr.data-status]="a.status">{{ labels[a.status] }}</span>
+          <strong class="page-no">Page {{ index + 1 }} of {{ sections.length }}</strong>
+        </div>
+      </div>
+      <p class="nw-muted">
+        {{ a.smme.name }} • {{ a.category?.name || a.type.name }} • Assessor: {{ a.assessor.name }}
+      </p>
+      <div class="row nw-small">
+        <strong>{{ index + 1 }}. {{ config?.title }}</strong>
+        <strong class="page-no">{{ percent }}%</strong>
+      </div>
       <progress class="bar" [value]="percent" max="100" aria-label="Sections complete"></progress>
-      <span class="nw-muted nw-small"
-        >{{ completedCount }} of {{ sections.length }} sections complete ({{ percent }}%)</span
-      >
-    </app-card>
+    </div>
 
-    <nav class="tabs" aria-label="Assessment sections">
-      <button
-        type="button"
-        *ngFor="let s of sections; let i = index"
-        [class.on]="i === index"
-        [attr.aria-current]="i === index ? 'step' : null"
-        [disabled]="busy"
-        (click)="goTo(i)"
-      >
-        {{ s.number }}. {{ s.title }} <span *ngIf="s.is_complete" aria-label="complete">✓</span>
-      </button>
-    </nav>
+    <div class="panel">
+      <div class="tab-bar">
+        <button
+          type="button"
+          class="nw-icon-btn"
+          aria-label="Scroll tabs left"
+          (click)="tabs.scrollBy({ left: -300, behavior: 'smooth' })"
+        >
+          ‹
+        </button>
+        <nav #tabs class="tabs" aria-label="Assessment sections">
+          <button
+            type="button"
+            *ngFor="let s of sections; let i = index"
+            [class.on]="i === index"
+            [attr.aria-current]="i === index ? 'step' : null"
+            [disabled]="busy"
+            (click)="goTo(i)"
+          >
+            {{ s.number }}. {{ s.title }} <span *ngIf="s.is_complete" aria-label="complete">✓</span>
+          </button>
+        </nav>
+        <button
+          type="button"
+          class="nw-icon-btn"
+          aria-label="Scroll tabs right"
+          (click)="tabs.scrollBy({ left: 300, behavior: 'smooth' })"
+        >
+          ›
+        </button>
+      </div>
 
-    <app-card *ngIf="config as section">
-      <form [formGroup]="form" (ngSubmit)="save()">
+      <form class="panel-body" *ngIf="config as section" [formGroup]="form" (ngSubmit)="save()">
         <fieldset [disabled]="busy">
-          <h2>{{ index + 1 }}. {{ section.title }}</h2>
-          <p class="nw-muted">{{ section.description }}</p>
+          <div class="section-head">
+            <h2>{{ index + 1 }}. {{ section.title }}</h2>
+            <p class="nw-muted">{{ section.description }}</p>
+          </div>
 
           <section *ngFor="let group of section.groups">
             <h3 *ngIf="group.title">{{ group.title }}</h3>
@@ -95,7 +124,7 @@
           </div>
         </fieldset>
       </form>
-    </app-card>
+    </div>
 
     <div class="row">
       <button type="button" class="nw-btn-ghost" [disabled]="busy || index === 0" (click)="goTo(index - 1)">
@@ -144,6 +173,7 @@
       step="any"
       [formControl]="ctrl"
       [attr.aria-label]="f.label"
+      [attr.placeholder]="f.placeholder"
     />
     <input
       *ngSwitchCase="'month'"

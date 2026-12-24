@@ -3,7 +3,7 @@ import { AbstractControl, FormArray, FormControl, FormGroup, ValidatorFn, Valida
 import { ActivatedRoute } from '@angular/router';
 import { forkJoin } from 'rxjs';
 import { IColumn, IField, ISectionConfig, SECTIONS } from '../config/questionnaire.config';
-import { IAssessment, ISectionSummary, SectionData } from '../models/assessment.model';
+import { IAssessment, ISectionSummary, SectionData, STATUS_LABELS } from '../models/assessment.model';
 import { AssessmentService } from '../services/assessment.service';
 
 @Component({
@@ -20,6 +20,7 @@ export class QuestionnaireComponent implements OnInit {
   busy = true;
   error = '';
   notice = '';
+  labels = STATUS_LABELS;
 
   private assessmentId = 0;
   private version = 0;
@@ -28,21 +29,21 @@ export class QuestionnaireComponent implements OnInit {
   constructor(
     private route: ActivatedRoute,
     private service: AssessmentService,
-    private host: ElementRef<HTMLElement>
-  ) { }
+    private host: ElementRef<HTMLElement>,
+  ) {}
 
   ngOnInit(): void {
     this.assessmentId = Number(this.route.snapshot.paramMap.get('id'));
     forkJoin({
       assessment: this.service.getAssessment(this.assessmentId),
-      sections: this.service.getSections(this.assessmentId)
+      sections: this.service.getSections(this.assessmentId),
     }).subscribe({
       next: ({ assessment, sections }) => {
         this.assessment = assessment.data;
         this.sections = sections.data;
         this.open(0);
       },
-      error: err => this.fail(err)
+      error: (err) => this.fail(err),
     });
   }
 
@@ -59,7 +60,7 @@ export class QuestionnaireComponent implements OnInit {
   }
 
   get completedCount(): number {
-    return this.sections.filter(s => s.is_complete).length;
+    return this.sections.filter((s) => s.is_complete).length;
   }
 
   get percent(): number {
@@ -68,12 +69,16 @@ export class QuestionnaireComponent implements OnInit {
 
   /** Changes section, saving first if something was edited */
   goTo(target: number): void {
-    if (this.busy || target < 0 || target >= this.sections.length || target === this.index) { return; }
+    if (this.busy || target < 0 || target >= this.sections.length || target === this.index) {
+      return;
+    }
     this.isDirty ? this.save(target) : this.open(target);
   }
 
   save(thenOpen?: number): void {
-    if (this.busy || !this.config) { return; }
+    if (this.busy || !this.config) {
+      return;
+    }
     this.error = '';
     this.notice = '';
 
@@ -85,7 +90,9 @@ export class QuestionnaireComponent implements OnInit {
 
     const data = this.payload(this.config);
     if (this.complete.value) {
-      const missing = this.fields(this.config).filter(f => f.required && data[f.key] == null).map(f => f.label);
+      const missing = this.fields(this.config)
+        .filter((f) => f.required && data[f.key] == null)
+        .map((f) => f.label);
       if (missing.length) {
         this.error = `Required to complete this section: ${missing.join(', ')}`;
         return;
@@ -93,23 +100,27 @@ export class QuestionnaireComponent implements OnInit {
     }
 
     this.busy = true;
-    this.service.saveSection(this.assessmentId, this.config.key, {
-      data,
-      mark_complete: this.complete.value,
-      version: this.version
-    }).subscribe({
-      next: ({ data: saved }) => {
-        this.version = saved.version;
-        this.loaded = saved.data;
-        this.sections[this.index].is_complete = saved.is_complete;
-        this.form.markAsPristine();
-        this.complete.reset(saved.is_complete);
-        this.busy = false;
-        this.notice = 'Saved';
-        if (thenOpen !== undefined) { this.open(thenOpen); }
-      },
-      error: err => this.fail(err)
-    });
+    this.service
+      .saveSection(this.assessmentId, this.config.key, {
+        data,
+        mark_complete: this.complete.value,
+        version: this.version,
+      })
+      .subscribe({
+        next: ({ data: saved }) => {
+          this.version = saved.version;
+          this.loaded = saved.data;
+          this.sections[this.index].is_complete = saved.is_complete;
+          this.form.markAsPristine();
+          this.complete.reset(saved.is_complete);
+          this.busy = false;
+          this.notice = 'Saved';
+          if (thenOpen !== undefined) {
+            this.open(thenOpen);
+          }
+        },
+        error: (err) => this.fail(err),
+      });
   }
 
   control(field: IField): FormControl {
@@ -145,7 +156,7 @@ export class QuestionnaireComponent implements OnInit {
 
   private open(target: number): void {
     const section = this.sections[target];
-    const config = SECTIONS.find(s => s.key === section?.key);
+    const config = SECTIONS.find((s) => s.key === section?.key);
     if (!config) {
       this.busy = false;
       this.error = `No questions are configured for "${section?.title ?? 'this section'}".`;
@@ -162,9 +173,13 @@ export class QuestionnaireComponent implements OnInit {
         this.config = config;
         this.index = target;
         this.busy = false;
-        this.host.nativeElement.scrollIntoView();
+        setTimeout(() => {
+          const page = this.host.nativeElement;
+          page.firstElementChild?.scrollIntoView();
+          page.querySelector('.tabs .on')?.scrollIntoView({ block: 'nearest', inline: 'center' });
+        });
       },
-      error: err => this.fail(err)
+      error: (err) => this.fail(err),
     });
   }
 
@@ -174,7 +189,7 @@ export class QuestionnaireComponent implements OnInit {
   }
 
   private fields(config: ISectionConfig): IField[] {
-    return config.groups.flatMap(g => g.fields);
+    return config.groups.flatMap((g) => g.fields);
   }
 
   private array(field: IField): FormArray<FormGroup> {
@@ -186,10 +201,11 @@ export class QuestionnaireComponent implements OnInit {
     for (const f of this.fields(config)) {
       const value = data[f.key];
       if (f.type === 'table') {
-        const rows: SectionData[] = Array.isArray(value) && value.length
-          ? value
-          : Array.from({ length: f.rows ?? 3 }, (_, i) => f.defaults?.[i] ?? {});
-        controls[f.key] = new FormArray(rows.map(r => this.buildRow(f, r)));
+        const rows: SectionData[] =
+          Array.isArray(value) && value.length
+            ? value
+            : Array.from({ length: f.rows ?? 3 }, (_, i) => f.defaults?.[i] ?? {});
+        controls[f.key] = new FormArray(rows.map((r) => this.buildRow(f, r)));
       } else {
         const initial = f.type === 'list' ? (value ?? []).join(', ') : (value ?? null);
         controls[f.key] = new FormControl(initial, this.validators(f));
@@ -210,10 +226,18 @@ export class QuestionnaireComponent implements OnInit {
 
   private validators(c: IColumn): ValidatorFn[] {
     const list: ValidatorFn[] = [];
-    if (c.min !== undefined) { list.push(Validators.min(c.min)); }
-    if (c.max !== undefined) { list.push(Validators.max(c.max)); }
-    if (c.pattern) { list.push(Validators.pattern(c.pattern)); }
-    if (c.email) { list.push(Validators.email); }
+    if (c.min !== undefined) {
+      list.push(Validators.min(c.min));
+    }
+    if (c.max !== undefined) {
+      list.push(Validators.max(c.max));
+    }
+    if (c.pattern) {
+      list.push(Validators.pattern(c.pattern));
+    }
+    if (c.email) {
+      list.push(Validators.email);
+    }
     return list;
   }
 
@@ -224,14 +248,17 @@ export class QuestionnaireComponent implements OnInit {
       const value = raw[f.key];
       if (f.type === 'table') {
         result[f.key] = (value as SectionData[])
-          .map(row => {
+          .map((row) => {
             const cleaned: SectionData = {};
-            Object.keys(row).forEach(k => cleaned[k] = this.clean(row[k]));
+            Object.keys(row).forEach((k) => (cleaned[k] = this.clean(row[k])));
             return cleaned;
           })
-          .filter(row => Object.values(row).some(v => v !== null));
+          .filter((row) => Object.values(row).some((v) => v !== null));
       } else if (f.type === 'list') {
-        result[f.key] = String(value ?? '').split(',').map(v => v.trim()).filter(v => v);
+        result[f.key] = String(value ?? '')
+          .split(',')
+          .map((v) => v.trim())
+          .filter((v) => v);
       } else {
         result[f.key] = this.clean(value);
       }
