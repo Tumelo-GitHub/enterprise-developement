@@ -41,3 +41,9 @@ export interface ISaveSection {
   mark_complete: boolean;
   version: number;
 }
+
+export const STATUS_LABELS: Record<AssessmentStatus, string> = {
+  Draft: 'Not started',
+  InProgress: 'In-Progress',
+  Completed: 'Completed'
+};

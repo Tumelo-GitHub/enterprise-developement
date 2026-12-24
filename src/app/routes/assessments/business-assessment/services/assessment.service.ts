@@ -1,22 +1,46 @@
 import { HttpClient } from '@angular/common/http';
-import { Injectable } from '@angular/core';
+import { Injectable, inject } from '@angular/core';
 import { Observable, of, throwError } from 'rxjs';
-import { delay } from 'rxjs/operators';
+import { delay, map, take } from 'rxjs/operators';
+import { AssessmentEvent } from '../../assessment-event/assessment-event.model';
+import { AssessmentEventService } from '../../assessment-event/services/assessment-event.service';
 import { SECTIONS } from '../config/questionnaire.config';
-import { IApiResponse, IAssessment, ISaveSection, ISection, ISectionSummary } from '../models/assessment.model';
+import {
+  AssessmentStatus, IApiResponse, IAssessment, ISaveSection, ISection, ISectionSummary
+} from '../models/assessment.model';
+
+interface MockState { status: AssessmentStatus; started_at: string | null; ended_at: string | null; }
 
 @Injectable({ providedIn: 'root' })
 export class AssessmentService {
+  private http = inject(HttpClient);
+  private events = inject(AssessmentEventService);
+
   private readonly useMock: boolean = true;
   private readonly url = 'api/assessment/assessments';
-  private readonly mockStore = new Map<string, ISection>();
+  private readonly mockSections = new Map<string, ISection>();
+  private readonly mockStates = new Map<number, MockState>();
+  private readonly mockNames = new Map<number, string>();
 
-  constructor(private http: HttpClient) { }
+  getAssessments(): Observable<IApiResponse<IAssessment[]>> {
+    return this.useMock
+      ? this.events.getAll().pipe(take(1), map(list => ({ data: list.map(e => this.mockAssessment(e)) })))
+      : this.http.get<IApiResponse<IAssessment[]>>(this.url, { params: { per_page: 100 } });
+  }
 
   getAssessment(id: number): Observable<IApiResponse<IAssessment>> {
-    return this.useMock
-      ? this.reply(this.mockAssessment(id))
-      : this.http.get<IApiResponse<IAssessment>>(`${this.url}/${id}`);
+    return this.useMock ? this.findMock(id) : this.http.get<IApiResponse<IAssessment>>(`${this.url}/${id}`);
+  }
+
+  updateStatus(id: number, status: AssessmentStatus): Observable<IApiResponse<IAssessment>> {
+    if (!this.useMock) {
+      return this.http.post<IApiResponse<IAssessment>>(`${this.url}/${id}/status`, { status });
+    }
+    if (status === 'Completed' && this.mockCompleted(id) < SECTIONS.length) {
+      return throwError(() => ({ error: { message: 'Complete every section before completing the assessment.' } }));
+    }
+    this.setMockStatus(id, status);
+    return this.findMock(id);
   }
 
   getSections(id: number): Observable<IApiResponse<ISectionSummary[]>> {
@@ -44,66 +68,71 @@ export class AssessmentService {
       return throwError(() => ({ error: { message: 'Someone else changed this section. Reload before saving.' } }));
     }
     const saved: ISection = {
-      ...current,
-      data: body.data,
-      is_complete: body.mark_complete,
-      version: current.version + 1
+      ...current, data: body.data, is_complete: body.mark_complete, version: current.version + 1
     };
-    this.mockStore.set(`${id}/${key}`, saved);
+    this.mockSections.set(`${id}/${key}`, saved);
+    if (this.mockState(id).status === 'Draft') { this.setMockStatus(id, 'InProgress'); }
     return this.reply(saved);
   }
 
-  // ---- Mock data: lost when the page is refreshed ----
+  // ---- Mock data: lost on refresh. Uses the event id as the assessment id. ----
 
   private reply<T>(data: T): Observable<IApiResponse<T>> {
     return of({ data: JSON.parse(JSON.stringify(data)) as T }).pipe(delay(200));
   }
 
-  private mockSection(id: number, key: string): ISection {
-    const storeKey = `${id}/${key}`;
-    let section = this.mockStore.get(storeKey);
-    if (!section) {
-      const index = SECTIONS.findIndex(s => s.key === key);
-      section = {
-        key,
-        number: index + 1,
-        title: SECTIONS[index].title,
-        is_complete: false,
-        version: 1,
-        data: key === 'business_details' ? {
-          business_name: 'Kgomotso Logistics (Pty) Ltd',
-          trading_name: 'Kgomotso Logistics',
-          business_sector: 'Freight & Supply Chain Logistics',
-          registration_number: '2019/418290/07',
-          business_owners: ['Kgomotso Mokoena', 'Sipho Sithole'],
-          operations_start_month: '2019-03',
-          bbbee_level: '1',
-          enterprise_size: 'eme',
-          black_ownership_pct: 100,
-          black_women_ownership_pct: 51,
-          youth_ownership_pct: 40
-        } : {}
-      };
-      this.mockStore.set(storeKey, section);
-    }
-    return section;
+  private findMock(id: number): Observable<IApiResponse<IAssessment>> {
+    return this.events.getAll().pipe(take(1), map(list => {
+      const event = list.find(e => Number(e.id) === id);
+      if (!event) { throw { error: { message: 'This assessment could not be found.' } }; }
+      return { data: this.mockAssessment(event) };
+    }));
   }
 
-  private mockAssessment(id: number): IAssessment {
+  private mockState(id: number): MockState {
+    return this.mockStates.get(id) ?? { status: 'Draft', started_at: null, ended_at: null };
+  }
+
+  private setMockStatus(id: number, status: AssessmentStatus): void {
+    const now = new Date().toISOString();
+    this.mockStates.set(id, {
+      status,
+      started_at: status === 'Draft' ? null : this.mockState(id).started_at ?? now,
+      ended_at: status === 'Completed' ? now : null
+    });
+  }
+
+  private mockCompleted(id: number): number {
+    return SECTIONS.filter(s => this.mockSection(id, s.key).is_complete).length;
+  }
+
+  private mockSection(id: number, key: string): ISection {
+    const index = SECTIONS.findIndex(s => s.key === key);
+    return this.mockSections.get(`${id}/${key}`) ?? {
+      key,
+      number: index + 1,
+      title: SECTIONS[index].title,
+      is_complete: false,
+      version: 1,
+      data: key === 'business_details' ? { business_name: this.mockNames.get(id) ?? null } : {}
+    };
+  }
+
+  private mockAssessment(event: AssessmentEvent): IAssessment {
+    const id = Number(event.id);
     const total = SECTIONS.length;
-    const completed = SECTIONS.filter(s => this.mockSection(id, s.key).is_complete).length;
+    const completed = this.mockCompleted(id);
+    this.mockNames.set(id, event.smme.name);
     return {
       id,
-      event_id: 1,
-      smme: { id: 1, name: 'Kgomotso Logistics' },
+      event_id: id,
+      smme: { id: Number(event.smme.id), name: event.smme.name },
       type: { id: 1, name: 'Business Assessment' },
-      category: { id: 1, name: 'Tender Readiness' },
-      assessor: { id: 1, name: 'Thabo Mokoena' },
-      status: 'InProgress',
+      category: null,
+      assessor: { id: 0, name: 'Not assigned yet' },
+      ...this.mockState(id),
       score: null,
-      date: '2026-12-20',
-      started_at: '2026-12-20T09:15:00+02:00',
-      ended_at: null,
+      date: String(event.assessment_date ?? ''),
       summary: null,
       notes: null,
       checks: { completed: 0, total: 0, percent: 0 },

@@ -11,6 +11,7 @@ import { EventDetailComponent } from './assessment-event/event-detail/event-deta
 import { AssessmentTypesComponent } from './types-categories/assessment-types/assessment-types.component';
 import { BusinessAssessmentComponent } from './business-assessment/business-assessment.component';
 import { QuestionnaireComponent } from './business-assessment/questionnaire/questionnaire.component';
+import { AssessmentDetailComponent } from './business-assessment/assessment-detail/assessment-detail.component';
 
 @NgModule({
   declarations: [
@@ -19,7 +20,8 @@ import { QuestionnaireComponent } from './business-assessment/questionnaire/ques
     EventDetailComponent,
     AssessmentTypesComponent,
     BusinessAssessmentComponent,
-    QuestionnaireComponent
+    QuestionnaireComponent,
+    AssessmentDetailComponent
   ],
   imports: [
     CommonModule,
