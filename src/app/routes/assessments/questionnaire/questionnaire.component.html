@@ -1,1 +1,166 @@
-<p>questionnaire works!</p>
+<div class="nw-stack questionnaire-page">
+  <p class="error" *ngIf="error" role="alert">{{ error }}</p>
+
+  <ng-container *ngIf="assessment as a">
+    <app-page-header
+      title="Business Assessment Questionnaire"
+      [subtitle]="a.smme.name + ' • ' + (a.category?.name || a.type.name) + ' • Assessor: ' + a.assessor.name"
+    ></app-page-header>
+
+    <app-card>
+      <div class="row">
+        <strong>Page {{ index + 1 }} of {{ sections.length }}</strong>
+        <span class="nw-muted" role="status">{{ busy ? 'Please wait...' : isDirty ? 'Unsaved changes' : notice }}</span>
+        <button type="button" class="nw-btn-ghost" [disabled]="busy" (click)="save()">Save Draft</button>
+      </div>
+      <progress class="bar" [value]="percent" max="100" aria-label="Sections complete"></progress>
+      <span class="nw-muted nw-small"
+        >{{ completedCount }} of {{ sections.length }} sections complete ({{ percent }}%)</span
+      >
+    </app-card>
+
+    <nav class="tabs" aria-label="Assessment sections">
+      <button
+        type="button"
+        *ngFor="let s of sections; let i = index"
+        [class.on]="i === index"
+        [attr.aria-current]="i === index ? 'step' : null"
+        [disabled]="busy"
+        (click)="goTo(i)"
+      >
+        {{ s.number }}. {{ s.title }} <span *ngIf="s.is_complete" aria-label="complete">✓</span>
+      </button>
+    </nav>
+
+    <app-card *ngIf="config as section">
+      <form [formGroup]="form" (ngSubmit)="save()">
+        <fieldset [disabled]="busy">
+          <h2>{{ index + 1 }}. {{ section.title }}</h2>
+          <p class="nw-muted">{{ section.description }}</p>
+
+          <section *ngFor="let group of section.groups">
+            <h3 *ngIf="group.title">{{ group.title }}</h3>
+            <div class="nw-grid">
+              <div *ngFor="let f of group.fields" [class.full]="f.wide">
+                <label *ngIf="f.type !== 'table'">
+                  <span>{{ f.label }}{{ f.required ? ' *' : '' }}</span>
+                  <ng-container *ngTemplateOutlet="input; context: { $implicit: f, ctrl: control(f) }"></ng-container>
+                </label>
+
+                <ng-container *ngIf="f.type === 'table'">
+                  <strong>{{ f.label }}</strong>
+                  <div class="nw-table-wrap">
+                    <table class="nw-table">
+                      <thead>
+                        <tr>
+                          <th *ngFor="let c of f.columns">{{ c.label }}</th>
+                          <th></th>
+                        </tr>
+                      </thead>
+                      <tbody>
+                        <tr *ngFor="let row of rows(f); let r = index">
+                          <td *ngFor="let c of f.columns">
+                            <span *ngIf="c.compute">{{ computed(c, row) }}</span>
+                            <ng-container *ngIf="!c.compute">
+                              <ng-container
+                                *ngTemplateOutlet="input; context: { $implicit: c, ctrl: cell(row, c) }"
+                              ></ng-container>
+                            </ng-container>
+                          </td>
+                          <td>
+                            <button
+                              type="button"
+                              class="nw-icon-btn"
+                              (click)="removeRow(f, r)"
+                              [attr.aria-label]="'Remove row ' + (r + 1)"
+                            >
+                              ✕
+                            </button>
+                          </td>
+                        </tr>
+                      </tbody>
+                    </table>
+                  </div>
+                  <div class="row">
+                    <button type="button" class="nw-btn-ghost" (click)="addRow(f)">+ Add row</button>
+                    <span class="nw-muted">{{ summary(f) }}</span>
+                  </div>
+                </ng-container>
+              </div>
+            </div>
+          </section>
+
+          <div class="checks">
+            <label><input type="checkbox" [formControl]="complete" /> This section is complete</label>
+          </div>
+        </fieldset>
+      </form>
+    </app-card>
+
+    <div class="row">
+      <button type="button" class="nw-btn-ghost" [disabled]="busy || index === 0" (click)="goTo(index - 1)">
+        ← Previous Section
+      </button>
+      <button
+        type="button"
+        class="nw-btn-primary"
+        *ngIf="index < sections.length - 1"
+        [disabled]="busy"
+        (click)="goTo(index + 1)"
+      >
+        Next Section →
+      </button>
+      <button
+        type="button"
+        class="nw-btn-primary"
+        *ngIf="index === sections.length - 1"
+        [disabled]="busy"
+        (click)="save()"
+      >
+        Save
+      </button>
+    </div>
+  </ng-container>
+</div>
+
+<ng-template #input let-f let-ctrl="ctrl">
+  <ng-container [ngSwitch]="f.type">
+    <textarea
+      *ngSwitchCase="'textarea'"
+      class="nw-input"
+      rows="3"
+      [formControl]="ctrl"
+      [attr.aria-label]="f.label"
+      [attr.placeholder]="f.placeholder"
+    ></textarea>
+    <select *ngSwitchCase="'select'" class="nw-input" [formControl]="ctrl" [attr.aria-label]="f.label">
+      <option [ngValue]="null">Select...</option>
+      <option *ngFor="let o of f.options" [ngValue]="o.value">{{ o.label }}</option>
+    </select>
+    <input
+      *ngSwitchCase="'number'"
+      class="nw-input"
+      type="number"
+      step="any"
+      [formControl]="ctrl"
+      [attr.aria-label]="f.label"
+    />
+    <input
+      *ngSwitchCase="'month'"
+      class="nw-input"
+      type="month"
+      [formControl]="ctrl"
+      [attr.aria-label]="f.label"
+      [attr.placeholder]="f.placeholder"
+    />
+    <input
+      *ngSwitchDefault
+      class="nw-input"
+      type="text"
+      [formControl]="ctrl"
+      [attr.aria-label]="f.label"
+      [attr.placeholder]="f.placeholder"
+    />
+  </ng-container>
+  <span class="error" *ngIf="ctrl.invalid && (ctrl.dirty || ctrl.touched)">Please check this value</span>
+</ng-template>
