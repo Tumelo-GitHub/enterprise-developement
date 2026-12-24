@@ -41,7 +41,13 @@ export class QuestionnaireComponent implements OnInit {
       next: ({ assessment, sections }) => {
         this.assessment = assessment.data;
         this.sections = sections.data;
-        this.open(0);
+        const key = this.route.snapshot.queryParamMap.get('section');
+        this.open(
+          Math.max(
+            0,
+            this.sections.findIndex((s) => s.key === key),
+          ),
+        );
       },
       error: (err) => this.fail(err),
     });

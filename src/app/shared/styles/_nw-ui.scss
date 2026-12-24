@@ -285,76 +285,7 @@
   }
 }
 
-/* Business assessment questionnaire */
-.questionnaire-page {
-  fieldset {
-    min-width: 0;
-    margin: 0;
-    padding: 0;
-    border: 0;
-  }
-  h2,
-  h3 {
-    margin: 0 0 8px;
-    color: var(--nw-heading);
-  }
-  h2 {
-    font-size: 18px;
-  }
-  h3 {
-    margin-top: 24px;
-    font-size: 15px;
-  }
-  .nw-grid {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    margin-bottom: 16px;
-  }
-  .nw-table td {
-    min-width: 110px;
-  }
-  .nw-table td:last-child {
-    min-width: 0;
-    width: 56px;
-  }
-  .row {
-    display: flex;
-    flex-wrap: wrap;
-    align-items: center;
-    justify-content: space-between;
-    gap: 12px;
-  }
-  .bar {
-    width: 100%;
-    accent-color: var(--nw-primary);
-  }
-  .tabs {
-    display: flex;
-    overflow-x: auto;
-    border-bottom: 1px solid var(--nw-border);
-    button {
-      flex: none;
-      padding: 10px 16px;
-      border: 0;
-      border-bottom: 3px solid transparent;
-      background: transparent;
-      color: var(--nw-muted);
-      font: inherit;
-      cursor: pointer;
-    }
-    .on {
-      border-color: var(--nw-heading);
-      color: var(--nw-heading);
-      font-weight: 600;
-    }
-  }
-  @media (max-width: 700px) {
-    .nw-grid {
-      grid-template-columns: 1fr;
-    }
-  }
-}
-
-/* Business assessment pages */
+/* Business assessment pages: dashboard, detail and questionnaire */
 .nw-stack.business-page {
   h1,
   h2,
@@ -381,6 +312,9 @@
   a {
     text-decoration: none;
   }
+  label {
+    font-size: 13px;
+  }
   form,
   fieldset,
   section {
@@ -389,6 +323,8 @@
     padding: 0;
     border: 0;
   }
+
+  /* Cards and rows */
   .panel {
     overflow: hidden;
     border: 1px solid var(--nw-border);
@@ -408,6 +344,20 @@
   .row {
     justify-content: space-between;
   }
+  .end {
+    display: flex;
+    justify-content: flex-end;
+  }
+  .back {
+    min-height: 32px;
+    padding: 4px 16px;
+    border-color: var(--nw-border);
+  }
+  .page-no {
+    color: var(--nw-heading);
+  }
+
+  /* Status, progress and badges */
   .status-line .nw-input {
     width: auto;
   }
@@ -419,10 +369,6 @@
   }
   .grow {
     flex: 0 1 420px;
-  }
-  .end {
-    display: flex;
-    justify-content: flex-end;
   }
   .bar {
     display: block;
@@ -462,6 +408,8 @@
       color: #066c38;
     }
   }
+
+  /* Detail page */
   .facts {
     display: grid;
     grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -477,7 +425,38 @@
       margin: 4px 0 0;
       font-weight: 600;
     }
+    .nw-muted {
+      font-weight: 400;
+    }
   }
+  .section-list {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 8px 16px;
+    margin: 16px 0 0;
+    padding: 0;
+    list-style: none;
+    button {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      width: 100%;
+      padding: 10px 12px;
+      border: 1px solid var(--nw-border);
+      border-radius: 10px;
+      background: transparent;
+      color: var(--nw-text);
+      font: inherit;
+      text-align: left;
+      cursor: pointer;
+      &:hover {
+        background: var(--nw-tint);
+      }
+    }
+  }
+
+  /* Questionnaire */
   .tab-bar {
     display: flex;
     align-items: center;
@@ -510,6 +489,14 @@
       font-weight: 600;
     }
   }
+  .section-head {
+    margin-bottom: 20px;
+    padding-bottom: 12px;
+    border-bottom: 1px solid var(--nw-border);
+    p {
+      margin: 4px 0 0;
+    }
+  }
   .nw-grid {
     grid-template-columns: repeat(2, minmax(0, 1fr));
     margin-bottom: 16px;
@@ -520,33 +507,14 @@
   form .nw-table td:not(:last-child) {
     min-width: 110px;
   }
+
+  /* Small screens */
   @media (max-width: 700px) {
     .nw-grid,
-    .facts {
+    .facts,
+    .section-list {
       grid-template-columns: 1fr;
     }
   }
-
-  /* Questionnaire details */
-  .nw-stack.business-page {
-    .back {
-      min-height: 32px;
-      padding: 4px 16px;
-      border-color: var(--nw-border);
-    }
-    .page-no {
-      color: var(--nw-heading);
-    }
-    .section-head {
-      margin-bottom: 20px;
-      padding-bottom: 12px;
-      border-bottom: 1px solid var(--nw-border);
-      p {
-        margin: 4px 0 0;
-      }
-    }
-    label {
-      font-size: 13px;
-    }
-  }
 }
+/* END of file */

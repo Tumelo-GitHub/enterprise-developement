@@ -1,1 +1,64 @@
-<p>assessment-detail works!</p>
+<div class="nw-stack business-page">
+  <div><a class="nw-btn-ghost" routerLink="/assessments/business">← Business Assessments</a></div>
+  <p class="error" *ngIf="error" role="alert">{{ error }}</p>
+
+  <ng-container *ngIf="assessment as a">
+    <div>
+      <h1>{{ a.smme.name }}</h1>
+      <span class="nw-muted">{{ a.type.name }}</span>
+    </div>
+
+    <div class="status-line">
+      <strong>Status</strong>
+      <div class="grow">
+        <span class="nw-small">{{ a.section_progress.percent }}% complete</span>
+        <progress class="bar" [value]="a.section_progress.percent" max="100" aria-label="Assessment progress"></progress>
+      </div>
+      <span class="badge" [attr.data-status]="a.status">{{ labels[a.status] }}</span>
+      <button type="button" class="nw-btn-ghost" *ngIf="!editing" (click)="editing = true">Change Status</button>
+      <ng-container *ngIf="editing">
+        <select #choice class="nw-input" aria-label="New status">
+          <option *ngFor="let s of statuses" [value]="s" [selected]="s === a.status">{{ labels[s] }}</option>
+        </select>
+        <button type="button" class="nw-btn-primary" [disabled]="busy" (click)="changeStatus(choice.value)">Update</button>
+        <button type="button" class="nw-btn-ghost" (click)="editing = false">Cancel</button>
+      </ng-container>
+    </div>
+
+    <div class="panel panel-body">
+      <dl class="facts">
+        <div><dt>Date</dt><dd>{{ a.date | date: 'dd MMM yyyy' }}</dd></div>
+        <div><dt>Assigned assessor</dt><dd>{{ a.assessor.name }}</dd></div>
+        <div><dt>Date started</dt><dd>{{ a.started_at ? (a.started_at | date: 'dd MMM yyyy • HH:mm') : 'Not started' }}</dd></div>
+        <div><dt>Date ended</dt><dd>{{ a.ended_at ? (a.ended_at | date: 'dd MMM yyyy • HH:mm') : 'Pending completion' }}</dd></div>
+        <div>
+          <dt>Completion</dt>
+          <dd>{{ labels[a.status] }} <span class="nw-muted">({{ a.section_progress.completed }} of {{ a.section_progress.total }} completed)</span></dd>
+        </div>
+      </dl>
+    </div>
+
+    <div class="end">
+      <button type="button" class="nw-btn-primary" [disabled]="busy" (click)="openQuestionnaire()">
+        {{ a.status === 'Draft' ? 'Start' : a.status === 'Completed' ? 'View' : 'Continue' }} Assessment →
+      </button>
+    </div>
+
+        <div class="panel panel-body">
+      <div class="row">
+        <h2>Sections</h2>
+        <span class="nw-muted">Click a section to open it</span>
+      </div>
+      <ul class="section-list">
+        <li *ngFor="let s of sections">
+          <button type="button" [disabled]="busy" (click)="openQuestionnaire(s.key)">
+            <span>{{ s.number }}. {{ s.title }}</span>
+            <span class="badge" [attr.data-status]="s.is_complete ? 'Completed' : null">
+              {{ s.is_complete ? '✓ Complete' : 'To do' }}
+            </span>
+          </button>
+        </li>
+      </ul>
+    </div>
+  </ng-container>
+</div>
