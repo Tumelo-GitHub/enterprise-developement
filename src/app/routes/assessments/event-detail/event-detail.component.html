@@ -1,83 +1,78 @@
-<div class="nw-stack">
+<div class="nw-stack event-detail-page">
   <p *ngIf="loading" class="nw-muted">Loading...</p>
   <p *ngIf="!loading && !event" class="nw-muted">Event not found.</p>
 
   <ng-container *ngIf="event">
-    <div>
-      <button type="button" class="nw-btn-ghost" (click)="back()">← Events</button>
+    <div class="top">
+      <button type="button" class="outline" (click)="back()">← Events</button>
+      <button type="button" class="outline" (click)="edit()"><mat-icon>edit</mat-icon> Edit</button>
     </div>
 
-    <app-page-header [title]="event.smme.name">
-      <button type="button" class="nw-btn-ghost" (click)="edit()">Edit</button>
-      <button type="button" class="nw-btn-primary" (click)="startAssessment()">
-        Start business assessment
-      </button>
+    <app-page-header [title]="event.smme.name"
+      [subtitle]="event.programme.name + ' • ' + (event.assessment_date | date: 'dd MMM yyyy')">
+      <app-status-chip [status]="event.status"></app-status-chip>
+      <button *ngIf="!newStatus" type="button" class="outline" (click)="newStatus = event.status">Change status</button>
     </app-page-header>
 
-    <div class="status-bar">
-      <span class="nw-muted">Status</span>
-      <app-status-chip [status]="event.status"></app-status-chip>
-      <button *ngIf="!newStatus" type="button" class="nw-btn-ghost" (click)="newStatus = event.status">
-        Change status
+    <div class="status-edit" *ngIf="newStatus">
+      <select class="nw-input" aria-label="New status" [(ngModel)]="newStatus">
+        <option *ngFor="let s of statuses" [ngValue]="s">{{ s }}</option>
+      </select>
+      <input *ngIf="newStatus === 'Scheduled' && !event.scheduled_by" class="nw-input" aria-label="Scheduled by"
+        placeholder="Scheduled by" maxlength="50" [(ngModel)]="scheduledBy">
+      <button type="button" class="nw-btn-primary" [disabled]="newStatus === event.status" (click)="saveStatus()">
+        Save status
       </button>
-
-      <ng-container *ngIf="newStatus">
-        <select class="nw-input" aria-label="New status" [(ngModel)]="newStatus">
-          <option *ngFor="let s of statuses" [ngValue]="s">{{ s.replace('_', ' ') | titlecase }}</option>
-        </select>
-
-        <input *ngIf="newStatus === 'Scheduled' && !event.scheduled_by"
-          class="nw-input" aria-label="Scheduled by" placeholder="Scheduled by"
-          maxlength="50" [(ngModel)]="scheduledBy">
-
-        <button type="button" class="nw-btn-primary" [disabled]="newStatus === event.status" (click)="saveStatus()">
-          Save status
-        </button>
-        <button type="button" class="nw-btn-ghost" (click)="newStatus = undefined">Cancel</button>
-      </ng-container>
+      <button type="button" class="outline" (click)="newStatus = undefined">Cancel</button>
     </div>
+    <p class="error" role="alert" *ngIf="error">{{ error }}</p>
 
     <app-card>
-      <div class="nw-grid">
-        <div>
-          <span class="nw-muted nw-small">Date</span>
-          <div>
-            {{ event.assessment_date | date: 'dd MMM yyyy' }}
-          </div>
-        </div>
+      <ol class="track" aria-label="Progress">
+        <li *ngFor="let s of stages" [class]="s.state">
+          <span class="dot"><mat-icon aria-hidden="true">{{ s.icon }}</mat-icon></span>
+          <span>
+            <strong>{{ s.label }}</strong>
+            <span class="nw-muted nw-small">{{ s.note }}</span>
+          </span>
+        </li>
+      </ol>
+    </app-card>
 
-        <div>
-          <span class="nw-muted nw-small">Programme</span>
-          <div>
-            {{ event.programme.name }}
-          </div>
+    <app-card>
+      <dl class="facts">
+        <div><dt>Date</dt><dd>{{ event.assessment_date | date: 'dd MMM yyyy' }}</dd></div>
+        <div><dt>Programme</dt><dd>{{ event.programme.name }}</dd></div>
+        <div><dt>Assigned assessor</dt><dd>{{ assessor || '-' }}</dd></div>
+        <div><dt>Scheduled by</dt><dd>{{ event.scheduled_by || '-' }}</dd></div>
+        <div><dt>Scheduled date</dt><dd>{{ (event.scheduled_date | date: 'dd MMM yyyy') || '-' }}</dd></div>
+        <div *ngIf="event.related_assessments?.length">
+          <dt>Related assessments</dt><dd>{{ event.related_assessments!.join(', ') }}</dd>
         </div>
-
-        <div>
-          <span class="nw-muted nw-small">Scheduled by</span>
-          <div>
-            {{ event.scheduled_by || '-' }}
-          </div>
-        </div>
-
-        <div class="full">
-          <span class="nw-muted nw-small">Related assessments</span>
-          <div>
-            {{ event.related_assessments || '-' }}
-          </div>
-        </div>
-      </div>
+        <div *ngIf="event.status_comment"><dt>Status comment</dt><dd>{{ event.status_comment }}</dd></div>
+      </dl>
     </app-card>
 
     <app-card title="Participants">
-      <p class="nw-muted nw-small" *ngIf="!event.participants?.length">No participants.</p>
-      <ul class="plist">
-        <li *ngFor="let p of event.participants">
-          <span class="avatar">{{ p.name[0] }}</span>
-          <span class="strong">{{ p.name }}</span>
-          <span class="nw-muted nw-small">{{ p.role }} · {{ p.type }}</span>
-        </li>
-      </ul>
+      <p class="nw-muted nw-small" *ngIf="!groups.length">No participants.</p>
+      <section *ngFor="let g of groups">
+        <p class="nw-muted nw-small">{{ g.title }}</p>
+        <ul class="people">
+          <li *ngFor="let p of g.people">
+            <span class="avatar" aria-hidden="true">{{ initials(p.name) }}</span>
+            <span>
+              <strong>{{ p.name }}</strong>
+              <span class="nw-muted nw-small">{{ p.role }}</span>
+            </span>
+          </li>
+        </ul>
+      </section>
     </app-card>
+
+    <div class="footer">
+      <button type="button" class="nw-btn-primary" (click)="startAssessment()">
+        Business assessment <mat-icon>arrow_forward</mat-icon>
+      </button>
+    </div>
   </ng-container>
 </div>

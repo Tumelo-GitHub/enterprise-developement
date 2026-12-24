@@ -1,25 +1,123 @@
-<div class="nw-stack">
-  <app-page-header title="Assessment Events" subtitle="Track which businesses have been assessed">
+<div class="nw-stack event-list-page">
+  <app-page-header title="Assessment Scheduler"
+    subtitle="Track assessment process across SMME cohorts and programmes">
+    <div class="toggle" role="group" aria-label="View">
+      <button type="button" [class.on]="view === 'list'" [attr.aria-pressed]="view === 'list'" (click)="view = 'list'">
+        <mat-icon>view_list</mat-icon> List
+      </button>
+      <button type="button" [class.on]="view === 'calendar'" [attr.aria-pressed]="view === 'calendar'" (click)="view = 'calendar'">
+        <mat-icon>calendar_month</mat-icon> Calendar
+      </button>
+    </div>
     <button class="nw-btn-primary" type="button" (click)="create()">
       <mat-icon>add</mat-icon> New event
     </button>
   </app-page-header>
 
   <app-card>
+    <form class="search" role="search" (ngSubmit)="apply()">
+      <div class="field">
+        <mat-icon aria-hidden="true">search</mat-icon>
+        <input name="term" type="search" [(ngModel)]="term" (ngModelChange)="!term && apply()"
+          aria-label="Search events" placeholder="Type what you are looking for...">
+      </div>
+      <button type="submit" class="outline">Search</button>
+      <button type="button" class="outline" [attr.aria-expanded]="showFilters" (click)="showFilters = !showFilters">
+        <mat-icon>filter_list</mat-icon> Filter
+      </button>
+    </form>
+
+    <div class="filters" *ngIf="showFilters">
+      <label>Status
+        <select class="nw-input" [(ngModel)]="status" (ngModelChange)="apply()">
+          <option value="">All</option>
+          <option *ngFor="let s of statuses" [value]="s">{{ s }}</option>
+        </select>
+      </label>
+      <label>Programme
+        <select class="nw-input" [(ngModel)]="programme" (ngModelChange)="apply()">
+          <option value="">All</option>
+          <option *ngFor="let p of programmes" [value]="p">{{ p }}</option>
+        </select>
+      </label>
+      <button type="button" class="outline" (click)="clear()">Clear</button>
+    </div>
+  </app-card>
+
+  <p class="nw-muted" *ngIf="loading">Loading events...</p>
+  <p class="nw-muted" role="alert" *ngIf="failed">Events could not be loaded. Refresh the page to try again.</p>
+
+  <app-card *ngIf="view === 'list' && !loading && !failed">
     <div class="nw-table-wrap">
       <table class="nw-table">
         <thead>
-          <tr><th>SMME</th><th>Programme</th><th>Date</th><th>Status</th></tr>
+          <tr>
+            <th>Date</th><th>SMME</th><th>Programme</th><th>Status</th>
+            <th>Scheduled by</th><th>Participants</th><th>Actions</th>
+          </tr>
         </thead>
         <tbody>
-          <tr class="clickable" *ngFor="let e of events" (click)="open(e.id)">
-            <td>{{ e.smme.name }}</td>
-            <td>{{ e.programme.name }}</td>
-            <td>{{ e.assessment_date | date:'dd MMM yyyy' }}</td>
+          <tr class="clickable" *ngFor="let e of paged" (click)="open(e.id)">
+            <td>{{ e.assessment_date | date: 'dd MMM yyyy' }}</td>
+            <td>
+              <button type="button" class="link" (click)="$event.stopPropagation(); open(e.id)">{{ e.smme.name }}</button>
+            </td>
+            <td class="nw-muted">{{ e.programme.name }}</td>
             <td><app-status-chip [status]="e.status"></app-status-chip></td>
+            <td>{{ e.scheduled_by || '-' }}</td>
+            <td>
+              <div class="avatars">
+                <span *ngFor="let p of (e.participants || []).slice(0, 3)" [title]="p.name">{{ initials(p) }}</span>
+                <span *ngIf="(e.participants?.length || 0) > 3">+{{ e.participants.length - 3 }}</span>
+              </div>
+              <span *ngIf="!e.participants?.length">-</span>
+            </td>
+            <td (click)="$event.stopPropagation()">
+              <button type="button" class="nw-icon-btn" [matMenuTriggerFor]="menu" [attr.aria-label]="'Actions for ' + e.smme.name">
+                <mat-icon>more_vert</mat-icon>
+              </button>
+              <mat-menu #menu="matMenu">
+                <button mat-menu-item type="button" (click)="open(e.id)"><mat-icon>visibility</mat-icon>View</button>
+                <button mat-menu-item type="button" (click)="edit(e.id)"><mat-icon>edit</mat-icon>Edit</button>
+              </mat-menu>
+            </td>
+          </tr>
+          <tr *ngIf="!filtered.length">
+            <td colspan="7" class="nw-muted">No events match. Change your search or filters, or add a new event.</td>
           </tr>
         </tbody>
       </table>
+    </div>
+    <mat-paginator [length]="filtered.length" [pageIndex]="pageIndex" [pageSize]="pageSize"
+      [pageSizeOptions]="[5, 10, 25, 50]" (page)="onPage($event)" showFirstLastButtons
+      aria-label="Select page of events">
+    </mat-paginator>
+  </app-card>
+
+  <app-card *ngIf="view === 'calendar' && !loading && !failed">
+    <div class="cal-head">
+      <h2 aria-live="polite">{{ month | date: 'MMMM yyyy' }}</h2>
+      <button type="button" class="outline" aria-label="Previous month" (click)="shiftMonth(-1)">‹</button>
+      <button type="button" class="outline" (click)="today()">Today</button>
+      <button type="button" class="outline" aria-label="Next month" (click)="shiftMonth(1)">›</button>
+      <select class="nw-input status-select" aria-label="Status" [(ngModel)]="status" (ngModelChange)="apply()">
+        <option value="">Status: All</option>
+        <option *ngFor="let s of statuses" [value]="s">{{ s }}</option>
+      </select>
+    </div>
+
+    <div class="cal-scroll">
+      <div class="cal">
+        <div class="weekday" *ngFor="let d of weekdays">{{ d }}</div>
+        <div class="day" *ngFor="let d of days" [class.outside]="!d.inMonth" [class.today]="d.isToday">
+          <span class="num">{{ d.number }}</span>
+          <button type="button" class="event" *ngFor="let e of d.events" [attr.data-status]="e.status"
+            [attr.aria-label]="e.smme.name + ', ' + e.status + ', ' + (e.assessment_date | date: 'dd MMMM')"
+            [title]="e.smme.name + ' (' + e.status + ')'" (click)="open(e.id)">
+            {{ e.smme.name }}
+          </button>
+        </div>
+      </div>
     </div>
   </app-card>
 </div>

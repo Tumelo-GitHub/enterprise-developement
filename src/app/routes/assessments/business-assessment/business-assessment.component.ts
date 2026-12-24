@@ -1,4 +1,5 @@
 import { Component, Injectable, OnInit, inject } from '@angular/core';
+import { ActivatedRoute } from '@angular/router';
 import { AssessmentEvent } from '../assessment-event.model';
 import { AssessmentEventService } from '../services/assessment-event.service';
 import { AssessmentTypeService, Check } from '../assessment-types/assessment-types.component';
@@ -224,6 +225,7 @@ const emptyBlock = (): Block => ({ type: '', category: '', sub: '', findings: ''
 export class BusinessAssessmentComponent implements OnInit {
   private store = inject(BusinessAssessmentService);
   private eventService = inject(AssessmentEventService);
+  private route = inject(ActivatedRoute);
   types = inject(AssessmentTypeService).types;
 
   events: AssessmentEvent[] = [];
@@ -237,6 +239,8 @@ export class BusinessAssessmentComponent implements OnInit {
   ngOnInit(): void {
     this.eventService.getAll().subscribe((events) => (this.events = events));
     if (this.store.draft) ({ eventId: this.eventId, blocks: this.blocks } = this.store.draft);
+    const event = Number(this.route.snapshot.queryParamMap.get('event'));
+    if (event) this.eventId = event;
   }
 
   categories(b: Block) {
