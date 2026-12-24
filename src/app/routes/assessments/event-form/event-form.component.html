@@ -1,0 +1,110 @@
+<div class="nw-stack">
+  <app-page-header [title]="id ? 'Edit event' : 'Schedule event'"
+    subtitle="Set up an assessment event for an SMME"></app-page-header>
+
+  <form [formGroup]="form" (ngSubmit)="submit()">
+    <div class="steps">
+      <span [class.active]="step === 1">1 Details</span>
+      <span [class.active]="step === 2">2 Participants</span>
+    </div>
+    <p class="error" role="alert" *ngIf="showError">
+      {{ step === 1 ? 'Complete all fields marked *.' : 'Select at least one BDSP participant.' }}
+    </p>
+
+    <div class="step" *ngIf="step === 1">
+      <app-card title="Event details">
+        <div class="nw-grid">
+
+          <label>SMME *
+            <select class="nw-input" formControlName="smme">
+              <option [ngValue]="null" disabled>Select SMME</option>
+              <option *ngFor="let s of smmes" [ngValue]="s.id">{{ s.name }}</option>
+            </select>
+          </label>
+
+          <label>Programme *
+            <select class="nw-input" formControlName="programme">
+              <option [ngValue]="null" disabled>Select programme</option>
+              <option *ngFor="let p of programmes" [ngValue]="p.id">{{ p.name }}</option>
+            </select>
+          </label>
+
+          <div class="full">
+          </div>
+          <label>Assessment date *
+            <input class="nw-input" type="date" formControlName="assessment_date">
+          </label>
+          <label>Related assessment
+            <input class="nw-input" formControlName="related_assessments">
+          </label>
+        </div>
+      </app-card>
+
+      <app-card title="Scheduling">
+        <div class="nw-grid">
+
+          <label>Status *
+            <select class="nw-input" formControlName="status">
+              <option *ngFor="let s of statuses" [value]="s">{{ s.replace('_', ' ') | titlecase }}</option>
+            </select>
+          </label>
+
+          <ng-container *ngIf="form.controls.status.value === 'Scheduled'">
+
+            <label>Scheduled by *
+              <input class="nw-input" formControlName="scheduled_by" placeholder="Name and surname">
+            </label>
+            
+            <label>Scheduled date *
+              <input class="nw-input" type="date" formControlName="scheduled_date">
+            </label>
+          
+          </ng-container>
+
+          <label class="full">Status comment
+            <textarea class="nw-input" rows="3" formControlName="status_comment"></textarea>
+          </label>
+
+        </div>
+      </app-card>
+    </div>
+
+    <div class="step" *ngIf="step === 2">
+      <app-card title="BDSP participants *">
+        <div class="checks">
+          <label *ngFor="let name of bdsp_staff">
+            <input type="checkbox" [checked]="form.controls.bdsp.value.includes(name.id)" (change)="toggle('bdsp', name.id)">
+            {{ name.name}}
+          </label>
+        </div>
+      </app-card>
+
+      <app-card *ngFor="let g of groups" [title]="g.title">
+        <button card-actions type="button" class="nw-btn-ghost"
+          (click)="addParticipant({ type: g.type, name: '', role: '' })">+ Add person</button>
+        <div class="participants" formArrayName="participants">
+          <ng-container *ngFor="let p of participants.controls; let i = index">
+            <div class="participant" *ngIf="p.value.type === g.type" [formGroupName]="i">
+              <input class="nw-input" formControlName="name" aria-label="Name" placeholder="Name and surname">
+
+              <input class="nw-input" formControlName="role" aria-label="Role" placeholder="Role">
+
+              <button type="button" class="nw-icon-btn" aria-label="Remove" (click)="removeParticipant(i)">
+                <mat-icon>delete</mat-icon>
+              </button>
+            </div>
+          </ng-container>
+        </div>
+      </app-card>
+    </div>
+
+    <div class="actions">
+      <button type="button" class="nw-btn-ghost" (click)="cancel()">Cancel</button>
+      <button *ngIf="step === 2" type="button" class="nw-btn-ghost" (click)="previous()">Previous</button>
+      <button *ngIf="step === 1" type="button" class="nw-btn-primary" (click)="next()">Next</button>
+      <button *ngIf="step === 2" type="submit" class="nw-btn-primary" [disabled]="saving">
+        {{ id ? 'Save changes' : 'Schedule event' }}
+      </button>
+    </div>
+  </form>
+</div>

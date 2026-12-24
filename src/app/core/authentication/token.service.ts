@@ -137,7 +137,7 @@ export class TokenService {
     return this.role() === 'admin';
   }
 
-  /** Consultants only get their own timesheet. */
+  /** Consultants have no access to business pages or data. */
   isConsultant(): boolean {
     return this.role() === 'consultant';
   }

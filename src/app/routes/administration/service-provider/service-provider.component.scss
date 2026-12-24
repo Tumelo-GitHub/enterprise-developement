@@ -18,7 +18,7 @@
 
     &.coach {
       background-color: var(--info-bg, #e3f2fd);
-      color: var(--info-fg, #1976d2);
+      color: var(--info-fg, #0898a8);
       border: 1px solid #bbdefb;
     }
 
@@ -29,7 +29,7 @@
     }
 
     &.trainer {
-      background-color: var(--success-bg, #e8f5e8);
+      background-color: var(--success-bg, #e6f7ee);
       color: var(--success-fg, #388e3c);
       border: 1px solid #c8e6c9;
     }

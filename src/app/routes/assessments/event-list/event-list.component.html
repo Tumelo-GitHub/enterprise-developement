@@ -1,0 +1,25 @@
+<div class="nw-stack">
+  <app-page-header title="Assessment Events" subtitle="Track which businesses have been assessed">
+    <button class="nw-btn-primary" type="button" (click)="create()">
+      <mat-icon>add</mat-icon> New event
+    </button>
+  </app-page-header>
+
+  <app-card>
+    <div class="nw-table-wrap">
+      <table class="nw-table">
+        <thead>
+          <tr><th>SMME</th><th>Programme</th><th>Date</th><th>Status</th></tr>
+        </thead>
+        <tbody>
+          <tr class="clickable" *ngFor="let e of events" (click)="open(e.id)">
+            <td>{{ e.smme.name }}</td>
+            <td>{{ e.programme.name }}</td>
+            <td>{{ e.assessment_date | date:'dd MMM yyyy' }}</td>
+            <td><app-status-chip [status]="e.status"></app-status-chip></td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </app-card>
+</div>

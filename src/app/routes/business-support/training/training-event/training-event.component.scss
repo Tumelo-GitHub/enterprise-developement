@@ -4,11 +4,11 @@
 // Training specific badges
 .entity-name {
   font-weight: 500;
-  color: var(--text, #1f2937);
+  color: var(--text, #12302f);
 }
 
 .address {
-  color: var(--text-muted, #4b5563);
+  color: var(--text-muted, #3e5251);
   font-size: 13px;
   line-height: 1.4;
 }
@@ -25,13 +25,13 @@
   display: flex;
   align-items: center;
   gap: 8px;
-  border: 2px solid #667eea;
-  color: #667eea;
+  border: 2px solid #086868;
+  color: #086868;
   font-weight: 600;
   transition: all 0.2s ease;
   
   &:hover:not(:disabled) {
-    background-color: rgba(102, 126, 234, 0.1);
+    background-color: rgba(8, 104, 104, 0.1);
   }
   
   &:disabled {
@@ -51,17 +51,17 @@
   button {
     &.beneficiaries-btn {
       color: #ffffff;
-      background: linear-gradient(135deg, #10b981, #059669);
+      background: linear-gradient(135deg, #08a858, #055e31);
       
       &:hover:not(:disabled) {
-        background: linear-gradient(135deg, #059669, #047857);
+        background: linear-gradient(135deg, #055e31, #047857);
         transform: translateY(-1px);
         box-shadow: 0 4px 8px rgba(16, 185, 129, 0.3);
       }
 
       ::ng-deep .mat-badge-content {
         background: var(--surface, #ffffff);
-        color: var(--success-fg, #059669);
+        color: var(--success-fg, #055e31);
         font-weight: 600;
         font-size: 10px;
       }
@@ -69,12 +69,12 @@
     
     &.register-btn {
       color: #ffffff;
-      background: linear-gradient(135deg, #667eea, #764ba2);
+      background: linear-gradient(135deg, #086868, #064e4e);
       
       &:hover:not(:disabled) {
         background: linear-gradient(135deg, #5568d3, #6a42a0);
         transform: translateY(-1px);
-        box-shadow: 0 4px 8px rgba(102, 126, 234, 0.3);
+        box-shadow: 0 4px 8px rgba(8, 104, 104, 0.3);
       }
     }
     
@@ -97,13 +97,13 @@
   display: flex;
   align-items: center;
   gap: 8px;
-  color: var(--text-muted, #6b7280);
+  color: var(--text-muted, #5b7372);
   
   mat-icon {
     font-size: 18px;
     width: 18px;
     height: 18px;
-    color: var(--text-subtle, #9ca3af);
+    color: var(--text-subtle, #8aa3a1);
   }
   
   span {
@@ -127,8 +127,8 @@
   }
   
   &.status-default {
-    background-color: var(--surface-3, #f3f4f6);
-    color: var(--text-2, #374151);
-    border: 1px solid var(--border-strong, #d1d5db);
+    background-color: var(--surface-3, #eef4f4);
+    color: var(--text-2, #12302f);
+    border: 1px solid var(--border-strong, #c5d4d4);
   }
 }

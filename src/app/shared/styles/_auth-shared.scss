@@ -25,12 +25,12 @@
   width: 60px;
   height: 60px;
   margin: 0 auto 16px;
-  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  background: linear-gradient(135deg, #086868 0%, #064e4e 100%);
   border-radius: 50%;
   display: flex;
   align-items: center;
   justify-content: center;
-  box-shadow: 0 8px 20px rgba(102, 126, 234, 0.3);
+  box-shadow: 0 8px 20px rgba(8, 104, 104, 0.3);
   animation: pulse 2s infinite;
 
   mat-icon {
@@ -45,24 +45,24 @@
   0%,
   100% {
     transform: scale(1);
-    box-shadow: 0 8px 20px rgba(102, 126, 234, 0.3);
+    box-shadow: 0 8px 20px rgba(8, 104, 104, 0.3);
   }
   50% {
     transform: scale(1.05);
-    box-shadow: 0 12px 30px rgba(102, 126, 234, 0.4);
+    box-shadow: 0 12px 30px rgba(8, 104, 104, 0.4);
   }
 }
 
 .form-title {
   font-size: 28px;
   font-weight: 700;
-  color: #1f2937;
+  color: #ffffff;
   margin: 0 0 6px 0;
 }
 
 .form-subtitle {
   font-size: 15px;
-  color: #6b7280;
+  color: #ffffff;
   margin: 0;
 }
 
@@ -84,12 +84,12 @@
     }
 
     .mat-mdc-form-field-icon-prefix {
-      color: #667eea;
+      color: #086868;
       margin-right: 12px;
     }
 
     .mat-mdc-form-field-icon-suffix {
-      color: #6b7280;
+      color: #5b7372;
     }
 
     .mdc-text-field--filled {
@@ -97,20 +97,20 @@
     }
 
     .mat-mdc-form-field-focus-overlay {
-      background-color: rgba(102, 126, 234, 0.05);
+      background-color: rgba(8, 104, 104, 0.05);
     }
 
     .mdc-notched-outline__leading,
     .mdc-notched-outline__notch,
     .mdc-notched-outline__trailing {
-      border-color: #e5e7eb;
+      border-color: #dce6e6;
     }
 
     .mat-mdc-form-field.mat-focused {
       .mdc-notched-outline__leading,
       .mdc-notched-outline__notch,
       .mdc-notched-outline__trailing {
-        border-color: #667eea;
+        border-color: #086868;
       }
     }
   }
@@ -131,7 +131,7 @@
   align-items: center;
   gap: 6px;
   font-size: 14px;
-  color: #667eea;
+  color: #086868;
   text-decoration: none;
   font-weight: 500;
   transition: all 0.3s ease;
@@ -143,7 +143,7 @@
   }
 
   &:hover {
-    color: #764ba2;
+    color: #064e4e;
     transform: translateX(-4px);
   }
 }
@@ -159,16 +159,16 @@
   font-size: 16px;
   font-weight: 600;
   text-transform: none;
-  box-shadow: 0 4px 12px rgba(102, 126, 234, 0.3);
+  box-shadow: 0 4px 12px rgba(8, 104, 104, 0.3);
   transition: all 0.3s ease;
-  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%) !important;
+  background: linear-gradient(135deg, #086868 0%, #064e4e 100%) !important;
 
   mat-icon {
     margin-right: 8px;
   }
 
   &:hover:not([disabled]) {
-    box-shadow: 0 8px 20px rgba(102, 126, 234, 0.4);
+    box-shadow: 0 8px 20px rgba(8, 104, 104, 0.4);
     transform: translateY(-2px);
   }
 
@@ -198,14 +198,14 @@
     left: 0;
     right: 0;
     height: 1px;
-    background: #e5e7eb;
+    background: #dce6e6;
   }
 
   span {
     position: relative;
     background: white;
     padding: 0 16px;
-    color: #9ca3af;
+    color: #8aa3a1;
     font-size: 14px;
     font-weight: 500;
   }
@@ -222,7 +222,7 @@
 
   p {
     font-size: 14px;
-    color: #6b7280;
+    color: #5b7372;
     margin: 0 0 8px 0;
   }
 }
@@ -232,9 +232,9 @@
   align-items: center;
   gap: 8px;
   padding: 12px 24px;
-  border: 2px solid #667eea;
+  border: 2px solid #086868;
   border-radius: 12px;
-  color: #667eea;
+  color: #086868;
   text-decoration: none;
   font-weight: 600;
   font-size: 14px;
@@ -247,10 +247,10 @@
   }
 
   &:hover {
-    background: #667eea;
+    background: #086868;
     color: white;
     transform: translateY(-2px);
-    box-shadow: 0 4px 12px rgba(102, 126, 234, 0.3);
+    box-shadow: 0 4px 12px rgba(8, 104, 104, 0.3);
   }
 }
 
@@ -270,7 +270,7 @@
   animation: fadeInScale 0.5s ease;
 
   mat-icon {
-    color: #059669;
+    color: #055e31;
     font-size: 24px;
     width: 24px;
     height: 24px;
@@ -391,7 +391,7 @@
 
   .success-message {
     background: linear-gradient(135deg, #064e3b 0%, #065f46 100%);
-    border-color: #059669;
+    border-color: #055e31;
 
     mat-icon {
       color: #6ee7b7;

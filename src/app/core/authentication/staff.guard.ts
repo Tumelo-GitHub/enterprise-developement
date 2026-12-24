@@ -2,11 +2,11 @@ import { Injectable } from '@angular/core';
 import { Router, UrlTree } from '@angular/router';
 import { TokenService } from './token.service';
 
-/** Where consultants land: the only page they can use. */
-export const CONSULTANT_HOME = '/administration/timesheet';
+/** Where consultants land. They have no business pages here; timesheets live in a separate system. */
+export const CONSULTANT_HOME = '/user/profile';
 
 /**
- * Keeps consultants out of everything except their timesheet by sending them to it.
+ * Keeps consultants out of the business pages by sending them to their profile.
  * This is UX only. Data access is enforced by the backend.
  */
 @Injectable({
