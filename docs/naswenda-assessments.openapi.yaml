@@ -68,7 +68,7 @@ paths:
         default: {$ref: '#/components/responses/Error'}
     post:
       operationId: createEvent
-      summary: '[existing, extended]'
+      summary: 'Creates a new assessment event'
       requestBody:
         required: true
         content:
@@ -82,8 +82,8 @@ paths:
               schema:
                 type: object
                 properties:
-                  data: {$ref: '#/components/schemas/AssessmentEvent'}
-                required: [data]
+                  message: {type: string}
+                  assessment_id: {type: integer}
         default: {$ref: '#/components/responses/Error'}
   /assessment/events/{id}:
     parameters:
@@ -93,7 +93,7 @@ paths:
       schema: {type: integer}
     get:
       operationId: getEvent
-      summary: '[new] Replaces fetching the whole list to find one event'
+      summary: 'Fetches a single assessment event'
       responses:
         '200':
           description: OK
@@ -107,7 +107,7 @@ paths:
         default: {$ref: '#/components/responses/Error'}
     post:
       operationId: updateEvent
-      summary: '[existing, extended] Partial update. Omitted fields are unchanged, null clears'
+      summary: 'Edits an existing event'
       requestBody:
         required: true
         content:
@@ -138,7 +138,7 @@ paths:
       schema: {type: integer}
     post:
       operationId: updateEventStatus
-      summary: '[existing, extended]'
+      summary: 'Updates the event statues'
       requestBody:
         required: true
         content:
@@ -148,6 +148,7 @@ paths:
               properties:
                 status: {$ref: '#/components/schemas/EventStatus'}
                 scheduled_by: {type: string}
+                scheduled_date: {type: string}
                 status_comment: {type: string}
               required: [status]
       responses:
@@ -160,230 +161,199 @@ paths:
                 properties:
                   data: {$ref: '#/components/schemas/AssessmentEvent'}
                 required: [data]
-        default: {$ref: '#/components/responses/Error'}
-  /assessment/events/{id}/assessments:
-    parameters:
-    - name: id
-      in: path
-      required: true
-      schema: {type: integer}
-    post:
-      operationId: addAssessment
-      summary: '[new]'
-      requestBody:
-        required: true
-        content:
-          application/json:
-            schema:
-              type: object
-              properties:
-                type_id: {type: integer}
-                category_id: {type: integer, nullable: true}
-                assessor_id: {type: integer}
-              required: [type_id, assessor_id]
-      responses:
-        '201':
-          description: OK
-          content:
-            application/json:
-              schema:
-                type: object
-                properties:
-                  data: {$ref: '#/components/schemas/Assessment'}
-                required: [data]
-        default: {$ref: '#/components/responses/Error'}
-  /assessment/assessments:
-    get:
-      operationId: listAssessments
-      summary: '[new]'
-      parameters:
-      - name: q
-        in: query
-        required: false
-        schema: {type: string}
-      - name: assessor_id
-        in: query
-        required: false
-        schema: {type: integer}
-      - name: type_id
-        in: query
-        required: false
-        schema: {type: integer}
-      - name: status
-        in: query
-        required: false
-        schema: {$ref: '#/components/schemas/AssessmentStatus'}
-      - name: page
-        in: query
-        required: false
-        schema: {type: integer, minimum: 1}
-      - name: per_page
-        in: query
-        required: false
-        schema: {type: integer, minimum: 1, maximum: 100}
-      responses:
-        '200':
-          description: OK
-          content:
-            application/json:
-              schema:
-                type: object
-                properties:
-                  data:
-                    type: array
-                    items: {$ref: '#/components/schemas/Assessment'}
-                  meta: {$ref: '#/components/schemas/Meta'}
-                  average_score: {type: number, nullable: true}
-                required: [data, meta, average_score]
-        default: {$ref: '#/components/responses/Error'}
-  /assessment/assessments/export:
-    get:
-      operationId: exportAssessments
-      summary: '[new] CSV'
-      parameters:
-      - name: q
-        in: query
-        required: false
-        schema: {type: string}
-      - name: assessor_id
-        in: query
-        required: false
-        schema: {type: integer}
-      - name: type_id
-        in: query
-        required: false
-        schema: {type: integer}
-      - name: status
-        in: query
-        required: false
-        schema: {$ref: '#/components/schemas/AssessmentStatus'}
-      responses:
-        '200':
-          description: CSV file
-          content:
-            text/csv:
-              schema: {type: string}
-        default: {$ref: '#/components/responses/Error'}
-  /assessment/assessments/{id}:
-    parameters:
-    - name: id
-      in: path
-      required: true
-      schema: {type: integer}
-    get:
-      operationId: getAssessment
-      summary: '[new]'
-      responses:
-        '200':
-          description: OK
-          content:
-            application/json:
-              schema:
-                type: object
-                properties:
-                  data: {$ref: '#/components/schemas/Assessment'}
-                required: [data]
-        default: {$ref: '#/components/responses/Error'}
-  /assessment/assessments/{id}/status:
-    parameters:
-    - name: id
-      in: path
-      required: true
-      schema: {type: integer}
-    post:
-      operationId: updateAssessmentStatus
-      summary: '[new]'
-      requestBody:
-        required: true
-        content:
-          application/json:
-            schema:
-              type: object
-              properties:
-                status: {$ref: '#/components/schemas/AssessmentStatus'}
-              required: [status]
-      responses:
-        '200':
-          description: OK
-          content:
-            application/json:
-              schema:
-                type: object
-                properties:
-                  data: {$ref: '#/components/schemas/Assessment'}
-                required: [data]
-        default: {$ref: '#/components/responses/Error'}
-  /assessment/assessments/{id}/sections:
-    parameters:
-    - name: id
-      in: path
-      required: true
-      schema: {type: integer}
-    get:
-      operationId: listSections
-      summary: '[new] Questionnaire tabs'
-      responses:
-        '200':
-          description: OK
-          content:
-            application/json:
-              schema:
-                type: object
-                properties:
-                  data:
-                    type: array
-                    items: {$ref: '#/components/schemas/SectionSummary'}
-                required: [data]
-        default: {$ref: '#/components/responses/Error'}
-  /assessment/assessments/{id}/sections/{key}:
-    parameters:
-    - name: id
-      in: path
-      required: true
-      schema: {type: integer}
-    - name: key
-      in: path
-      required: true
-      schema: {type: string}
-    get:
-      operationId: getSection
-      summary: '[new]'
-      responses:
-        '200':
-          description: OK
-          content:
-            application/json:
-              schema:
-                type: object
-                properties:
-                  data: {$ref: '#/components/schemas/Section'}
-                required: [data]
-        default: {$ref: '#/components/responses/Error'}
-    put:
-      operationId: saveSection
-      summary: '[new] Replaces section data. Partial is valid unless mark_complete'
-      requestBody:
-        required: true
-        content:
-          application/json:
-            schema:
-              type: object
-              properties:
-                data: {$ref: '#/components/schemas/SectionData'}
-                mark_complete: {type: boolean}
-                version: {type: integer}
-              required: [data, mark_complete, version]
-      responses:
-        '200':
-          description: OK
-          content:
-            application/json:
-              schema:
-                type: object
-                properties:
-                  data: {$ref: '#/components/schemas/Section'}
-                required: [data]
-        default: {$ref: '#/components/responses/Error'}
+  #       default: {$ref: '#/components/responses/Error'}
+  # /assessment/assessments:
+  #   get:
+  #     operationId: listAssessments
+  #     summary: 'Get all business assessments'
+  #     parameters:
+  #     - name: q
+  #       in: query
+  #       required: false
+  #       schema: {type: string}
+  #     - name: assessor_id
+  #       in: query
+  #       required: false
+  #       schema: {type: integer}
+  #     - name: type_id
+  #       in: query
+  #       required: false
+  #       schema: {type: integer}
+  #     - name: status
+  #       in: query
+  #       required: false
+  #       schema: {$ref: '#/components/schemas/AssessmentStatus'}
+  #     - name: page
+  #       in: query
+  #       required: false
+  #       schema: {type: integer, minimum: 1}
+  #     - name: per_page
+  #       in: query
+  #       required: false
+  #       schema: {type: integer, minimum: 1, maximum: 100}
+  #     responses:
+  #       '200':
+  #         description: OK
+  #         content:
+  #           application/json:
+  #             schema:
+  #               type: object
+  #               properties:
+  #                 data:
+  #                   type: array
+  #                   items: {$ref: '#/components/schemas/Assessment'}
+  #                 meta: {$ref: '#/components/schemas/Meta'}
+  #                 average_score: {type: number, nullable: true}
+  #               required: [data, meta, average_score]
+  #       default: {$ref: '#/components/responses/Error'}
+  # /assessment/assessments/export:
+  #   get:
+  #     operationId: exportAssessments
+  #     summary: '[new] CSV'
+  #     parameters:
+  #     - name: q
+  #       in: query
+  #       required: false
+  #       schema: {type: string}
+  #     - name: assessor_id
+  #       in: query
+  #       required: false
+  #       schema: {type: integer}
+  #     - name: type_id
+  #       in: query
+  #       required: false
+  #       schema: {type: integer}
+  #     - name: status
+  #       in: query
+  #       required: false
+  #       schema: {$ref: '#/components/schemas/AssessmentStatus'}
+  #     responses:
+  #       '200':
+  #         description: CSV file
+  #         content:
+  #           text/csv:
+  #             schema: {type: string}
+  #       default: {$ref: '#/components/responses/Error'}
+  # /assessment/assessments/{id}:
+  #   parameters:
+  #   - name: id
+  #     in: path
+  #     required: true
+  #     schema: {type: integer}
+  #   get:
+  #     operationId: getAssessment
+  #     summary: '[new]'
+  #     responses:
+  #       '200':
+  #         description: OK
+  #         content:
+  #           application/json:
+  #             schema:
+  #               type: object
+  #               properties:
+  #                 data: {$ref: '#/components/schemas/Assessment'}
+  #               required: [data]
+  #       default: {$ref: '#/components/responses/Error'}
+  # /assessment/assessments/{id}/status:
+  #   parameters:
+  #   - name: id
+  #     in: path
+  #     required: true
+  #     schema: {type: integer}
+  #   post:
+  #     operationId: updateAssessmentStatus
+  #     summary: '[new]'
+  #     requestBody:
+  #       required: true
+  #       content:
+  #         application/json:
+  #           schema:
+  #             type: object
+  #             properties:
+  #               status: {$ref: '#/components/schemas/AssessmentStatus'}
+  #             required: [status]
+  #     responses:
+  #       '200':
+  #         description: OK
+  #         content:
+  #           application/json:
+  #             schema:
+  #               type: object
+  #               properties:
+  #                 data: {$ref: '#/components/schemas/Assessment'}
+  #               required: [data]
+  #       default: {$ref: '#/components/responses/Error'}
+  # /assessment/assessments/{id}/sections:
+  #   parameters:
+  #   - name: id
+  #     in: path
+  #     required: true
+  #     schema: {type: integer}
+  #   get:
+  #     operationId: listSections
+  #     summary: '[new] Questionnaire tabs'
+  #     responses:
+  #       '200':
+  #         description: OK
+  #         content:
+  #           application/json:
+  #             schema:
+  #               type: object
+  #               properties:
+  #                 data:
+  #                   type: array
+  #                   items: {$ref: '#/components/schemas/SectionSummary'}
+  #               required: [data]
+  #       default: {$ref: '#/components/responses/Error'}
+  # /assessment/assessments/{id}/sections/{key}:
+    # parameters:
+    # - name: id
+    #   in: path
+    #   required: true
+    #   schema: {type: integer}
+    # - name: key
+    #   in: path
+    #   required: true
+    #   schema: {type: string}
+    # get:
+    #   operationId: getSection
+    #   summary: '[new]'
+    #   responses:
+    #     '200':
+    #       description: OK
+    #       content:
+    #         application/json:
+    #           schema:
+    #             type: object
+    #             properties:
+    #               data: {$ref: '#/components/schemas/Section'}
+    #             required: [data]
+    #     default: {$ref: '#/components/responses/Error'}
+    # put:
+    #   operationId: saveSection
+    #   summary: '[new] Replaces section data. Partial is valid unless mark_complete'
+    #   requestBody:
+    #     required: true
+    #     content:
+    #       application/json:
+    #         schema:
+    #           type: object
+    #           properties:
+    #             data: {$ref: '#/components/schemas/SectionData'}
+    #             mark_complete: {type: boolean}
+    #             version: {type: integer}
+    #           required: [data, mark_complete, version]
+    #   responses:
+    #     '200':
+    #       description: OK
+    #       content:
+    #         application/json:
+    #           schema:
+    #             type: object
+    #             properties:
+    #               data: {$ref: '#/components/schemas/Section'}
+    #             required: [data]
+    #     default: {$ref: '#/components/responses/Error'}
   /assessment/types:
     get:
       operationId: listTypes
@@ -421,7 +391,7 @@ paths:
   /programme:
     get:
       operationId: getProgrammes
-      summary: '[existing] smme_id filter is new'
+      summary: 'Get allprogrammes'
       parameters:
       - name: smme_id
         in: query
@@ -448,7 +418,7 @@ paths:
   /smme:
     get:
       operationId: getSmmes
-      summary: '[existing]'
+      summary: 'Get all SMMEs'
       responses:
         '200':
           description: OK
@@ -467,34 +437,34 @@ paths:
                       required: [id, smme_name]
                 required: [data]
         default: {$ref: '#/components/responses/Error'}
-  /smme/{id}/contacts:
-    get:
-      operationId: getSmmeContacts
-      summary: '[new] Source of smme_participant ids'
-      parameters:
-      - name: id
-        in: path
-        required: true
-        schema: {type: integer}
-      responses:
-        '200':
-          description: OK
-          content:
-            application/json:
-              schema:
-                type: object
-                properties:
-                  data:
-                    type: array
-                    items:
-                      type: object
-                      properties:
-                        id: {type: string}
-                        name: {type: string}
-                        role: {type: string, nullable: true}
-                      required: [id, name, role]
-                required: [data]
-        default: {$ref: '#/components/responses/Error'}
+  # /smme/employees:
+  #   get:
+  #     operationId: getSmmeContacts
+  #     summary: 'Get SMME employees'
+  #     parameters:
+  #     - name: id
+  #       in: path
+  #       required: true
+  #       schema: {type: integer}
+  #     responses:
+  #       '200':
+  #         description: OK
+  #         content:
+  #           application/json:
+  #             schema:
+  #               type: object
+  #               properties:
+  #                 data:
+  #                   type: array
+  #                   items:
+  #                     type: object
+  #                     properties:
+  #                       id: {type: string}
+  #                       name: {type: string}
+  #                       role: {type: string, nullable: true}
+  #                     required: [id, name, role]
+  #               required: [data]
+  #       default: {$ref: '#/components/responses/Error'}
   /bdsp/employees:
     get:
       operationId: getBdspStaff
@@ -555,7 +525,6 @@ components:
         id: {type: integer}
         name: {type: string}
         role: {type: string}
-        is_lead: {type: boolean}
       required: [type, name, role]
     AssessmentEvent:
       type: object
@@ -568,23 +537,17 @@ components:
           - {$ref: '#/components/schemas/Ref'}
           nullable: true
         assessment_date: {type: string, format: date, nullable: true}
-        assessment_time: {type: string, nullable: true}
         status: {$ref: '#/components/schemas/EventStatus'}
-        is_overdue: {type: boolean}
         related_assessments:
           type: array
           items: {type: integer}
-        types:
-          type: array
-          items: {$ref: '#/components/schemas/Ref'}
         scheduled_by: {type: string, nullable: true}
         scheduled_date: {type: string, format: date, nullable: true}
         status_comment: {type: string, nullable: true}
         participants:
           type: array
           items: {$ref: '#/components/schemas/Participant'}
-      required: [id, smme, programme, assessment_date, assessment_time, status, is_overdue, related_assessments,
-        types, scheduled_by, scheduled_date, participants]
+      required: [id, smme, programme, assessment_date, status, related_assessments, scheduled_by, scheduled_date, participants]
     AssessmentEventDetail:
       allOf:
       - {$ref: '#/components/schemas/AssessmentEvent'}
@@ -604,13 +567,9 @@ components:
         smme: {type: integer}
         programme: {type: integer}
         assessment_date: {type: string, format: date}
-        assessment_time: {type: string, pattern: '^\d{2}:\d{2}$', nullable: true}
         status: {$ref: '#/components/schemas/EventStatus'}
         status_comment: {type: string, nullable: true}
         related_assessments:
-          type: array
-          items: {type: integer}
-        planned_types:
           type: array
           items: {type: integer}
         scheduled_by: {type: string}
@@ -629,7 +588,6 @@ components:
               full_name: {type: string}
               role: {type: string}
             required: [full_name, role]
-        lead_assessor_id: {type: integer, nullable: true}
     EventCreate:
       description: Draft needs only smme. Otherwise programme and assessment_date are required.
       allOf:

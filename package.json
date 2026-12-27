@@ -8,7 +8,9 @@
     "watch": "ng build --watch --configuration development",
     "test": "ng test",
     "format": "prettier --write \"src/**/*.{ts,html,scss}\"",
-    "server": "json-server --watch db.json --port 5000"
+    "server": "json-server --watch db.json --port 5000",
+    "dev": "cd backend && composer run-script start && cd ../ && npm run start",
+    "stop-backend": "pkill -f 'spark serve' &&  pkill -f 'php8.5 -S'"
   },
   "private": true,
   "overrides": {
