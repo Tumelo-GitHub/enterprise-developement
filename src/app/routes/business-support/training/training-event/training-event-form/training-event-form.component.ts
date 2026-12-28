@@ -1,7 +1,7 @@
 import { Component, Input, Output, EventEmitter, OnInit } from '@angular/core';
 import { Validators, FormBuilder } from '@angular/forms';
-import { MatDialog } from '@angular/material/dialog';
-import { MatSelectChange } from '@angular/material/select';
+import { MatLegacyDialog as MatDialog } from '@angular/material/legacy-dialog';
+import { MatLegacySelectChange as MatSelectChange } from '@angular/material/legacy-select';
 import { ProgrammeCourseService } from 'src/app/routes/administration/services/programme-course.service';
 import { ProgrammeService } from 'src/app/routes/administration/services/programme.service';
 import { IProgramme } from 'src/app/shared';

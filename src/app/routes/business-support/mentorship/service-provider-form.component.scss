@@ -59,7 +59,7 @@
     // Error state styling
     &.mat-form-field-invalid {
       .mat-form-field-outline-thick {
-        color: #f44336;
+        color: #d93b3b;
       }
     }
 
@@ -82,7 +82,7 @@
     align-items: center;
     margin-top: 32px;
     padding-top: 20px;
-    border-top: 1px solid var(--border, #e0e0e0);
+    border-top: 1px solid var(--border, #dce6e6);
 
     .action-buttons-right {
       display: flex;
@@ -112,7 +112,7 @@
         }
 
         &:disabled {
-          background-color: var(--border, #e0e0e0);
+          background-color: var(--border, #dce6e6);
           color: #9e9e9e;
           box-shadow: none;
         }
@@ -190,7 +190,7 @@
   }
 
   &.mat-form-field-invalid .mat-form-field-outline-thick {
-    border-color: #f44336;
+    border-color: #d93b3b;
   }
 }
 

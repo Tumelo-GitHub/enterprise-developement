@@ -1,7 +1,7 @@
 import { Component, Inject, OnInit } from '@angular/core';
 import { PersonService } from '../../../services/person.service';
 import { Validators, FormBuilder, FormGroup } from '@angular/forms';
-import { MatDialogRef, MAT_DIALOG_DATA } from '@angular/material/dialog';
+import { MatLegacyDialogRef as MatDialogRef, MAT_LEGACY_DIALOG_DATA as MAT_DIALOG_DATA } from '@angular/material/legacy-dialog';
 import { ToastService } from 'src/app/shared/services/toast.service';
 import { CourseFormComponent } from '../../../course/course-form/course-form.component';
 import { BUDGET, PROVINCES, LOCATION_TYPE, RACE, HOME_OWNERSHIP, TRANSPORT_MODE, INCOME_TYPE } from 'src/app/shared/common/devwizarrd.constants';

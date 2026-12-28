@@ -3,7 +3,7 @@
 namespace App\Filters;
 
 /**
- * Any signed-in user except consultants, who only get their own timesheet.
+ * Any signed-in user except consultants, who have no access to business data.
  * Replaces 'auth' on the route.
  */
 class StaffAuth extends RoleAuth

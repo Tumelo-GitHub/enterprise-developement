@@ -8,18 +8,18 @@
   
   .bdsp-name {
     font-weight: 600;
-    color: var(--text-2, #374151);
+    color: var(--text-2, #12302f);
     font-size: 14px;
   }
 }
 
 .date-info {
   font-size: 13px;
-  color: var(--text-muted, #6b7280);
+  color: var(--text-muted, #5b7372);
   font-weight: 500;
   
   &.expired {
-    color: var(--danger-fg, #dc2626);
+    color: var(--danger-fg, #d93b3b);
     font-weight: 600;
     background-color: var(--danger-bg, #fee2e2);
     padding: 4px 8px;
@@ -32,7 +32,7 @@
   overflow: hidden;
   text-overflow: ellipsis;
   white-space: nowrap;
-  color: var(--text-muted, #6b7280);
+  color: var(--text-muted, #5b7372);
   font-size: 13px;
 }
 
@@ -76,10 +76,10 @@
     
     &.edit-btn {
       color: #ffffff;
-      background: linear-gradient(135deg, #f59e0b, #d97706);
+      background: linear-gradient(135deg, #f86828, #d4551a);
       
       &:hover {
-        background: linear-gradient(135deg, #d97706, #b45309);
+        background: linear-gradient(135deg, #d4551a, #b45309);
         transform: translateY(-1px);
         box-shadow: 0 4px 8px rgba(245, 158, 11, 0.3);
       }
@@ -87,10 +87,10 @@
     
     &.delete-btn {
       color: #ffffff;
-      background: linear-gradient(135deg, #dc2626, #b91c1c);
+      background: linear-gradient(135deg, #d93b3b, #8f1d1d);
       
       &:hover {
-        background: linear-gradient(135deg, #b91c1c, #991b1b);
+        background: linear-gradient(135deg, #8f1d1d, #991b1b);
         transform: translateY(-1px);
         box-shadow: 0 4px 8px rgba(220, 38, 38, 0.3);
       }
@@ -128,8 +128,8 @@
 .actions-header {
   text-align: center;
   font-weight: 600;
-  color: var(--text-2, #374151);
-  background: linear-gradient(135deg, var(--surface-2, #f8fafc), var(--border, #e2e8f0));
+  color: var(--text-2, #12302f);
+  background: linear-gradient(135deg, var(--surface-2, #f5f8f8), var(--border, #e2e8f0));
 }
 
 .actions-cell {
@@ -146,7 +146,7 @@
   
   .no-data-content {
     text-align: center;
-    color: var(--text-subtle, #9ca3af);
+    color: var(--text-subtle, #8aa3a1);
     
     .no-data-icon {
       font-size: 64px;
@@ -160,7 +160,7 @@
       margin: 0 0 8px 0;
       font-size: 18px;
       font-weight: 600;
-      color: var(--text-muted, #6b7280);
+      color: var(--text-muted, #5b7372);
     }
     
     p {

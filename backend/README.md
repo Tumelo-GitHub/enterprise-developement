@@ -16,17 +16,39 @@ The user guide corresponding to the latest version of the framework can be found
 
 ## Installation & updates
 
-`composer create-project codeigniter4/appstarter` then `composer update` whenever
-there is a new release of the framework.
+`composer create-project codeigniter4/appstarter` this creates a new project
+
+For existing project or updating to newer releases 
+`composer install`
 
 When updating, check the release notes to see if there are any changes you might need to apply
 to your `app` folder. The affected files can be copied or merged from
 `vendor/codeigniter4/framework/app`.
 
+### Installing PHP 8.5 on Ubuntu / WSL
+
+Ubuntu's default repositories may only offer a newer PHP version. 
+Add the PHP repository and install  PHP 8.5:
+```
+sudo apt update
+sudo apt install software-properties-common -y
+    # add repo for packages
+sudo add-apt-repository ppa:ondrej/php
+sudo apt install php8.5 php8.5-cli php8.5-fpm php8.5-mysql php8.5-xml php8.5-mbstring php8.5-zip php8.5-tidy -y
+```
+run `composer install`
+Check with `php -v`.
+
 ## Setup
 
 Copy `env` to `.env` and tailor for your app, specifically the baseURL
 and any database settings.
+
+## Run Backend
+
+```
+php spark serve
+```
 
 ## Important Change with index.php
 
@@ -50,18 +72,17 @@ Problems with it can be raised on our forum, or as issues in the main repository
 
 ## Server Requirements
 
-PHP version 7.4 or higher is required, with the following extensions installed:
+**PHP 8.5 or higher** is required.
+
+The following PHP extensions are required :
 
 - [intl](http://php.net/manual/en/intl.requirements.php)
-- [mbstring](http://php.net/manual/en/mbstring.installation.php)
+- [mbstring](http://php.net/manual/en/mbstring.installation.php) 
 
-> **Warning**
-> The end of life date for PHP 7.4 was November 28, 2022. If you are
-> still using PHP 7.4, you should upgrade immediately. The end of life date
-> for PHP 8.0 will be November 26, 2023.
 
 Additionally, make sure that the following extensions are enabled in your PHP:
 
 - json (enabled by default - don't turn it off)
 - [mysqlnd](http://php.net/manual/en/mysqlnd.install.php) if you plan to use MySQL
 - [libcurl](http://php.net/manual/en/curl.requirements.php) if you plan to use the HTTP\CURLRequest library
+

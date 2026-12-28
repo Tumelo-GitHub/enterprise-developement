@@ -14,12 +14,12 @@
   width: 280px;
   border-right: none;
   box-shadow: 2px 0 8px rgba(0, 0, 0, 0.1);
-  background: linear-gradient(180deg, var(--surface, #ffffff) 0%, var(--surface-2, #f8f9fa) 100%);
+  background: linear-gradient(180deg, var(--surface, #ffffff) 0%, var(--surface-2, #f5f8f8) 100%);
 
   ::ng-deep .mat-drawer-inner-container {
     overflow-x: hidden;
     scrollbar-width: thin;
-    scrollbar-color: rgba(102, 126, 234, 0.3) transparent;
+    scrollbar-color: rgba(8, 152, 168, 0.3) transparent;
 
     &::-webkit-scrollbar {
       width: 6px;
@@ -30,11 +30,11 @@
     }
 
     &::-webkit-scrollbar-thumb {
-      background: rgba(102, 126, 234, 0.3);
+      background: rgba(8, 152, 168, 0.3);
       border-radius: 10px;
 
       &:hover {
-        background: rgba(102, 126, 234, 0.5);
+        background: rgba(8, 152, 168, 0.5);
       }
     }
   }
@@ -46,8 +46,8 @@
 
 .sidenav-header {
   padding: 20px 16px;
-  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
-  box-shadow: 0 2px 8px rgba(102, 126, 234, 0.2);
+  background: linear-gradient(135deg, #0898a8 0%, #064e4e 100%);
+  box-shadow: 0 2px 8px rgba(8, 152, 168, 0.2);
 }
 
 .sidenav-brand {
@@ -80,7 +80,7 @@
 
 .user-card {
   border-radius: 16px;
-  border: 1px solid rgba(102, 126, 234, 0.1);
+  border: 1px solid rgba(8, 152, 168, 0.1);
   transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
 
   &:hover {
@@ -118,14 +118,14 @@
   margin: 0 0 4px 0;
   font-size: 16px;
   font-weight: 600;
-  color: var(--text, #1f2937);
+  color: var(--text, #12302f);
   line-height: 1.4;
 }
 
 .user-email {
   margin: 0;
   font-size: 12px;
-  color: var(--text-muted, #6b7280);
+  color: var(--text-muted, #5b7372);
   overflow: hidden;
   text-overflow: ellipsis;
   white-space: nowrap;
@@ -136,7 +136,7 @@
   justify-content: center;
   gap: 8px;
   padding-top: 12px;
-  border-top: 1px solid var(--border, #e5e7eb);
+  border-top: 1px solid var(--border, #dce6e6);
 
   .action-btn {
     width: 36px;
@@ -145,28 +145,28 @@
 
     mat-icon {
       font-size: 20px;
-      color: #667eea;
+      color: #0898a8;
     }
 
     &:hover {
-      background: rgba(102, 126, 234, 0.1);
+      background: rgba(8, 152, 168, 0.1);
       transform: translateY(-2px);
 
       mat-icon {
-        color: var(--accent-fg, #764ba2);
+        color: var(--accent-fg, #064e4e);
       }
     }
 
     &.logout-btn {
       mat-icon {
-        color: var(--danger-fg, #dc2626);
+        color: var(--danger-fg, #d93b3b);
       }
 
       &:hover {
         background: rgba(220, 38, 38, 0.1);
 
         mat-icon {
-          color: var(--danger-fg, #b91c1c);
+          color: var(--danger-fg, #8f1d1d);
         }
       }
     }
@@ -193,7 +193,7 @@
   margin: 4px 0;
   border-radius: 12px;
   text-decoration: none;
-  color: var(--text-muted, #4b5563);
+  color: var(--text-muted, #3e5251);
   font-size: 14px;
   font-weight: 500;
   transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
@@ -207,7 +207,7 @@
     top: 0;
     height: 100%;
     width: 0;
-    background: linear-gradient(90deg, rgba(102, 126, 234, 0.1), transparent);
+    background: linear-gradient(90deg, rgba(8, 152, 168, 0.1), transparent);
     transition: width 0.3s ease;
   }
 
@@ -223,7 +223,7 @@
     font-size: 22px;
     width: 22px;
     height: 22px;
-    color: #667eea;
+    color: #0898a8;
     transition: all 0.3s ease;
   }
 
@@ -240,8 +240,8 @@
   }
 
   &:hover {
-    background: rgba(102, 126, 234, 0.08);
-    color: #667eea;
+    background: rgba(8, 152, 168, 0.08);
+    color: #0898a8;
     transform: translateX(4px);
 
     &::before {
@@ -250,24 +250,24 @@
 
     .menu-icon {
       transform: scale(1.1);
-      color: var(--accent-fg, #764ba2);
+      color: var(--accent-fg, #064e4e);
     }
   }
 
   &.active {
-    background: linear-gradient(135deg, rgba(102, 126, 234, 0.15), rgba(118, 75, 162, 0.15));
-    color: #667eea;
+    background: linear-gradient(135deg, rgba(8, 152, 168, 0.15), rgba(6, 78, 78, 0.15));
+    color: #0898a8;
     font-weight: 600;
-    box-shadow: 0 2px 8px rgba(102, 126, 234, 0.2);
+    box-shadow: 0 2px 8px rgba(8, 152, 168, 0.2);
 
     .menu-icon {
-      color: var(--accent-fg, #764ba2);
+      color: var(--accent-fg, #064e4e);
       transform: scale(1.15);
     }
 
     .menu-indicator {
-      background: #667eea;
-      box-shadow: 0 0 8px rgba(102, 126, 234, 0.6);
+      background: #0898a8;
+      box-shadow: 0 0 8px rgba(8, 152, 168, 0.6);
     }
   }
 }
@@ -302,14 +302,14 @@
     background: transparent;
 
     &:hover {
-      background: rgba(102, 126, 234, 0.08);
+      background: rgba(8, 152, 168, 0.08);
       transform: translateX(4px);
 
       .mat-content .expansion-title {
-        color: #667eea;
+        color: #0898a8;
 
         .menu-icon {
-          color: var(--accent-fg, #764ba2);
+          color: var(--accent-fg, #064e4e);
           transform: scale(1.1);
         }
       }
@@ -317,15 +317,15 @@
 
     &.mat-expanded {
       height: 48px;
-      background: linear-gradient(135deg, rgba(102, 126, 234, 0.1), rgba(118, 75, 162, 0.1));
-      border-bottom: 2px solid rgba(102, 126, 234, 0.2);
+      background: linear-gradient(135deg, rgba(8, 152, 168, 0.1), rgba(6, 78, 78, 0.1));
+      border-bottom: 2px solid rgba(8, 152, 168, 0.2);
 
       .mat-content .expansion-title {
-        color: #667eea;
+        color: #0898a8;
         font-weight: 600;
 
         .menu-icon {
-          color: var(--accent-fg, #764ba2);
+          color: var(--accent-fg, #064e4e);
         }
       }
     }
@@ -335,7 +335,7 @@
     display: flex;
     align-items: center;
     gap: 12px;
-    color: var(--text-muted, #4b5563);
+    color: var(--text-muted, #3e5251);
     font-size: 14px;
     font-weight: 500;
     transition: all 0.3s ease;
@@ -344,7 +344,7 @@
       font-size: 22px;
       width: 22px;
       height: 22px;
-      color: #667eea;
+      color: #0898a8;
       transition: all 0.3s ease;
     }
 
@@ -369,7 +369,7 @@
   gap: 12px;
   padding: 10px 16px 10px 52px;
   text-decoration: none;
-  color: var(--text-muted, #6b7280);
+  color: var(--text-muted, #5b7372);
   font-size: 13px;
   font-weight: 400;
   transition: all 0.2s ease;
@@ -379,7 +379,7 @@
     width: 6px;
     height: 6px;
     border-radius: 50%;
-    background: #d1d5db;
+    background: #c5d4d4;
     transition: all 0.3s ease;
   }
 
@@ -399,30 +399,30 @@
   }
 
   &:hover {
-    color: #667eea;
-    background: rgba(102, 126, 234, 0.05);
+    color: #0898a8;
+    background: rgba(8, 152, 168, 0.05);
     padding-left: 56px;
 
     .submenu-dot {
-      background: #667eea;
+      background: #0898a8;
       transform: scale(1.3);
-      box-shadow: 0 0 8px rgba(102, 126, 234, 0.4);
+      box-shadow: 0 0 8px rgba(8, 152, 168, 0.4);
     }
   }
 
   &.active {
-    color: #667eea;
+    color: #0898a8;
     font-weight: 600;
-    background: linear-gradient(90deg, rgba(102, 126, 234, 0.1), transparent);
+    background: linear-gradient(90deg, rgba(8, 152, 168, 0.1), transparent);
 
     &::before {
-      background: linear-gradient(180deg, #667eea, #764ba2);
+      background: linear-gradient(180deg, #0898a8, #064e4e);
     }
 
     .submenu-dot {
-      background: #764ba2;
+      background: #064e4e;
       transform: scale(1.5);
-      box-shadow: 0 0 10px rgba(118, 75, 162, 0.6);
+      box-shadow: 0 0 10px rgba(6, 78, 78, 0.6);
     }
   }
 }
@@ -443,8 +443,8 @@
   position: sticky;
   top: 0;
   z-index: 100;
-  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%) !important;
-  box-shadow: 0 2px 12px rgba(102, 126, 234, 0.25);
+  background: linear-gradient(135deg, #0898a8 0%, #064e4e 100%) !important;
+  box-shadow: 0 2px 12px rgba(8, 152, 168, 0.25);
   padding: 0 24px;
   height: 64px;
   display: flex;
@@ -561,7 +561,7 @@
     align-items: center;
     gap: 12px;
     padding: 16px 20px;
-    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    background: linear-gradient(135deg, #0898a8 0%, #064e4e 100%);
     color: white;
     font-weight: 600;
     font-size: 16px;
@@ -585,29 +585,29 @@
       font-size: 20px;
       width: 20px;
       height: 20px;
-      color: #667eea;
+      color: #0898a8;
     }
 
     &:hover {
-      background: rgba(102, 126, 234, 0.08);
+      background: rgba(8, 152, 168, 0.08);
       padding-left: 24px;
 
       mat-icon {
-        color: var(--accent-fg, #764ba2);
+        color: var(--accent-fg, #064e4e);
         transform: scale(1.1);
       }
     }
 
     &.logout-item {
       mat-icon {
-        color: var(--danger-fg, #dc2626);
+        color: var(--danger-fg, #d93b3b);
       }
 
       &:hover {
         background: rgba(220, 38, 38, 0.08);
 
         mat-icon {
-          color: var(--danger-fg, #b91c1c);
+          color: var(--danger-fg, #8f1d1d);
         }
       }
     }
@@ -617,13 +617,14 @@
 // Modern Progress Bar
 .modern-progress {
   ::ng-deep .mat-mdc-progress-bar-fill::after {
-    background: linear-gradient(90deg, #667eea, #764ba2, #667eea);
+    background: linear-gradient(90deg, #0898a8, #064e4e, #0898a8);
   }
 }
 
 // Animations
 @keyframes pulse {
-  0%, 100% {
+  0%,
+  100% {
     transform: scale(1);
   }
   50% {
@@ -632,7 +633,8 @@
 }
 
 @keyframes shake {
-  0%, 100% {
+  0%,
+  100% {
     transform: translateX(0);
   }
   25% {
@@ -677,7 +679,7 @@
 
 .dark-theme-mode {
   .sidenav {
-    background: linear-gradient(180deg, #1f2937 0%, #111827 100%);
+    background: linear-gradient(180deg, #12302f 0%, #111827 100%);
     box-shadow: 2px 0 12px rgba(0, 0, 0, 0.5);
   }
 
@@ -686,7 +688,7 @@
   }
 
   .user-card {
-    background: #374151;
+    background: #12302f;
     border-color: rgba(79, 70, 229, 0.3);
     box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3);
 
@@ -700,15 +702,15 @@
   }
 
   .user-email {
-    color: #9ca3af;
+    color: #8aa3a1;
   }
 
   .user-actions {
-    border-top-color: #4b5563;
+    border-top-color: #3e5251;
   }
 
   .menu-item {
-    color: #d1d5db;
+    color: #c5d4d4;
 
     .menu-icon {
       color: #818cf8;
@@ -734,7 +736,7 @@
   }
 
   .expansion-title {
-    color: #d1d5db;
+    color: #c5d4d4;
 
     .menu-icon {
       color: #818cf8;
@@ -773,10 +775,10 @@
   }
 
   .submenu-item {
-    color: #9ca3af;
+    color: #8aa3a1;
 
     .submenu-dot {
-      background: #6b7280;
+      background: #5b7372;
     }
 
     &:hover {
@@ -859,4 +861,270 @@
       display: none;
     }
   }
+}
+
+// ===================================
+// Naswenda brand shell (overrides)
+// ===================================
+
+.sidenav {
+  width: 240px;
+  background: var(--surface, #fff);
+  border-right: 1px solid var(--border, #dce6e6);
+  box-shadow: none;
+}
+.sidenav-header {
+  height: 56px;
+  display: flex;
+  align-items: center;
+  padding: 0 16px;
+  background: #086868 !important;
+  color: #fff;
+  box-shadow: none;
+}
+.sidenav .sidenav-header .brand-icon,
+.sidenav .sidenav-header .brand-text {
+  color: #fff;
+}
+
+.sidenav mat-card.user-card {
+  background: var(--surface, #fff);
+  border: 1px solid var(--border, #dce6e6);
+  border-radius: 14px;
+  box-shadow: none !important;
+  transform: none !important;
+}
+
+.navigation-menu .menu-item,
+.modern-accordion .modern-expansion-header {
+  border-radius: 10px;
+  transform: none;
+  transition:
+    background 0.12s ease-out,
+    color 0.12s ease-out;
+  &::before {
+    display: none;
+  }
+}
+.navigation-menu .menu-item .menu-icon,
+.modern-accordion .expansion-title .menu-icon {
+  color: var(--nw-muted, #5b7372);
+  transform: none;
+}
+.navigation-menu .menu-item:hover,
+.navigation-menu .menu-item.active {
+  background: var(--nw-primary-tint, #e6f2f2);
+  color: #086868;
+  transform: none;
+  box-shadow: none;
+}
+.navigation-menu .menu-item.active {
+  font-weight: 600;
+}
+.navigation-menu .menu-item:hover .menu-icon,
+.navigation-menu .menu-item.active .menu-icon {
+  color: #086868;
+  transform: none;
+}
+.navigation-menu .menu-item.active .menu-indicator {
+  background: #086868;
+  box-shadow: none;
+}
+
+.modern-accordion .modern-expansion-header:hover,
+.modern-accordion .modern-expansion-header.mat-expanded {
+  background: var(--nw-primary-tint, #e6f2f2);
+  border-bottom: 0;
+  transform: none;
+}
+.modern-accordion .modern-expansion-header:hover .expansion-title,
+.modern-accordion .modern-expansion-header.mat-expanded .expansion-title,
+.modern-accordion .modern-expansion-header:hover .expansion-title .menu-icon,
+.modern-accordion .modern-expansion-header.mat-expanded .expansion-title .menu-icon {
+  color: #086868 !important;
+  transform: none !important;
+}
+
+.submenu-container {
+  background: transparent;
+}
+.submenu-item:hover,
+.submenu-item.active {
+  background: var(--nw-primary-tint, #e6f2f2);
+  color: #086868;
+  padding-left: 52px;
+}
+.submenu-item:hover .submenu-dot,
+.submenu-item.active .submenu-dot {
+  background: #086868;
+  transform: none;
+  box-shadow: none;
+}
+.submenu-item.active::before {
+  background: #086868;
+}
+
+.modern-toolbar {
+  height: 56px;
+  background: #086868 !important;
+  box-shadow: none;
+  border-bottom: 1px solid #064e4e;
+}
+.modern-toolbar .menu-toggle-btn:hover,
+.modern-toolbar .toolbar-action-btn:hover,
+.modern-toolbar .toolbar-action-btn.theme-btn:hover {
+  background: rgba(255, 255, 255, 0.12);
+  transform: none;
+}
+.modern-toolbar .company-branding {
+  background: #064e4e;
+  border-radius: 999px;
+  padding: 6px 14px;
+}
+.modern-toolbar .company-branding .company-name {
+  font-size: 14px;
+  font-weight: 500;
+  letter-spacing: 0;
+}
+.modern-toolbar .toolbar-action-btn.notification-btn:hover {
+  animation: none;
+}
+.modern-toolbar .toolbar-action-btn.notification-btn ::ng-deep .mat-badge-content {
+  background: #d93b3b;
+  animation: none;
+}
+.page-content {
+  top: 56px;
+}
+
+::ng-deep .modern-menu .menu-header {
+  background: #086868;
+}
+::ng-deep .modern-menu .menu-item-with-icon:hover {
+  background: var(--nw-primary-tint, #e6f2f2);
+  padding-left: 20px;
+}
+::ng-deep .modern-menu .menu-item-with-icon:hover mat-icon {
+  color: #086868;
+  transform: none;
+}
+
+.modern-progress ::ng-deep .mat-mdc-progress-bar-fill::after {
+  background: #0898a8;
+}
+
+.dark-theme-mode {
+  .sidenav {
+    background: #061f1f;
+    border-right-color: #24403f;
+    box-shadow: none;
+  }
+  .sidenav .sidenav-header {
+    background: #064e4e !important;
+  }
+  .sidenav mat-card.user-card {
+    background: #122424;
+    border-color: #24403f;
+    box-shadow: none !important;
+  }
+  .navigation-menu .menu-item {
+    color: #e3f0ef;
+  }
+  .navigation-menu .menu-item .menu-icon,
+  .modern-accordion .expansion-title .menu-icon {
+    color: #93aeac;
+  }
+  .navigation-menu .menu-item:hover,
+  .navigation-menu .menu-item.active {
+    background: #173838;
+    color: #6fd0d0;
+  }
+  .navigation-menu .menu-item:hover .menu-icon,
+  .navigation-menu .menu-item.active .menu-icon {
+    color: #6fd0d0;
+  }
+  .modern-accordion .modern-expansion-header:hover,
+  .modern-accordion .modern-expansion-header.mat-expanded {
+    background: #173838;
+    border-bottom-color: transparent;
+  }
+  .modern-accordion .modern-expansion-header:hover .expansion-title,
+  .modern-accordion .modern-expansion-header.mat-expanded .expansion-title,
+  .modern-accordion .modern-expansion-header:hover .expansion-title .menu-icon,
+  .modern-accordion .modern-expansion-header.mat-expanded .expansion-title .menu-icon {
+    color: #6fd0d0 !important;
+  }
+  .submenu-container {
+    background: transparent;
+  }
+  .submenu-item {
+    color: #93aeac;
+  }
+  .submenu-item .submenu-dot {
+    background: #24403f;
+  }
+  .submenu-item:hover,
+  .submenu-item.active {
+    background: #173838;
+    color: #6fd0d0;
+  }
+  .submenu-item:hover .submenu-dot,
+  .submenu-item.active .submenu-dot {
+    background: #6fd0d0;
+    box-shadow: none;
+  }
+  .submenu-item.active::before {
+    background: #6fd0d0;
+  }
+  .modern-toolbar {
+    background: #064e4e !important;
+    box-shadow: none;
+    border-bottom-color: #24403f;
+  }
+}
+// Bigger top bar
+.sidenav-header {
+  height: 72px;
+}
+.modern-toolbar {
+  height: 72px;
+}
+.page-content {
+  top: 72px;
+}
+.modern-toolbar .toolbar-action-btn {
+  width: 44px;
+  height: 44px;
+}
+.modern-toolbar .toolbar-action-btn mat-icon {
+  font-size: 24px;
+  width: 24px;
+  height: 24px;
+}
+.modern-toolbar .toolbar-action-btn.profile-menu-btn mat-icon {
+  font-size: 30px;
+  width: 30px;
+  height: 30px;
+}
+.modern-toolbar .company-branding {
+  padding: 8px 18px;
+}
+.modern-toolbar .company-branding .company-name {
+  font-size: 16px;
+}
+.sidenav .sidenav-header .brand-text {
+  font-size: 20px;
+}
+/* naswenda-logo */
+.sidenav-header .sidenav-brand {
+  width: auto;
+  margin: 0 auto;
+  padding: 4px 10px;
+  border-radius: 10px;
+}
+.sidenav-header .sidenav-logo {
+  display: block;
+  width: auto;
+  height: 60px;
+  border-radius: 5px;
 }

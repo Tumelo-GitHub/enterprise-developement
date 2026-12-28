@@ -1,8 +1,8 @@
 import { Component, OnInit, ViewChild, OnDestroy, AfterViewInit, EventEmitter, Output } from '@angular/core';
 import { Router } from '@angular/router';
-import { MatPaginator } from '@angular/material/paginator';
+import { MatLegacyPaginator as MatPaginator } from '@angular/material/legacy-paginator';
 import { MatSort } from '@angular/material/sort';
-import { MatTableDataSource } from '@angular/material/table';
+import { MatLegacyTableDataSource as MatTableDataSource } from '@angular/material/legacy-table';
 import { SelectionModel } from '@angular/cdk/collections';
 import { Subject, takeUntil } from 'rxjs';
 import { ToastService } from 'src/app/shared/services/toast.service';
@@ -11,7 +11,7 @@ import { TextUtil } from 'src/app/shared/utils/textUtil';
 import { TableUtil } from 'src/app/shared/utils/tableUtil';
 import { TrainingEventService } from '../../services/training-event.service';
 import { CONFIRM_DELETE_MESSAGE, DELETE_TITLE } from 'src/app/shared/common/devwizarrd.constants';
-import { MatDialog } from '@angular/material/dialog';
+import { MatLegacyDialog as MatDialog } from '@angular/material/legacy-dialog';
 import { BeneficiariesListDialogComponent } from './beneficiaries-list-dialog/beneficiaries-list-dialog.component';
 import { TrainingEventInvitationService } from '../../services/training-event-invitation.service';
 

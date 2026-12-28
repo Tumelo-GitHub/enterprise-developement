@@ -1,7 +1,7 @@
 import { Component, Inject, OnInit } from '@angular/core';
 import { FormBuilder, Validators } from '@angular/forms';
 import { ClaimDisbursementComponent } from '../claim-disbursement.component';
-import { MatDialogRef, MAT_DIALOG_DATA } from '@angular/material/dialog';
+import { MatLegacyDialogRef as MatDialogRef, MAT_LEGACY_DIALOG_DATA as MAT_DIALOG_DATA } from '@angular/material/legacy-dialog';
 import { ToastService } from 'src/app/shared/services/toast.service';
 import { ClaimDisbursementService } from '../../services/claim-disbursement.service';
 import * as moment from 'moment';

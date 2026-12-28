@@ -1,6 +1,6 @@
 import { Component, Inject, OnInit } from '@angular/core';
 import { FormBuilder, Validators } from '@angular/forms';
-import { MAT_DIALOG_DATA, MatDialogRef } from '@angular/material/dialog';
+import { MAT_LEGACY_DIALOG_DATA as MAT_DIALOG_DATA, MatLegacyDialogRef as MatDialogRef } from '@angular/material/legacy-dialog';
 import { IMoreServiceProvider, IServiceProviderRating } from 'src/app/shared';
 import { NotificationUtil } from 'src/app/shared/utils/notificationUtil';
 import { ServiceProviderRatingService } from '../../services/service-provider-rating.service';
