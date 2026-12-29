@@ -4,6 +4,15 @@ namespace App\Models\Assessment;
 
 use CodeIgniter\Model;
 
+enum AssessmentEventStatus: string
+{
+    case Postponed = 'Postponed';
+    case Completed = 'Completed';
+    case Scheduled = 'Scheduled';
+    case Cancelled = 'Cancelled';
+    case Requested = 'Requested';
+}
+
 class AssessmentEventModel extends Model
 {
     protected $table         = 'assessment_event';

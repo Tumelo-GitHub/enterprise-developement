@@ -1,0 +1,34 @@
+<?php
+
+namespace App\Models\Assessment;
+
+use CodeIgniter\Model;
+
+class AssessmentModel extends Model
+{
+    protected $table = 'assessment_form';
+
+    public function getAll(array $filters = [])
+    {
+
+        $this->select('assessment_form.*, smme.id AS smme_id, smme.smme_name AS smme_name')
+            ->select("CONCAT_WS(' ', user.first_name,user.last_name) as assessor_name",false)
+            ->join('assessment_event', 'assessment_event.id = assessment_form.assessment_id')
+            ->join('smme', 'smme.id = assessment_event.smme')
+            ->join('user', 'user.id = assessment_form.consultant_id','left');
+
+        if (!empty($filters['smme_name'])) {
+            $this->like('smme.smme_name', $filters['smme_name']);
+        }
+
+        if (!empty($filters['status'])) {
+            $this->like('assessment_form.status', $filters['status']);
+        }
+
+        if (!empty($filters['assessor_id'])) {
+            $this->like('assessment_form.consultant_id', $filters['assessor_id']);
+        }
+
+        return $this->findAll();
+    }
+}

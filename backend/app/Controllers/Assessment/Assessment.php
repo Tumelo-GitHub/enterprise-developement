@@ -1,0 +1,54 @@
+<?php
+
+namespace App\Controllers\Assessment;
+
+use App\Controllers\BaseController;
+use App\Models\Assessment\AssessmentModel;
+
+use CodeIgniter\HTTP\ResponseInterface;
+use Exception;
+
+class Assessment extends BaseController
+{
+
+    public function getAll(array $filters = [])
+    {
+        $model = new AssessmentModel();
+        $assessments = $model->getAll($filters);
+        if (!$assessments) {
+            return $this->response
+                ->setStatusCode(ResponseInterface::HTTP_NOT_FOUND)
+                ->setJSON(['message' => 'No Assessments found']);
+        }
+
+        $rows = array_map(fn($row) => $this->formatAssessment($row), $assessments);
+        return $this->response
+            ->setStatusCode(ResponseInterface::HTTP_OK)
+            ->setJSON(['data' => $rows]);
+    }
+
+    private function formatAssessment(array $row)
+    {
+        $row['smme'] = [
+            'id' => $row["smme_id"],
+            'name' => $row['smme_name']
+        ];
+
+        if ($row['consultant_id'] === null) {
+            $row['assessor'] = ['id' => 0, 'name' => 'Not assigned yet'];
+        } else {
+            $row['assessor'] = ['id' => $row['consultant_id'], 'name' => $row['assessor_name']];
+        }
+
+
+        unset(
+            $row['smme_id'],
+            $row['smme_name'],
+            $row['assessment_form.consultant_id'],
+            $row['consultant_id'],
+            $row['assessor_name']
+        );
+
+        return $row;
+    }
+}

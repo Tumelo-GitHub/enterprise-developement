@@ -165,6 +165,9 @@ $routes->group('api', ['namespace' => 'App\Controllers', 'filter' => 'staff'], s
     $routes->post('assessment/events', 'Assessment\AssessmentEvent::create');
     $routes->post('assessment/events/(:num)/status', 'Assessment\AssessmentEvent::updateStatus/$1');
     $routes->post('assessment/events/(:num)', 'Assessment\AssessmentEvent::update/$1');
+    
+    // Assessment
+    $routes->get('assessment/assessment',"Assessment\Assessment::getAll");
 });
 
 // Timesheet setup: projects, companies and companies within projects. Admin only.
