@@ -6,7 +6,7 @@ use CodeIgniter\Model;
 
 class AssessmentEventModel extends Model
 {
-    protected $table         = 'assessment';
+    protected $table         = 'assessment_event';
     protected $primaryKey    = 'id';
     protected $allowedFields =
         [
@@ -14,7 +14,8 @@ class AssessmentEventModel extends Model
             'programme',
             'assessment_date',
             'status',
-            'scheduled_by'
+            'scheduled_by',
+            'scheduled_date'
         ];
 
     public function create($input)

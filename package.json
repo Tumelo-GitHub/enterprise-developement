@@ -7,7 +7,10 @@
     "build": "ng build",
     "watch": "ng build --watch --configuration development",
     "test": "ng test",
-    "server": "json-server --watch db.json --port 5000"
+    "format": "prettier --write \"src/**/*.{ts,html,scss}\"",
+    "server": "json-server --watch db.json --port 5000",
+    "dev": "cd backend && composer run-script start && cd ../ && npm run start",
+    "stop-backend": "pkill -f 'spark serve' &&  pkill -f 'php8.5 -S'"
   },
   "private": true,
   "overrides": {
@@ -48,6 +51,7 @@
     "karma-coverage": "~2.2.0",
     "karma-jasmine": "~5.1.0",
     "karma-jasmine-html-reporter": "~2.0.0",
+    "prettier": "^3.10.3",
     "typescript": "~5.4.5"
   }
 }
