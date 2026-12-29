@@ -77,13 +77,30 @@ class Assessment extends BaseController
 
         if ($summary === null) {
             return $this->response
-                ->setStatusCode(404)
+                ->setStatusCode(ResponseInterface::HTTP_NOT_FOUND)
                 ->setJSON(['message' => 'Missing or invalid assessment']);
         }
 
         return $this->response
             ->setStatusCode(ResponseInterface::HTTP_OK)
             ->setJSON(['data' => $summary]);
+    }
+
+    public function getSection(string $id, string $key)
+    {
+        $model = new AssessmentModel();
+
+        $section = $model->getSection($id, $key);
+
+        if ($section === null) {
+            return $this->response
+                ->setStatusCode(ResponseInterface::HTTP_NOT_FOUND)
+                ->setJSON(['message' => 'Missing or invalid assessment']);
+        }
+
+        return $this->response
+            ->setStatusCode(ResponseInterface::HTTP_OK)
+            ->setJSON(['data' => $section]);
     }
 
     private function formatAssessment(array $row)

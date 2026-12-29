@@ -168,7 +168,8 @@ $routes->group('api', ['namespace' => 'App\Controllers', 'filter' => 'staff'], s
 
     // Assessment
     $routes->post('assessment/assessment/(:num)/status', "Assessment\Assessment::updateStatus/$1");
-    $routes->get('assessment/assessment/(:num)/sections',"Assessment\Assessment::getSectionSummary/$1");
+    $routes->get('assessment/assessment/(:num)/sections', "Assessment\Assessment::getSectionSummary/$1");
+    $routes->get('assessment/assessment/(:num)/sections/(:segment)', "Assessment\Assessment::getSection/$1/$2");
     $routes->get('assessment/assessment/(:num)', "Assessment\Assessment::getAssessmentById/$1");
     $routes->get('assessment/assessment', "Assessment\Assessment::getAll");
 });
