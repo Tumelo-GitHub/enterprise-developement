@@ -27,6 +27,23 @@ class Assessment extends BaseController
             ->setJSON(['data' => $rows]);
     }
 
+    public function getAssessmentById(string $id)
+    {
+        $model = new AssessmentModel();
+        $assessment = $model->getById($id);
+
+        if (!$assessment) {
+            return $this->response
+                ->setStatusCode(ResponseInterface::HTTP_NOT_FOUND)
+                ->setJSON(['message' => 'No Assessments found']);
+        }
+
+        $data = $this->formatAssessment($assessment);
+        return $this->response
+            ->setStatusCode(ResponseInterface::HTTP_OK)
+            ->setJSON(['data' => $data]);
+    }
+
     private function formatAssessment(array $row)
     {
         $row['smme'] = [
