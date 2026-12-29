@@ -11,7 +11,7 @@
     justify-content: space-between;
     align-items: center;
     padding: 20px 24px;
-    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    background: linear-gradient(135deg, #086868 0%, #064e4e 100%);
     color: white;
 
     .form-title {
@@ -53,7 +53,7 @@
         gap: 12px;
         margin-bottom: 20px;
         padding-bottom: 8px;
-        border-bottom: 2px solid var(--border, #ecf0f1);
+        border-bottom: 2px solid var(--border, #eef4f4);
 
         mat-icon {
             color: #3498db;
@@ -106,14 +106,14 @@
     justify-content: flex-end;
     gap: 12px;
     padding-top: 24px;
-    border-top: 1px solid var(--border, #ecf0f1);
+    border-top: 1px solid var(--border, #eef4f4);
     margin-top: 32px;
 
     .cancel-button {
         color: var(--text-subtle, #95a5a6);
         
         &:hover {
-            background-color: var(--surface-3, #ecf0f1);
+            background-color: var(--surface-3, #eef4f4);
             color: var(--text-muted, #7f8c8d);
         }
     }

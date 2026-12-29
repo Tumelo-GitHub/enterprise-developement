@@ -19,7 +19,7 @@
 }
 
 .form-header {
-  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  background: linear-gradient(135deg, #086868 0%, #064e4e 100%);
   padding: 24px;
   color: white;
 
@@ -57,7 +57,7 @@
     width: 100%;
     
     mat-icon {
-      color: #667eea;
+      color: #086868;
       margin-right: 8px;
     }
   }
@@ -79,32 +79,32 @@
   justify-content: flex-end;
   gap: 12px;
   padding: 16px 24px;
-  background: var(--surface-2, #f8f9fa);
+  background: var(--surface-2, #f5f8f8);
   border-top: 1px solid var(--border, #e9ecef);
 
   .cancel-btn {
     height: 44px;
     padding: 0 24px;
     border-color: var(--border, #dee2e6);
-    color: var(--text-2, #495057);
+    color: var(--text-2, #3e5251);
   }
 
   .cancel-btn:hover {
-    background-color: var(--surface-2, #f8f9fa);
+    background-color: var(--surface-2, #f5f8f8);
     border-color: #adb5bd;
   }
 
   .submit-btn {
     height: 44px;
     padding: 0 32px;
-    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    background: linear-gradient(135deg, #086868 0%, #064e4e 100%);
     color: white;
     font-weight: 500;
   }
 
   .submit-btn:hover:not([disabled]) {
     background: linear-gradient(135deg, #5568d3 0%, #63408a 100%);
-    box-shadow: 0 4px 12px rgba(102, 126, 234, 0.3);
+    box-shadow: 0 4px 12px rgba(8, 104, 104, 0.3);
   }
 
   .submit-btn[disabled] {

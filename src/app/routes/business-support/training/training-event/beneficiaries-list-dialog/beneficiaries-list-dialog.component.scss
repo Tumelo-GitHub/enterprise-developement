@@ -9,7 +9,7 @@
   justify-content: space-between;
   align-items: flex-start;
   padding: 24px;
-  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  background: linear-gradient(135deg, #086868 0%, #064e4e 100%);
   color: white;
 }
 
@@ -54,11 +54,11 @@
 
 // Event Details Section
 .event-details-section {
-  background: var(--surface-2, #f8f9fa);
+  background: var(--surface-2, #f5f8f8);
   border-radius: 8px;
   padding: 20px;
   margin-bottom: 24px;
-  border-left: 4px solid #667eea;
+  border-left: 4px solid #086868;
 }
 
 .section-title {
@@ -68,10 +68,10 @@
   margin: 0 0 16px 0;
   font-size: 16px;
   font-weight: 600;
-  color: var(--text-2, #495057);
+  color: var(--text-2, #3e5251);
 
   mat-icon {
-    color: #667eea;
+    color: #086868;
     font-size: 20px;
     width: 20px;
     height: 20px;
@@ -92,7 +92,7 @@
 
 .detail-label {
   font-size: 12px;
-  color: var(--text-muted, #6c757d);
+  color: var(--text-muted, #5b7372);
   font-weight: 500;
   text-transform: uppercase;
   letter-spacing: 0.5px;
@@ -119,14 +119,14 @@
   align-items: center;
   gap: 8px;
   padding: 12px 16px;
-  background: var(--surface-2, #f8f9fa);
+  background: var(--surface-2, #f5f8f8);
   border-radius: 8px;
-  color: var(--text-2, #495057);
+  color: var(--text-2, #3e5251);
   font-weight: 500;
 }
 
 .beneficiaries-count mat-icon {
-  color: #667eea;
+  color: #086868;
 }
 
 // Export Actions
@@ -149,7 +149,7 @@
   }
 
   &:hover:not(:disabled) {
-    background-color: #667eea;
+    background-color: #086868;
     color: white;
   }
 }
@@ -164,8 +164,8 @@
 }
 
 .header-cell {
-  background: var(--surface-2, #f8f9fa);
-  color: var(--text-2, #495057);
+  background: var(--surface-2, #f5f8f8);
+  color: var(--text-2, #3e5251);
   font-weight: 600;
   font-size: 13px;
   padding: 16px;
@@ -178,7 +178,7 @@
   font-size: 18px;
   width: 18px;
   height: 18px;
-  color: #667eea;
+  color: #086868;
 }
 
 .data-cell {
@@ -198,7 +198,7 @@
   font-size: 20px;
   width: 20px;
   height: 20px;
-  color: #667eea;
+  color: #086868;
 }
 
 .beneficiary-name {
@@ -229,8 +229,8 @@
 }
 
 .status-default {
-  background-color: var(--surface-2, #f8f9fa);
-  color: var(--text-muted, #6c757d);
+  background-color: var(--surface-2, #f5f8f8);
+  color: var(--text-muted, #5b7372);
 }
 
 // Actions Column
@@ -253,23 +253,23 @@
   }
 
   &.view-btn {
-    color: #667eea;
+    color: #086868;
     
     &:hover {
-      background-color: rgba(102, 126, 234, 0.1);
+      background-color: rgba(8, 104, 104, 0.1);
     }
   }
 }
 
 .table-row:hover {
-  background-color: var(--surface-2, #f8f9fa);
+  background-color: var(--surface-2, #f5f8f8);
   transition: background-color 0.2s ease;
 }
 
 .no-data {
   text-align: center;
   padding: 60px 24px;
-  color: var(--text-muted, #6c757d);
+  color: var(--text-muted, #5b7372);
 }
 
 .no-data mat-icon {
@@ -290,7 +290,7 @@
   justify-content: flex-end;
   padding: 16px 24px;
   border-top: 1px solid var(--border, #e9ecef);
-  background: var(--surface-2, #f8f9fa);
+  background: var(--surface-2, #f5f8f8);
 }
 
 @media (max-width: 768px) {

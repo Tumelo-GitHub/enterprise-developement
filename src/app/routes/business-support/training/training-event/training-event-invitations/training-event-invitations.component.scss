@@ -18,7 +18,7 @@
       }
 
       &.declined {
-        border-left: 4px solid #f44336;
+        border-left: 4px solid #d93b3b;
       }
 
       mat-card-content {
@@ -42,7 +42,7 @@
         .stat-value {
           font-size: 32px;
           font-weight: 700;
-          color: var(--info-fg, #1976d2);
+          color: var(--info-fg, #0898a8);
         }
       }
     }
@@ -91,7 +91,7 @@
 
         &.status-invited {
           background-color: var(--info-bg, #e3f2fd);
-          color: var(--info-fg, #1976d2);
+          color: var(--info-fg, #0898a8);
         }
 
         &.status-confirmed {

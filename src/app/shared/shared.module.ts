@@ -40,6 +40,9 @@ import { UnifiedEventFormComponent } from './components/unified-event-form/unifi
 import { CompanyEmployeeComponent } from './components/company-employee/company-employee.component';
 import { CompanyEmployeeFormComponent } from './components/company-employee/company-employee-form.component';
 import { TableActionBarComponent } from './components/table-action-bar/table-action-bar.component';
+import { PageHeaderComponent } from './components/page-header/page-header.component';
+import { CardComponent } from './components/card/card.component';
+import { StatusChipComponent } from './components/status-chip/status-chip.component';
 
 const MODULES: any[] = [
   CommonModule,
@@ -92,8 +95,8 @@ const PIPES: any[] = [];
 
 @NgModule({
   imports: [...MODULES],
-  exports: [...MODULES, ...COMPONENTS, ...DIRECTIVES, ...PIPES],
-  declarations: [...COMPONENTS, ...COMPONENTS_DYNAMIC, ...DIRECTIVES, ...PIPES],
+  exports: [...MODULES, ...COMPONENTS, ...DIRECTIVES, ...PIPES, PageHeaderComponent, CardComponent, StatusChipComponent],
+  declarations: [...COMPONENTS, ...COMPONENTS_DYNAMIC, ...DIRECTIVES, ...PIPES, PageHeaderComponent, CardComponent, StatusChipComponent],
   providers: [
     {
       provide: MAT_DATE_FORMATS,

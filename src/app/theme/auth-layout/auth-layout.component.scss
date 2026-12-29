@@ -45,7 +45,7 @@
   }
 
   ::ng-deep .mat-mdc-progress-spinner circle {
-    stroke: #667eea;
+    stroke: #086868;
   }
 }
 
@@ -75,7 +75,7 @@
 // ===================================
 
 .auth-branding-side {
-  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  background: linear-gradient(135deg, #086868 0%, #064e4e 100%);
   padding: 60px 50px;
   display: flex;
   flex-direction: column;
@@ -101,7 +101,8 @@
 }
 
 @keyframes float {
-  0%, 100% {
+  0%,
+  100% {
     transform: translate(0, 0) rotate(0deg);
   }
   50% {
@@ -269,3 +270,13 @@
   }
 }
 
+/* naswenda-logo */
+.logo-container .brand-logo {
+  width: min(240px, 100%);
+  height: auto;
+  padding: 14px;
+  background: #fff;
+  border-radius: 12px;
+  filter: none !important;
+  opacity: 1;
+}

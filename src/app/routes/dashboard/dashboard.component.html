@@ -13,19 +13,15 @@
         <mat-icon>add</mat-icon>
         New Program
       </button>
-      <button mat-stroked-button class="action-button">
-        <mat-icon>download</mat-icon>
-        Export Data
-      </button>
     </div>
   </div>
 
   <!-- Main Dashboard Grid -->
   <div class="dashboard-grid">
-    <mat-grid-list cols="4" rowHeight="120px" gutterSize="20px">
+    <div class="dashboard-layout">
       
       <!-- Statistics Cards -->
-      <mat-grid-tile *ngFor="let stat of statistics" [colspan]="1" [rowspan]="1">
+      <div *ngFor="let stat of statistics">
         <mat-card class="stat-card">
           <div class="stat-content">
             <div class="stat-icon" [style.background-color]="stat.color">
@@ -43,10 +39,10 @@
             </div>
           </div>
         </mat-card>
-      </mat-grid-tile>
+      </div>
 
       <!-- Program Progress Chart -->
-      <mat-grid-tile [colspan]="2" [rowspan]="3">
+      <div class="tile-half">
         <mat-card class="dashboard-card">
           <mat-card-header class="card-header">
             <mat-card-title>
@@ -87,10 +83,10 @@
             </div>
           </mat-card-content>
         </mat-card>
-      </mat-grid-tile>
+      </div>
 
       <!-- Recent Activities -->
-      <mat-grid-tile [colspan]="2" [rowspan]="3">
+      <div class="tile-half">
         <mat-card class="dashboard-card">
           <mat-card-header class="card-header">
             <mat-card-title>
@@ -129,10 +125,10 @@
             </div>
           </mat-card-content>
         </mat-card>
-      </mat-grid-tile>
+      </div>
 
       <!-- Quick Actions -->
-      <mat-grid-tile [colspan]="4" [rowspan]="1">
+      <div class="tile-full">
         <mat-card class="dashboard-card quick-actions-card">
           <mat-card-header class="card-header">
             <mat-card-title>
@@ -158,8 +154,8 @@
             </div>
           </mat-card-content>
         </mat-card>
-      </mat-grid-tile>
+      </div>
 
-    </mat-grid-list>
+    </div>
   </div>
 </div>

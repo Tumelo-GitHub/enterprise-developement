@@ -18,7 +18,7 @@ class BdspEmpModel extends Model
         'email'
     ];
 
-    public function findEmpById ($id)
+    public function findEmpById($id)
     {
         $smme = $this
             ->asArray()
@@ -28,5 +28,14 @@ class BdspEmpModel extends Model
         if (!$smme) throw new Exception('Could not find Employee for specified ID');
 
         return $smme;
+    }
+
+    public function getAllEmp()
+    {
+        $data = db_connect()->table('bdsp_emp')
+            ->select("id, CONCAT_WS(' ', name, surname) AS name")
+            ->get()->getResultArray();
+
+        return $data;
     }
 }

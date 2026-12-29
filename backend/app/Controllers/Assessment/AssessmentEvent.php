@@ -17,7 +17,7 @@ class AssessmentEvent extends BaseController
 
 
         try {
-            $events = $model->findAll();
+            $events = $model->getAll();
 
             if (!$events)
                 return $this->response
@@ -39,7 +39,6 @@ class AssessmentEvent extends BaseController
                     'message' => 'Error fetching events'
                 ]);
         }
-
     }
 
     public function getEventById($id)
@@ -62,7 +61,6 @@ class AssessmentEvent extends BaseController
                     'message' => 'success',
                     'data' => $event
                 ]);
-
         } catch (Exception $ex) {
             return $this->response
                 ->setStatusCode(ResponseInterface::HTTP_INTERNAL_SERVER_ERROR)
@@ -82,7 +80,8 @@ class AssessmentEvent extends BaseController
             'programme' => 'required|is_not_unique[programme.id]',
             'assessment_date' => 'required|valid_date[Y-m-d]',
             'status' => "required|in_list[$statuses]",
-            'bdsp_participant' => 'required|is_not_unique[bdsp_emp.id]',
+            'bdsp_participant'   => 'required',
+            'bdsp_participant.*' => 'is_not_unique[bdsp_emp.id]',
         ];
 
         $input = $this->getRequestInput($this->request);
@@ -126,13 +125,59 @@ class AssessmentEvent extends BaseController
         );
     }
 
-    public function updateStatus($id) 
+    public function update($id)
     {
         $statuses = implode(',', array_column(AssessmentEventStatus::cases(), 'value'));
 
         $input = $this->getRequestInput($this->request);
-        if(!is_array($input))
-        {
+        if (!is_array($input)) {
+            $input = [];
+        }
+
+        $model = new AssessmentEventModel();
+        $event = $model->find($id);
+
+        if (!$event) {
+            return $this->getResponse(['message' => 'No event found'], ResponseInterface::HTTP_NOT_FOUND);
+        }
+
+        $allRules = [
+            'smme' => 'required|is_not_unique[smme.id]',
+            'programme' => 'required|is_not_unique[programme.id]',
+            'assessment_date' => 'required|valid_date[Y-m-d]',
+            'status' => "required|in_list[$statuses]",
+            'scheduled_by' => 'required|max_length[50]',
+            'scheduled_date' => 'required|valid_date[Y-m-d]',
+        ];
+
+        // Only check and save the fields that were sent
+        $rules = array_intersect_key($allRules, $input);
+
+        if (!$rules) {
+            return $this->getResponse(['message' => 'Nothing to update'], ResponseInterface::HTTP_BAD_REQUEST);
+        }
+
+        if (($input['status'] ?? null) === AssessmentEventStatus::Scheduled->value && empty($event['scheduled_by'])) {
+            $rules['scheduled_by'] = $allRules['scheduled_by'];
+        }
+
+        if (!$this->validateRequest($input, $rules)) {
+            return $this->getResponse($this->validator->getErrors(), ResponseInterface::HTTP_BAD_REQUEST);
+        }
+
+        if (!$model->update($id, array_intersect_key($input, $rules))) {
+            return $this->getResponse(['message' => 'Could not update event'], ResponseInterface::HTTP_INTERNAL_SERVER_ERROR);
+        }
+
+        return $this->getResponse(['message' => 'success', 'data' => $model->find($id)]);
+    }
+
+    public function updateStatus($id)
+    {
+        $statuses = implode(',', array_column(AssessmentEventStatus::cases(), 'value'));
+
+        $input = $this->getRequestInput($this->request);
+        if (!is_array($input)) {
             $input = [];
         }
 
@@ -142,37 +187,35 @@ class AssessmentEvent extends BaseController
             $event = $model->find($id);
 
             // Empty
-            if(!$event) {
-                return $this->getResponse(['message' => 'No event found'],ResponseInterface::HTTP_NOT_FOUND);
+            if (!$event) {
+                return $this->getResponse(['message' => 'No event found'], ResponseInterface::HTTP_NOT_FOUND);
             }
 
             $rules = ['status' => "required|string|in_list[$statuses]",];
 
-            if(($input['status'] ?? null) === AssessmentEventStatus::Scheduled-> value && empty($event['scheduled_by'])) {
-                $rules = ['status' => "required|string|in_list[$statuses]",];
+            if (($input['status'] ?? null) === AssessmentEventStatus::Scheduled->value && empty($event['scheduled_by'])) {
+                $rules['scheduled_by'] = 'required|string|max_length[50]';
             } elseif (isset($input['scheduled_by'])) {
                 $rules['scheduled_by'] = 'string|max_length[50]';
             }
 
-            if(!$this->validateRequest($input, $rules)) {
+            if (!$this->validateRequest($input, $rules)) {
                 return $this->getResponse($this->validator->getErrors(), ResponseInterface::HTTP_BAD_REQUEST);
             }
 
             $data = ['status' => $input['status']];
 
-            if(!empty($input['scheduled_by'])) {
+            if (!empty($input['scheduled_by'])) {
                 $data['scheduled_by'] = $input['scheduled_by'];
             }
 
-            if(!$model->update($id, $data)) {
+            if (!$model->update($id, $data)) {
                 return $this->getResponse(['message' => 'Could no update event status'], ResponseInterface::HTTP_INTERNAL_SERVER_ERROR);
             }
 
             return $this->getResponse(['message' => 'success', 'data' => $model->find($id)]);
-
         } catch (Exception $ex) {
-            return $this->getResponse(['message' => 'Error updating event status'],ResponseInterface::HTTP_INTERNAL_SERVER_ERROR);
+            return $this->getResponse(['message' => 'Error updating event status'], ResponseInterface::HTTP_INTERNAL_SERVER_ERROR);
         }
     }
-
 }

@@ -1,4 +1,10 @@
-import { AfterViewChecked, ChangeDetectorRef, Component, OnInit, OnDestroy } from '@angular/core';
+import {
+  AfterViewChecked,
+  ChangeDetectorRef,
+  Component,
+  OnInit,
+  OnDestroy,
+} from '@angular/core';
 import { BreakpointObserver, Breakpoints } from '@angular/cdk/layout';
 import { Observable, Subject } from 'rxjs';
 import { map, shareReplay, takeUntil } from 'rxjs/operators';
@@ -16,9 +22,11 @@ import { LogoutWarningDialogComponent } from './logout-warning-dialog/logout-war
 @Component({
   selector: 'app-admin-layout',
   templateUrl: './admin-layout.component.html',
-  styleUrls: ['./admin-layout.component.scss']
+  styleUrls: ['./admin-layout.component.scss'],
 })
-export class AdminLayoutComponent implements OnInit, AfterViewChecked, OnDestroy {
+export class AdminLayoutComponent
+  implements OnInit, AfterViewChecked, OnDestroy
+{
   dashMenu: IMenu[] = [];
   isDarkTheme: boolean = false;
   isFullScreen: boolean = false;
@@ -30,7 +38,12 @@ export class AdminLayoutComponent implements OnInit, AfterViewChecked, OnDestroy
   private tokenExpirationTimeout: any;
   private dialogShown = false;
   private isLoggingOut = false;
-  private readonly ACTIVITY_EVENTS = ['mousemove', 'keydown', 'click', 'scroll'];
+  private readonly ACTIVITY_EVENTS = [
+    'mousemove',
+    'keydown',
+    'click',
+    'scroll',
+  ];
   private onUserActivityBound = this.onUserActivity.bind(this);
 
   // Session timeout configuration (in milliseconds)
@@ -38,10 +51,12 @@ export class AdminLayoutComponent implements OnInit, AfterViewChecked, OnDestroy
   private readonly TOKEN_WARNING_TIME = 5 * 60 * 1000; // 5 minutes before logout
   private readonly SILENT_REFRESH_LEAD = 60 * 1000; // renew 1 minute before the access token expires
 
-  isHandset$: Observable<boolean> = this.breakpointObserver.observe(Breakpoints.Handset).pipe(
-    map(result => result.matches),
-    shareReplay()
-  );
+  isHandset$: Observable<boolean> = this.breakpointObserver
+    .observe(Breakpoints.Handset)
+    .pipe(
+      map((result) => result.matches),
+      shareReplay(),
+    );
 
   constructor(
     private breakpointObserver: BreakpointObserver,
@@ -54,7 +69,7 @@ export class AdminLayoutComponent implements OnInit, AfterViewChecked, OnDestroy
     private menuService: MenuService,
     private dialog: MatDialog,
     private tokenService: TokenService,
-    private router: Router
+    private router: Router,
   ) {}
 
   ngOnInit(): void {
@@ -67,7 +82,7 @@ export class AdminLayoutComponent implements OnInit, AfterViewChecked, OnDestroy
   ngAfterViewChecked(): void {
     this.loaderService.isLoading$
       .pipe(takeUntil(this.destroy$))
-      .subscribe(resp => this.loader = resp);
+      .subscribe((resp) => (this.loader = resp));
     this.cdr.detectChanges();
   }
 
@@ -90,7 +105,9 @@ export class AdminLayoutComponent implements OnInit, AfterViewChecked, OnDestroy
 
   toggleFullScreen(): void {
     this.isFullScreen = !this.isFullScreen;
-    this.isFullScreen ? document.documentElement.requestFullscreen() : document.exitFullscreen();
+    this.isFullScreen
+      ? document.documentElement.requestFullscreen()
+      : document.exitFullscreen();
   }
 
   printScreen(): void {
@@ -110,15 +127,18 @@ export class AdminLayoutComponent implements OnInit, AfterViewChecked, OnDestroy
     const container = this.overlay.getContainerElement();
     if (this.isDarkTheme) {
       container.classList.add('dark-theme-mode');
+      document.documentElement.setAttribute('data-theme', 'dark');
     } else {
       container.classList.remove('dark-theme-mode');
+      document.documentElement.setAttribute('data-theme', 'light');
     }
   }
 
   private initializeUser(): void {
-    this.auth.user()
+    this.auth
+      .user()
       .pipe(takeUntil(this.destroy$))
-      .subscribe(user => {
+      .subscribe((user) => {
         if (user) {
           this.user = user;
           this.setLogoutTimerFromToken();
@@ -127,11 +147,12 @@ export class AdminLayoutComponent implements OnInit, AfterViewChecked, OnDestroy
   }
 
   private loadMenuData(): void {
-    this.menuService.getMenu()
+    this.menuService
+      .getMenu()
       .pipe(takeUntil(this.destroy$))
       .subscribe({
-        next: resp => this.dashMenu = resp.data,
-        error: err => console.error('Failed to load menu:', err)
+        next: (resp) => (this.dashMenu = resp.data),
+        error: (err) => console.error('Failed to load menu:', err),
       });
   }
 
@@ -150,13 +171,13 @@ export class AdminLayoutComponent implements OnInit, AfterViewChecked, OnDestroy
   // ============================================================================
 
   private attachActivityListeners(): void {
-    this.ACTIVITY_EVENTS.forEach(event => {
+    this.ACTIVITY_EVENTS.forEach((event) => {
       document.addEventListener(event, this.onUserActivityBound);
     });
   }
 
   private removeActivityListeners(): void {
-    this.ACTIVITY_EVENTS.forEach(event => {
+    this.ACTIVITY_EVENTS.forEach((event) => {
       document.removeEventListener(event, this.onUserActivityBound);
     });
   }
@@ -185,7 +206,11 @@ export class AdminLayoutComponent implements OnInit, AfterViewChecked, OnDestroy
   }
 
   private handleInactivityLogout(): void {
-    this.toast.toastNotification('warning', 'Session Expired', 'You have been logged out due to inactivity.');
+    this.toast.toastNotification(
+      'warning',
+      'Session Expired',
+      'You have been logged out due to inactivity.',
+    );
     this.performLogout();
   }
 
@@ -205,14 +230,16 @@ export class AdminLayoutComponent implements OnInit, AfterViewChecked, OnDestroy
     const decodedToken = this.tokenService.decode(token);
     if (!decodedToken?.exp) return;
 
-    const timeUntilExpiration = this.calculateTimeUntilExpiration(decodedToken.exp);
+    const timeUntilExpiration = this.calculateTimeUntilExpiration(
+      decodedToken.exp,
+    );
 
     // With a refresh token, renew quietly shortly before expiry. Idle users are still
     // logged out by the inactivity timer.
     if (this.tokenService.getRefreshToken()) {
       this.tokenExpirationTimeout = setTimeout(
         () => this.silentRefresh(),
-        Math.max(timeUntilExpiration - this.SILENT_REFRESH_LEAD, 0)
+        Math.max(timeUntilExpiration - this.SILENT_REFRESH_LEAD, 0),
       );
       return;
     }
@@ -227,15 +254,20 @@ export class AdminLayoutComponent implements OnInit, AfterViewChecked, OnDestroy
 
   private silentRefresh(): void {
     this.tokenExpirationTimeout = null;
-    this.auth.refreshToken()
+    this.auth
+      .refreshToken()
       .pipe(takeUntil(this.destroy$))
       .subscribe({
         next: () => this.setLogoutTimerFromToken(),
         error: () => {
           // Refresh token expired or revoked (e.g. password changed elsewhere)
-          this.toast.toastNotification('warning', 'Session Expired', 'Your session has expired. Please login again.');
+          this.toast.toastNotification(
+            'warning',
+            'Session Expired',
+            'Your session has expired. Please login again.',
+          );
           this.performLogout();
-        }
+        },
       });
   }
 
@@ -268,13 +300,14 @@ export class AdminLayoutComponent implements OnInit, AfterViewChecked, OnDestroy
       disableClose: true,
       data: {
         timeUntilLogout: secondsUntilLogout,
-        onRenew: () => this.renewToken()
-      }
+        onRenew: () => this.renewToken(),
+      },
     });
 
-    dialogRef.afterClosed()
+    dialogRef
+      .afterClosed()
       .pipe(takeUntil(this.destroy$))
-      .subscribe(result => {
+      .subscribe((result) => {
         this.dialogShown = false;
         if (result?.action === 'logout') {
           this.performLogout();
@@ -287,11 +320,16 @@ export class AdminLayoutComponent implements OnInit, AfterViewChecked, OnDestroy
   // ============================================================================
 
   private renewToken(): void {
-    this.auth.refreshToken()
+    this.auth
+      .refreshToken()
       .pipe(takeUntil(this.destroy$))
       .subscribe({
         next: () => {
-          this.toast.toastNotification('success', 'Session Renewed', 'Your session has been extended.');
+          this.toast.toastNotification(
+            'success',
+            'Session Renewed',
+            'Your session has been extended.',
+          );
           this.resetSessionTimers();
         },
         error: (error) => {
@@ -303,16 +341,24 @@ export class AdminLayoutComponent implements OnInit, AfterViewChecked, OnDestroy
               const currentTime = Math.floor(Date.now() / 1000);
               if (decodedToken.exp > currentTime) {
                 // Token is still valid, just show error
-                this.toast.toastNotification('danger', 'Session Renewal Failed', 'Unable to renew session. Please try again later.');
+                this.toast.toastNotification(
+                  'danger',
+                  'Session Renewal Failed',
+                  'Unable to renew session. Please try again later.',
+                );
                 this.resetSessionTimers(); // Re-schedule the warning
                 return;
               }
             }
           }
           // Token is expired or invalid, logout
-          this.toast.toastNotification('danger', 'Session Expired', 'Your session has expired. Please login again.');
+          this.toast.toastNotification(
+            'danger',
+            'Session Expired',
+            'Your session has expired. Please login again.',
+          );
           this.performLogout();
-        }
+        },
       });
   }
 
@@ -339,7 +385,11 @@ export class AdminLayoutComponent implements OnInit, AfterViewChecked, OnDestroy
   }
 
   private redirectToLogin(): void {
-    this.toast.toastNotification('success', '', 'You have been logged out successfully.');
+    this.toast.toastNotification(
+      'success',
+      '',
+      'You have been logged out successfully.',
+    );
     setTimeout(() => {
       this.router.navigate(['/auth/login']);
     }, 500);

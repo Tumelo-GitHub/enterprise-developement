@@ -5,9 +5,9 @@
 .service-types-section {
   width: 100%;
   padding: 24px;
-  background-color: var(--surface-2, #f8f9fa);
+  background-color: var(--surface-2, #f5f8f8);
   border-radius: 8px;
-  border: 1px solid var(--border, #e0e0e0);
+  border: 1px solid var(--border, #dce6e6);
 
   .section-title {
     display: flex;
@@ -19,7 +19,7 @@
     color: var(--text, #333);
 
     mat-icon {
-      color: #667eea;
+      color: #086868;
       font-size: 24px;
       width: 24px;
       height: 24px;
@@ -40,12 +40,12 @@
     .service-type-item {
       background-color: var(--surface, white);
       border-radius: 8px;
-      border: 2px solid var(--border, #e0e0e0);
+      border: 2px solid var(--border, #dce6e6);
       transition: all 0.2s ease;
       
       &:hover {
-        border-color: #667eea;
-        box-shadow: 0 2px 4px rgba(102, 126, 234, 0.1);
+        border-color: #086868;
+        box-shadow: 0 2px 4px rgba(8, 104, 104, 0.1);
       }
 
       .service-type-checkbox {
@@ -80,16 +80,16 @@
 
       // Selected state styling
       &:has(.mat-checkbox-checked) {
-        border-color: #667eea;
-        background-color: rgba(102, 126, 234, 0.05);
+        border-color: #086868;
+        background-color: rgba(8, 104, 104, 0.05);
 
         .service-type-name {
-          color: #667eea;
+          color: #086868;
           font-weight: 600;
         }
 
         .service-type-icon {
-          color: #667eea;
+          color: #086868;
         }
       }
     }
@@ -110,7 +110,7 @@
     margin-top: 12px;
     font-size: 12px;
     display: block;
-    color: #f44336;
+    color: #d93b3b;
   }
 
   @media (max-width: 768px) {
@@ -130,7 +130,7 @@
     }
 
     &.mat-checkbox-checked .mat-checkbox-background {
-      background-color: #667eea;
+      background-color: #086868;
     }
   }
 }

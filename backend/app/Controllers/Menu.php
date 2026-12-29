@@ -77,20 +77,6 @@ class Menu extends BaseController
                         ]
                     ],
                     [
-                        "route" => "timesheet",
-                        "name" => "Timesheet",
-                        "type" => "link"
-                    ],
-                    [
-                        "route" => "timesheet-manager",
-                        "name" => "Timesheet Setup",
-                        "type" => "link",
-                        "permissions" => [
-                            "only" => ["admin"],
-                            "except" => []
-                        ]
-                    ],
-                    [
                         "route" => "users",
                         "name" => "Users",
                         "type" => "link",
@@ -100,10 +86,9 @@ class Menu extends BaseController
                         ]
                     ]
                 ],
-                // Open to all roles: consultants need Timesheet. Each child carries its own rule.
                 "permissions" => [
                     "only" => [],
-                    "except" => []
+                    "except" => ["consultant"]
                 ]
             ],
             // [
@@ -135,6 +120,33 @@ class Menu extends BaseController
             //         "except" => ""
             //     ]
             // ],
+            [
+                "route" => "assessments",
+                "name" => "Assessments",
+                "type" => "link",
+                "icon" => "fact_check",
+                "children" => [
+                    [
+                        "route" => "events",
+                        "name" => "Events",
+                        "type" => "link"
+                    ],
+                    [
+                        "route" => "business",
+                        "name" => "Business Assessment",
+                        "type" => "link"
+                    ],
+                    [
+                        "route" => "types",
+                        "name" => "Types and Categories",
+                        "type" => "link"
+                    ],
+                ],
+                "permissions" => [
+                    "only" => [],
+                    "except" => ["consultant"]
+                ]
+            ],
             [
                 "route" => "support",
                 "name" => "Business Support",
