@@ -1,0 +1,520 @@
+openapi: 3.0.3
+info:
+  title: Naswenda Business Assessment API
+  version: 0.3.0
+  description: |
+    Covers the business assessment dashboard, detail page and questionnaire.
+    For these paths it replaces v0.2.0. Event, programme, SMME and BDSP paths stay as in v0.2.0.
+
+    GENERAL RULES
+    1. Success bodies are {message?, data}. Error bodies always have a readable message.
+    2. Send real JSON types: ids, versions and percentages as numbers, yes/no as true/false.
+       MySQL often returns "1" and "0" as text, and the frontend reads the text "0" as true.
+    3. Empty section data must be {} and not []. PHP encodes an empty array as [].
+    4. Empty answers are null. Date-times are ISO 8601 with an offset.
+
+    ASSESSMENTS
+    5. When an event becomes Scheduled, create one Business Assessment for it (status Draft),
+       with all 17 sections. An event must never have two.
+    6. Draft to InProgress: set started_at if empty. This also happens on the first section save.
+    7. To Completed: only if all 17 sections are complete, otherwise 400. Set ended_at.
+    8. Completed to InProgress: clear ended_at. Any status to Draft: clear both dates, keep answers.
+
+    SECTIONS
+    9. Saving replaces the data of that one section. Drafts may be incomplete.
+    10. version starts at 1 and goes up by 1 on each save. If the version sent is not the current
+        one, return 409 and save nothing.
+    11. If the assessment is Completed, saving returns 409.
+    12. mark_complete true with a required answer missing returns 400.
+        Required: business_name (business_details) and conclusion (conclusion).
+    13. Until business_details is first saved, fill it from the SMME record where possible.
+    14. GP, GP %, NP, NP %, total ownership and missing equipment are calculated, never sent.
+
+    ACCESS
+    15. Staff and admin see all assessments. A consultant sees only their own, otherwise 403.
+    16. Shareholder id_number and race are sensitive under POPIA: encrypt id_number, keep both
+        out of logs, and leave them out of lists and exports.
+
+    TO CONFIRM WITH THE TEAM
+    - Rule 5, and how a logged-in consultant is matched to a BDSP employee (assessor.id).
+    - assessor_rating and needs_support are not in the Word questionnaire and may be removed.
+    - score, checks and scorecard have no rules yet. Return null, zeros and [].
+servers:
+  - url: /api
+security:
+  - bearerAuth: []
+paths:
+  /assessment/assessments:
+    get:
+      operationId: listAssessments
+      summary: Dashboard list. The frontend sends per_page=100
+      parameters:
+        - { name: q, in: query, description: Business name, schema: { type: string } }
+        - { name: assessor_id, in: query, schema: { type: integer } }
+        - { name: status, in: query, schema: { $ref: '#/components/schemas/AssessmentStatus' } }
+        - { name: page, in: query, schema: { type: integer, minimum: 1, default: 1 } }
+        - { name: per_page, in: query, schema: { type: integer, minimum: 1, maximum: 100, default: 100 } }
+      responses:
+        '200':
+          description: OK
+          content:
+            application/json:
+              schema:
+                type: object
+                required: [data, meta]
+                properties:
+                  data: { type: array, items: { $ref: '#/components/schemas/Assessment' } }
+                  meta:
+                    type: object
+                    required: [page, per_page, total]
+                    properties:
+                      page: { type: integer }
+                      per_page: { type: integer }
+                      total: { type: integer }
+        default: { $ref: '#/components/responses/Error' }
+  /assessment/assessments/{id}:
+    parameters:
+      - $ref: '#/components/parameters/Id'
+    get:
+      operationId: getAssessment
+      summary: Detail page. 404 if not found
+      responses:
+        '200': { $ref: '#/components/responses/Assessment' }
+        default: { $ref: '#/components/responses/Error' }
+  /assessment/assessments/{id}/status:
+    parameters:
+      - $ref: '#/components/parameters/Id'
+    post:
+      operationId: updateAssessmentStatus
+      summary: Change status. See rules 6 to 8
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [status]
+              properties:
+                status: { $ref: '#/components/schemas/AssessmentStatus' }
+      responses:
+        '200': { $ref: '#/components/responses/Assessment' }
+        default: { $ref: '#/components/responses/Error' }
+  /assessment/assessments/{id}/sections:
+    parameters:
+      - $ref: '#/components/parameters/Id'
+    get:
+      operationId: listSections
+      summary: All 17 sections in number order, without answers
+      responses:
+        '200':
+          description: OK
+          content:
+            application/json:
+              schema:
+                type: object
+                required: [data]
+                properties:
+                  data:
+                    type: array
+                    minItems: 17
+                    maxItems: 17
+                    items: { $ref: '#/components/schemas/SectionSummary' }
+        default: { $ref: '#/components/responses/Error' }
+  /assessment/assessments/{id}/sections/{key}:
+    parameters:
+      - $ref: '#/components/parameters/Id'
+      - name: key
+        in: path
+        required: true
+        schema: { $ref: '#/components/schemas/SectionKey' }
+    get:
+      operationId: getSection
+      summary: One section with its answers
+      responses:
+        '200': { $ref: '#/components/responses/Section' }
+        default: { $ref: '#/components/responses/Error' }
+    put:
+      operationId: saveSection
+      summary: Save one section. See rules 9 to 12
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [data, mark_complete, version]
+              properties:
+                data: { $ref: '#/components/schemas/SectionData' }
+                mark_complete: { type: boolean }
+                version: { type: integer, minimum: 1 }
+            example:
+              data: { risks: Reliance on one large customer, assessor_rating: 2, needs_support: true }
+              mark_complete: true
+              version: 1
+      responses:
+        '200': { $ref: '#/components/responses/Section' }
+        default: { $ref: '#/components/responses/Error' }
+components:
+  securitySchemes:
+    bearerAuth: { type: http, scheme: bearer }
+  parameters:
+    Id: { name: id, in: path, required: true, description: Assessment id (not the event id), schema: { type: integer } }
+  responses:
+    Assessment:
+      description: OK
+      content:
+        application/json:
+          schema:
+            type: object
+            required: [data]
+            properties:
+              data: { $ref: '#/components/schemas/Assessment' }
+    Section:
+      description: OK
+      content:
+        application/json:
+          schema:
+            type: object
+            required: [data]
+            properties:
+              data: { $ref: '#/components/schemas/Section' }
+    Error:
+      description: 400 invalid, 401 not logged in, 403 not allowed, 404 not found, 409 conflict
+      content:
+        application/json:
+          schema:
+            type: object
+            required: [message]
+            properties:
+              message: { type: string }
+              errors:
+                type: object
+                description: One message per field, as BaseController already returns
+                additionalProperties: { type: string }
+          example: { message: Someone else changed this section. Reload before saving. }
+  schemas:
+    AssessmentStatus: { type: string, enum: [Draft, InProgress, Completed] }
+    Ref:
+      type: object
+      required: [id, name]
+      properties:
+        id: { type: integer }
+        name: { type: string }
+    Progress:
+      type: object
+      required: [completed, total, percent]
+      properties:
+        completed: { type: integer }
+        total: { type: integer }
+        percent: { type: integer, minimum: 0, maximum: 100 }
+    Assessment:
+      type: object
+      required: [id, event_id, smme, type, category, assessor, status, score, date, started_at,
+        ended_at, summary, notes, checks, section_progress, scorecard]
+      properties:
+        id: { type: integer }
+        event_id: { type: integer }
+        smme: { $ref: '#/components/schemas/Ref' }
+        type: { $ref: '#/components/schemas/Ref' }
+        category: { type: object, nullable: true, allOf: [{ $ref: '#/components/schemas/Ref' }] }
+        assessor:
+          description: 'If nobody is assigned, return {id: 0, name: Not assigned yet}'
+          allOf: [{ $ref: '#/components/schemas/Ref' }]
+        status: { $ref: '#/components/schemas/AssessmentStatus' }
+        score: { type: integer, nullable: true }
+        date: { type: string, format: date, description: The event's assessment_date }
+        started_at: { type: string, format: date-time, nullable: true }
+        ended_at: { type: string, format: date-time, nullable: true }
+        summary: { type: string, nullable: true }
+        notes: { type: string, nullable: true }
+        checks: { $ref: '#/components/schemas/Progress' }
+        section_progress:
+          description: Sections marked complete. total is 17
+          allOf: [{ $ref: '#/components/schemas/Progress' }]
+        scorecard:
+          type: array
+          items:
+            type: object
+            required: [category, weight, score]
+            properties:
+              category: { type: string }
+              weight: { type: integer }
+              score: { type: integer, nullable: true }
+    SectionKey:
+      type: string
+      description: In display order, numbered 1 to 17
+      enum:
+        - business_details
+        - ownership_partnerships
+        - history_vision
+        - industry
+        - products_services
+        - customer_relationship
+        - sales_marketing
+        - premises_assets
+        - operations
+        - owner_hr
+        - finances
+        - sponsor_relationship
+        - legal_environment
+        - business_risk
+        - swot_growth
+        - further_support
+        - conclusion
+    SectionSummary:
+      type: object
+      required: [key, number, title, is_complete]
+      properties:
+        key: { $ref: '#/components/schemas/SectionKey' }
+        number: { type: integer, minimum: 1, maximum: 17 }
+        title: { type: string }
+        is_complete: { type: boolean }
+    Section:
+      allOf:
+        - $ref: '#/components/schemas/SectionSummary'
+        - type: object
+          required: [data, version]
+          properties:
+            data: { $ref: '#/components/schemas/SectionData' }
+            version: { type: integer, minimum: 1 }
+    SectionData:
+      type: object
+      description: The fields depend on the section key. Use the schema named data_ plus the key
+      additionalProperties: true
+
+    # Shared answer types
+    Text: { type: string, nullable: true }
+    YesNo: { type: boolean, nullable: true }
+    Percent: { type: number, minimum: 0, maximum: 100, nullable: true }
+    Money: { type: number, minimum: 0, nullable: true }
+    Rating: { type: integer, minimum: 1, maximum: 5, nullable: true }
+    Goals:
+      type: array
+      items:
+        type: object
+        properties:
+          goal: { $ref: '#/components/schemas/Text' }
+          challenge: { $ref: '#/components/schemas/Text' }
+
+    # Answers for each section
+    data_business_details:
+      type: object
+      properties:
+        business_name: { $ref: '#/components/schemas/Text' }
+        business_sector: { $ref: '#/components/schemas/Text' }
+        trading_name: { $ref: '#/components/schemas/Text' }
+        registration_number: { $ref: '#/components/schemas/Text' }
+        vat_number: { $ref: '#/components/schemas/Text' }
+        business_owners: { type: array, items: { type: string } }
+        landline: { $ref: '#/components/schemas/Text' }
+        mobile: { $ref: '#/components/schemas/Text' }
+        email: { type: string, format: email, nullable: true }
+        web_address: { type: string, format: uri, nullable: true }
+        physical_address: { $ref: '#/components/schemas/Text' }
+        core_business: { $ref: '#/components/schemas/Text' }
+        employee_count: { type: integer, minimum: 0, nullable: true }
+        operations_start_month: { type: string, pattern: '^\d{4}-\d{2}$', nullable: true }
+        accreditations: { $ref: '#/components/schemas/Text' }
+        bbbee_level: { type: string, nullable: true, enum: ['1', '2', '3', '4', '5', '6', '7', '8', non_compliant, null] }
+        enterprise_size: { type: string, nullable: true, enum: [eme, qse, generic, null] }
+        black_ownership_pct: { $ref: '#/components/schemas/Percent' }
+        black_women_ownership_pct: { $ref: '#/components/schemas/Percent' }
+        youth_ownership_pct: { $ref: '#/components/schemas/Percent' }
+    data_ownership_partnerships:
+      type: object
+      properties:
+        owners: { $ref: '#/components/schemas/Text' }
+        advisors: { $ref: '#/components/schemas/Text' }
+        partnerships: { $ref: '#/components/schemas/Text' }
+        shareholders:
+          type: array
+          items:
+            type: object
+            properties:
+              name: { $ref: '#/components/schemas/Text' }
+              id_number: { $ref: '#/components/schemas/Text' }
+              race: { type: string, nullable: true, enum: [black, white, null] }
+              gender: { type: string, nullable: true, enum: [F, M, null] }
+              youth: { $ref: '#/components/schemas/YesNo' }
+              plwd: { $ref: '#/components/schemas/YesNo' }
+              ownership_pct: { $ref: '#/components/schemas/Percent' }
+        assessor_rating: { $ref: '#/components/schemas/Rating' }
+        needs_support: { $ref: '#/components/schemas/YesNo' }
+    data_history_vision:
+      type: object
+      properties:
+        history: { $ref: '#/components/schemas/Text' }
+        vision: { $ref: '#/components/schemas/Text' }
+        goals_customers: { $ref: '#/components/schemas/Goals' }
+        goals_advantage: { $ref: '#/components/schemas/Goals' }
+        goals_financial: { $ref: '#/components/schemas/Goals' }
+        milestone_near: { $ref: '#/components/schemas/Text' }
+        milestone_medium: { $ref: '#/components/schemas/Text' }
+        milestone_long: { $ref: '#/components/schemas/Text' }
+        barriers:
+          type: array
+          items:
+            type: object
+            properties:
+              barrier: { $ref: '#/components/schemas/Text' }
+        assessor_rating: { $ref: '#/components/schemas/Rating' }
+        needs_support: { $ref: '#/components/schemas/YesNo' }
+    data_industry:
+      type: object
+      properties:
+        value_drivers:
+          type: array
+          items:
+            type: object
+            properties:
+              driver: { $ref: '#/components/schemas/Text' }
+              comment: { $ref: '#/components/schemas/Text' }
+        rivalry: { $ref: '#/components/schemas/Text' }
+        new_entrants: { $ref: '#/components/schemas/Text' }
+        buyer_power: { $ref: '#/components/schemas/Text' }
+        supplier_power: { $ref: '#/components/schemas/Text' }
+        substitutes: { $ref: '#/components/schemas/Text' }
+        assessor_rating: { $ref: '#/components/schemas/Rating' }
+        needs_support: { $ref: '#/components/schemas/YesNo' }
+    data_products_services:
+      type: object
+      properties:
+        customer_value: { $ref: '#/components/schemas/Text' }
+        customer_problems: { $ref: '#/components/schemas/Text' }
+        products:
+          type: array
+          items:
+            type: object
+            properties:
+              product: { $ref: '#/components/schemas/Text' }
+              sales_pct: { $ref: '#/components/schemas/Percent' }
+              key_customers: { $ref: '#/components/schemas/Text' }
+              key_competitors: { $ref: '#/components/schemas/Text' }
+              sales_trend: { type: string, nullable: true, enum: [increasing, decreasing, static, null] }
+              trend_reason: { $ref: '#/components/schemas/Text' }
+        future_products: { $ref: '#/components/schemas/Text' }
+        assessor_rating: { $ref: '#/components/schemas/Rating' }
+        needs_support: { $ref: '#/components/schemas/YesNo' }
+    data_customer_relationship:
+      type: object
+      properties:
+        customer_satisfaction: { $ref: '#/components/schemas/Text' }
+        relationship_now: { $ref: '#/components/schemas/Text' }
+        assessor_rating: { $ref: '#/components/schemas/Rating' }
+        needs_support: { $ref: '#/components/schemas/YesNo' }
+    data_sales_marketing:
+      type: object
+      properties:
+        lead_conversion: { $ref: '#/components/schemas/Text' }
+        customer_growth: { $ref: '#/components/schemas/Text' }
+        business_development: { $ref: '#/components/schemas/Text' }
+        customer_awareness: { $ref: '#/components/schemas/Text' }
+        marketing_plan: { $ref: '#/components/schemas/Text' }
+        assessor_rating: { $ref: '#/components/schemas/Rating' }
+        needs_support: { $ref: '#/components/schemas/YesNo' }
+    data_premises_assets:
+      type: object
+      properties:
+        operating_location: { $ref: '#/components/schemas/Text' }
+        premises_type: { type: string, nullable: true, enum: [office, warehouse, home, other, null] }
+        premises_tenure: { type: string, nullable: true, enum: [rented, owned, null] }
+        lease_period: { $ref: '#/components/schemas/Text' }
+        equipment_needed: { $ref: '#/components/schemas/Text' }
+        has_all_equipment: { $ref: '#/components/schemas/YesNo' }
+        equipment:
+          type: array
+          items:
+            type: object
+            properties:
+              item: { $ref: '#/components/schemas/Text' }
+              available: { $ref: '#/components/schemas/YesNo' }
+        assessor_rating: { $ref: '#/components/schemas/Rating' }
+        needs_support: { $ref: '#/components/schemas/YesNo' }
+    data_operations:
+      type: object
+      properties:
+        business_processes: { $ref: '#/components/schemas/Text' }
+        processes_documented: { $ref: '#/components/schemas/Text' }
+        quality_management: { $ref: '#/components/schemas/Text' }
+        assessor_rating: { $ref: '#/components/schemas/Rating' }
+        needs_support: { $ref: '#/components/schemas/YesNo' }
+    data_owner_hr:
+      type: object
+      properties:
+        senior_members:
+          type: array
+          items:
+            type: object
+            properties:
+              name: { $ref: '#/components/schemas/Text' }
+              qualifications: { $ref: '#/components/schemas/Text' }
+              experience: { $ref: '#/components/schemas/Text' }
+        employees: { $ref: '#/components/schemas/Text' }
+        org_structure: { $ref: '#/components/schemas/Text' }
+        job_descriptions: { $ref: '#/components/schemas/Text' }
+        staff_cost_benefit: { $ref: '#/components/schemas/Text' }
+        employee_training: { $ref: '#/components/schemas/Text' }
+        employee_profile: { $ref: '#/components/schemas/Text' }
+        assessor_rating: { $ref: '#/components/schemas/Rating' }
+        needs_support: { $ref: '#/components/schemas/YesNo' }
+    data_finances:
+      type: object
+      properties:
+        afs_received: { $ref: '#/components/schemas/YesNo' }
+        financial_position: { type: string, nullable: true, enum: [break_even, profit, loss, null] }
+        financial_comment: { $ref: '#/components/schemas/Text' }
+        financials:
+          type: array
+          items:
+            type: object
+            properties:
+              year: { type: integer, minimum: 1900, maximum: 2100, nullable: true }
+              turnover: { $ref: '#/components/schemas/Money' }
+              cos: { $ref: '#/components/schemas/Money' }
+              expenses: { $ref: '#/components/schemas/Money' }
+        assessor_rating: { $ref: '#/components/schemas/Rating' }
+        needs_support: { $ref: '#/components/schemas/YesNo' }
+    data_sponsor_relationship:
+      type: object
+      properties:
+        sponsor_work: { $ref: '#/components/schemas/Text' }
+        service_users: { $ref: '#/components/schemas/Text' }
+        main_bank: { $ref: '#/components/schemas/Text' }
+        credit_facilities: { $ref: '#/components/schemas/Text' }
+        assessor_rating: { $ref: '#/components/schemas/Rating' }
+        needs_support: { $ref: '#/components/schemas/YesNo' }
+    data_legal_environment:
+      type: object
+      properties:
+        regulatory_compliance: { $ref: '#/components/schemas/Text' }
+        industry_regulations: { $ref: '#/components/schemas/Text' }
+        legal_documents: { $ref: '#/components/schemas/Text' }
+        ip_protection: { $ref: '#/components/schemas/Text' }
+        legal_challenges: { $ref: '#/components/schemas/Text' }
+        assessor_rating: { $ref: '#/components/schemas/Rating' }
+        needs_support: { $ref: '#/components/schemas/YesNo' }
+    data_business_risk:
+      type: object
+      properties:
+        risks: { $ref: '#/components/schemas/Text' }
+        assessor_rating: { $ref: '#/components/schemas/Rating' }
+        needs_support: { $ref: '#/components/schemas/YesNo' }
+    data_swot_growth:
+      type: object
+      properties:
+        strengths: { $ref: '#/components/schemas/Text' }
+        weaknesses: { $ref: '#/components/schemas/Text' }
+        opportunities: { $ref: '#/components/schemas/Text' }
+        threats: { $ref: '#/components/schemas/Text' }
+        assessor_rating: { $ref: '#/components/schemas/Rating' }
+        needs_support: { $ref: '#/components/schemas/YesNo' }
+    data_further_support:
+      type: object
+      properties:
+        credit_support: { $ref: '#/components/schemas/Text' }
+        growth_phase: { $ref: '#/components/schemas/Text' }
+    data_conclusion:
+      type: object
+      properties:
+        conclusion: { $ref: '#/components/schemas/Text' }
+# END of contract
