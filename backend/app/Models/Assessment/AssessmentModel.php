@@ -4,9 +4,16 @@ namespace App\Models\Assessment;
 
 use CodeIgniter\Model;
 
+enum AssessmentStatus: string {
+    case Draft = 'Draft';
+    case InProgress = 'InProgress';
+    case Completed = 'Completed';
+};
+
 class AssessmentModel extends Model
 {
     protected $table = 'assessment_form';
+    protected $allowedFields = ['status'];
 
     public function getAll(array $filters = [])
     {
@@ -42,4 +49,5 @@ class AssessmentModel extends Model
             ->where('assessment_form.id', $id)
             ->first();
     }
+
 }

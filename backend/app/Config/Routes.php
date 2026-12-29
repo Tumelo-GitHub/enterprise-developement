@@ -167,6 +167,7 @@ $routes->group('api', ['namespace' => 'App\Controllers', 'filter' => 'staff'], s
     $routes->post('assessment/events/(:num)', 'Assessment\AssessmentEvent::update/$1');
 
     // Assessment
+    $routes->post('assessment/assessment/(:num)/status', "Assessment\Assessment::updateStatus/$1");
     $routes->get('assessment/assessment/(:num)', "Assessment\Assessment::getAssessmentById/$1");
     $routes->get('assessment/assessment', "Assessment\Assessment::getAll");
 });

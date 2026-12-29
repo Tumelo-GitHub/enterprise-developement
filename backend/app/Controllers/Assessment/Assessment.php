@@ -4,6 +4,7 @@ namespace App\Controllers\Assessment;
 
 use App\Controllers\BaseController;
 use App\Models\Assessment\AssessmentModel;
+use App\Models\Assessment\AssessmentStatus;
 
 use CodeIgniter\HTTP\ResponseInterface;
 use Exception;
@@ -42,6 +43,30 @@ class Assessment extends BaseController
         return $this->response
             ->setStatusCode(ResponseInterface::HTTP_OK)
             ->setJSON(['data' => $data]);
+    }
+
+    public function updateStatus(string $id)
+    {
+        $model = new AssessmentModel();
+        $data = $this->request->getJSON(true) ?? [];
+
+        $status = AssessmentStatus::tryFrom($data['status']);
+
+        if ($status === null) {
+            return $this->response
+                ->setStatusCode(404)
+                ->setJSON(['message' => 'Missing or invalid status']);
+        }
+
+        if ($model->find($id) === null) {
+            return $this->response
+                ->setStatusCode(404)
+                ->setJSON(['message' => 'Assessment not found']);
+        }
+
+        $model->update($id, ['status' => $status->value]);
+
+        return $this->response->setJSON(['data'=> $this->formatAssessment($model->getById($id))]);
     }
 
     private function formatAssessment(array $row)
