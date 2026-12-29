@@ -64,7 +64,7 @@ class AssessmentEventModel extends Model
 
         $assessments = $db->query(
             'SELECT a.*, s.smme_name, p.programme_name
-            FROM assessment a
+            FROM assessment_event a
             JOIN smme s ON s.id = a.smme
             JOIN programme p ON p.id = a.programme
             '
