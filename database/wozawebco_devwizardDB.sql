@@ -1612,6 +1612,7 @@ CREATE TABLE IF NOT EXISTS `assessment_section` (
   `id` int(11) NOT NULL AUTO_INCREMENT,
   `template_id` int(11) NOT NULL,
   `section_no` int(11) NOT NULL,
+  `section_key` VARCHAR(50) NOT NULL
   `title` varchar(150) NOT NULL,
   PRIMARY KEY (`id`),
   UNIQUE KEY `uq_section_no` (`template_id`, `section_no`),

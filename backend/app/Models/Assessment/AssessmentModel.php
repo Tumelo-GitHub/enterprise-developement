@@ -4,7 +4,8 @@ namespace App\Models\Assessment;
 
 use CodeIgniter\Model;
 
-enum AssessmentStatus: string {
+enum AssessmentStatus: string
+{
     case Draft = 'Draft';
     case InProgress = 'InProgress';
     case Completed = 'Completed';
@@ -50,4 +51,21 @@ class AssessmentModel extends Model
             ->first();
     }
 
+    public function getSectionSummary(string $id)
+    {
+        $template = $this
+            ->select('template_id')
+            ->where('id', $id)
+            ->first();
+
+        if($template === null){
+            return null;
+        }
+
+        return $this->db->table('assessment_section')
+            ->where('template_id', $template['template_id'])
+            ->orderBy('section_no')
+            ->get()
+            ->getResultArray();
+    }
 }
