@@ -103,6 +103,30 @@ class Assessment extends BaseController
             ->setJSON(['data' => $section]);
     }
 
+    public function saveSection(string $id, string $key)
+    {
+        $model = new AssessmentModel();
+        $data = $this->request->getJSON(true) ?? [];
+
+        $result = $model->saveSection($id, $key, $data);
+
+        // if ($result === null) {
+        //     return $this->response
+        //         ->setStatusCode(ResponseInterface::HTTP_NOT_FOUND)
+        //         ->setJSON(['message' => 'Missing or invalid assessment']);
+        // }
+
+        // if ($result === false) {
+        //     return $this->response
+        //         ->setStatusCode(ResponseInterface::HTTP_CONFLICT)
+        //         ->setJSON(['message' => 'Version error, please refresh']);
+        // }
+
+        return $this->response
+            ->setStatusCode(ResponseInterface::HTTP_OK)
+            ->setJSON(['data' => $result]);
+    }
+
     private function formatAssessment(array $row)
     {
         $row['smme'] = [

@@ -92,7 +92,7 @@ class AssessmentModel extends Model
         }
 
         $section['questions'] = $this->db->table('assessment_question')
-            ->select('assessment_question.code, assessment_question.prompt, assessment_answer.answer')
+            ->select('assessment_question.id, assessment_question.code, assessment_question.prompt, assessment_answer.answer')
             ->join('assessment_answer', 'assessment_answer.question_id = assessment_question.id AND assessment_answer.form_id = ' . (int)$id, 'left')
             ->where('assessment_question.section_id', $section['id'])
             ->orderBy('assessment_question.sort_order')
@@ -106,7 +106,80 @@ class AssessmentModel extends Model
                 ->getResultArray();
         }
 
+        $progress = $this->db->table('assessment_form_section')
+            ->where('form_id', $id)
+            ->where('section_id', $section['id'])
+            ->get()
+            ->getRowArray();
+
+        $section['is_complete'] = (bool) ($progress['is_complete'] ?? false);
+        $section['version'] = (int) ($progress['version'] ?? 1);
+
         return $section;
+    }
+
+    public function saveSection(string $id, string $key, array $data)
+    {
+        $section = $this->getSection($id, $key);
+
+        if ($section === null) {
+            return null;
+        }
+
+        if ($section['version'] !== $data['version']) {
+            return false;
+        }
+
+        $this->db->transException(true)->transStart();
+
+        // fill in questions
+        foreach ($section['questions'] as $question) {
+            $code = $question['code'];
+
+            if (array_key_exists($code, $data['data'])) {
+                $this->db->table('assessment_answer')->upsert([
+                    'form_id' => $id,
+                    'question_id' => $question['id'],
+                    'answer' => $data['data'][$code]
+                ]);
+            }
+        }
+
+        // table questions 
+        foreach (self::SECTION_TABLES[$key] ?? [] as $table) {
+            if (!isset($data['data'][$table])) {
+                continue;
+            }
+
+            $this->saveTable($id, $table, $data['data'][$table]);
+        }
+
+
+        //save section
+        $this->db->table('assessment_form_section')->upsert([
+            'form_id' => $id,
+            'section_id' => $section['id'],
+            'is_complete' => $data['mark_complete'] ? 1 : 0,
+            'version' => $data['version'] + 1
+        ]);
+
+        $this->db->transComplete();
+
+        return $this->getSection($id, $key);
+    }
+
+    private function saveTable(string $id, string $table, array $rows)
+    {
+        $this->db->table($table)
+            ->where('form_id', $id)
+            ->delete();
+
+        foreach($rows as $row){
+            unset($row['id']);
+            $row['form_id'] = $id;
+
+            $this->db->table($table)->insert($row);
+        }
     }
 
     private const SECTION_TABLES = [

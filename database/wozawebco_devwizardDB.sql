@@ -1660,6 +1660,17 @@ CREATE TABLE IF NOT EXISTS `assessment_form` (
   CONSTRAINT `fk_form_submitted_by` FOREIGN KEY (`submitted_by`) REFERENCES `user` (`id`) ON DELETE SET NULL
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
 
+-- One row per form section 
+CREATE TABLE assessment_form_section (
+  form_id     INT(11) NOT NULL,
+  section_id  INT(11) NOT NULL,
+  is_complete TINYINT(1) NOT NULL DEFAULT 0,
+  version     INT(11) NOT NULL DEFAULT 1,
+  PRIMARY KEY (form_id, section_id),
+  FOREIGN KEY (form_id) REFERENCES assessment_form (id) ON DELETE CASCADE,
+  FOREIGN KEY (section_id) REFERENCES assessment_section (id)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
+
 -- One row per answered question (all the written questions).
 CREATE TABLE IF NOT EXISTS `assessment_answer` (
   `form_id` int(11) NOT NULL,
