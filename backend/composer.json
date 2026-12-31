@@ -36,6 +36,6 @@
     },
     "scripts": {
         "test": "@php vendor/bin/phpunit",
-        "start": "php8.5 spark serve"
+        "start": "php8.5 spark serve > writable/logs/serve.log 2>&1 &"
     }
 }

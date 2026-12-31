@@ -3,7 +3,7 @@
 namespace App\Controllers\Assessment;
 
 use App\Controllers\BaseController;
-use App\Enums\Assessment\AssessmentEventStatus;
+use App\Models\Assessment\AssessmentEventStatus;
 use App\Models\Assessment\AssessmentEventModel;
 
 use CodeIgniter\HTTP\ResponseInterface;

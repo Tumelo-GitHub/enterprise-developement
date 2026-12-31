@@ -4,19 +4,28 @@ namespace App\Models\Assessment;
 
 use CodeIgniter\Model;
 
+enum AssessmentEventStatus: string
+{
+    case Postponed = 'Postponed';
+    case Completed = 'Completed';
+    case Scheduled = 'Scheduled';
+    case Cancelled = 'Cancelled';
+    case Requested = 'Requested';
+}
+
 class AssessmentEventModel extends Model
 {
-    protected $table         = 'assessment';
+    protected $table         = 'assessment_event';
     protected $primaryKey    = 'id';
     protected $allowedFields =
-    [
-        'smme',
-        'programme',
-        'assessment_date',
-        'status',
-        'scheduled_by',
-        'scheduled_date',
-    ];
+        [
+            'smme',
+            'programme',
+            'assessment_date',
+            'status',
+            'scheduled_by',
+            'scheduled_date'
+        ];
 
     public function create($input)
     {
@@ -64,7 +73,7 @@ class AssessmentEventModel extends Model
 
         $assessments = $db->query(
             'SELECT a.*, s.smme_name, p.programme_name
-            FROM assessment a
+            FROM assessment_event a
             JOIN smme s ON s.id = a.smme
             JOIN programme p ON p.id = a.programme
             '
