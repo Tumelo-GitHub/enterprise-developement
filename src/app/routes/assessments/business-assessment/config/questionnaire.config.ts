@@ -103,7 +103,7 @@ const rating = (): IGroup => ({
 });
 
 const grossProfit = (r: SectionData): number | null =>
-  r['turnover'] == null || r['cos'] == null ? null : r['turnover'] - r['cos'];
+  r['turnover'] == null || r['cost_of_sales'] == null ? null : r['turnover'] - r['cost_of_sales'];
 const netProfit = (r: SectionData): number | null => {
   const gp = grossProfit(r);
   return gp == null || r['expenses'] == null ? null : gp - r['expenses'];
@@ -462,16 +462,16 @@ export const SECTIONS: ISectionConfig[] = [
             'financials',
             'Amounts in Rand',
             [
-              num('year', 'Year', { min: 1900, max: 2100 }),
+              num('financial_year', 'Year', { min: 1900, max: 2100 }),
               num('turnover', 'Turnover', { min: 0 }),
-              num('cos', 'COS', { min: 0 }),
-              num('gp', 'GP', { compute: grossProfit }),
-              num('gp_pct', 'GP %', { compute: (r) => percentOfTurnover(grossProfit(r), r), suffix: '%' }),
+              num('cost_of_sales', 'COS', { min: 0 }),
+              num('gross_profit', 'GP', { compute: grossProfit }),
+              num('gross_profit_pct', 'GP %', { compute: (r) => percentOfTurnover(grossProfit(r), r), suffix: '%' }),
               num('expenses', 'Expenses', { min: 0 }),
-              num('np', 'NP', { compute: netProfit }),
-              num('np_pct', 'NP %', { compute: (r) => percentOfTurnover(netProfit(r), r), suffix: '%' }),
+              num('net_profit', 'NP', { compute: netProfit }),
+              num('net_profit_pct', 'NP %', { compute: (r) => percentOfTurnover(netProfit(r), r), suffix: '%' }),
             ],
-            { defaults: [{ year: thisYear - 1 }, { year: thisYear - 2 }, { year: thisYear - 3 }] },
+            { defaults: [{ financial_year: thisYear - 1 }, { financialyear: thisYear - 2 }, { financialyear: thisYear - 3 }] },
           ),
         ],
       },
