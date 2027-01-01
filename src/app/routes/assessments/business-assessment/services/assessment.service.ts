@@ -22,18 +22,16 @@ export class AssessmentService {
   private readonly mockStates = new Map<number, MockState>();
   private readonly mockNames = new Map<number, string>();
 
-  createAssessment(event_id: number): Observable<IApiResponse<IAssessment>>{
-    return this.http.post<IApiResponse<IAssessment>>(this.url, {event_id: event_id});
+  createAssessment(event_id: number): Observable<IApiResponse<IAssessment>> {
+    return this.http.post<IApiResponse<IAssessment>>(this.url, { event_id: event_id })
   }
 
   getAssessments(): Observable<IApiResponse<IAssessment[]>> {
-    return this.http.get<IApiResponse<IAssessment[]>>(this.url, { params: { per_page: 100 } }).pipe(tap(res =>console.log(res)));
+    return this.http.get<IApiResponse<IAssessment[]>>(this.url, { params: { per_page: 100 } });
   }
 
   getAssessment(id: number): Observable<IApiResponse<IAssessment>> {
-    return this.http.get<IApiResponse<IAssessment>>(`${this.url}/${id}`).pipe(
-      tap(res => console.log(res))
-    );
+    return this.http.get<IApiResponse<IAssessment>>(`${this.url}/${id}`);
   }
 
   updateStatus(id: number, status: AssessmentStatus): Observable<IApiResponse<IAssessment>> {
@@ -48,13 +46,7 @@ export class AssessmentService {
   }
 
   getSections(id: number): Observable<IApiResponse<ISectionSummary[]>> {
-    if (!this.useMock) {
-      return this.http.get<IApiResponse<ISectionSummary[]>>(`${this.url}/${id}/sections`);
-    }
-    return this.reply(SECTIONS.map(s => {
-      const { key, number, title, is_complete } = this.mockSection(id, s.key);
-      return { key, number, title, is_complete };
-    }));
+    return this.http.get<IApiResponse<ISectionSummary[]>>(`${this.url}/${id}/sections`);
   }
 
   getSection(id: number, key: string): Observable<IApiResponse<ISection>> {

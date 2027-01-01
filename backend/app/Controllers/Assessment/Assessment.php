@@ -107,6 +107,7 @@ class Assessment extends BaseController
                 ->setJSON(['message' => 'Missing or invalid assessment']);
         }
 
+
         return $this->response
             ->setStatusCode(ResponseInterface::HTTP_OK)
             ->setJSON(['data' => $summary]);
@@ -136,17 +137,17 @@ class Assessment extends BaseController
 
         $result = $model->saveSection($id, $key, $data);
 
-        // if ($result === null) {
-        //     return $this->response
-        //         ->setStatusCode(ResponseInterface::HTTP_NOT_FOUND)
-        //         ->setJSON(['message' => 'Missing or invalid assessment']);
-        // }
+        if ($result === null) {
+            return $this->response
+                ->setStatusCode(ResponseInterface::HTTP_NOT_FOUND)
+                ->setJSON(['message' => 'Missing or invalid assessment']);
+        }
 
-        // if ($result === false) {
-        //     return $this->response
-        //         ->setStatusCode(ResponseInterface::HTTP_CONFLICT)
-        //         ->setJSON(['message' => 'Version error, please refresh']);
-        // }
+        if ($result === false) {
+            return $this->response
+                ->setStatusCode(ResponseInterface::HTTP_CONFLICT)
+                ->setJSON(['message' => 'Version error, please refresh']);
+        }
 
         return $this->response
             ->setStatusCode(ResponseInterface::HTTP_OK)

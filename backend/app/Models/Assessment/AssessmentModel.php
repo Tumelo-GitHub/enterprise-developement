@@ -17,9 +17,9 @@ class AssessmentModel extends Model
     protected $table = 'assessment_form';
     protected $allowedFields = ['status', 'event_id', 'template_id'];
 
-    public function create( string $event_id)
+    public function create(string $event_id)
     {
-       
+
         $db = db_connect();
 
         $event_exists = $db->table('assessment_event')
@@ -104,11 +104,24 @@ class AssessmentModel extends Model
             return null;
         }
 
-        return $this->db->table('assessment_section')
-            ->where('template_id', $template['template_id'])
-            ->orderBy('section_no')
+        $sections = $this->db->table('assessment_section')
+            ->select('assessment_section.*, assessment_form_section.is_complete')
+            ->join(
+                'assessment_form_section',
+                'assessment_form_section.section_id = assessment_section.id AND assessment_form_section.form_id = ' . (int) $id,
+                'left'
+            )
+            ->where('assessment_section.template_id', $template['template_id'])
+            ->orderBy('assessment_section.section_no')
             ->get()
             ->getResultArray();
+
+        return array_map(fn($s) => [
+            'key'         => $s['section_key'],
+            'number'      => (int) $s['section_no'],
+            'title'       => $s['title'],
+            'is_complete' => (bool) $s['is_complete'],
+        ], $sections);
     }
 
     public function getSection(string $id, string $key)
@@ -155,6 +168,12 @@ class AssessmentModel extends Model
 
         $section['is_complete'] = (bool) ($progress['is_complete'] ?? false);
         $section['version'] = (int) ($progress['version'] ?? 1);
+
+        $section['key'] = $section['section_key'];
+
+        unset(
+            $section['section_key']
+        );
 
         return $section;
     }
