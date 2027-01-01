@@ -1,0 +1,78 @@
+<div class="nw-stack event-detail-page">
+  <p *ngIf="loading" class="nw-muted">Loading...</p>
+  <p *ngIf="!loading && !event" class="nw-muted">Event not found.</p>
+
+  <ng-container *ngIf="event">
+    <div class="top">
+      <button type="button" class="outline" (click)="back()">← Events</button>
+      <button type="button" class="outline" (click)="edit()"><mat-icon>edit</mat-icon> Edit</button>
+    </div>
+
+    <app-page-header [title]="event.smme.name"
+      [subtitle]="event.programme.name + ' • ' + (event.assessment_date | date: 'dd MMM yyyy')">
+      <app-status-chip [status]="event.status"></app-status-chip>
+      <button *ngIf="!newStatus" type="button" class="outline" (click)="newStatus = event.status">Change status</button>
+    </app-page-header>
+
+    <div class="status-edit" *ngIf="newStatus">
+      <select class="nw-input" aria-label="New status" [(ngModel)]="newStatus">
+        <option *ngFor="let s of statuses" [ngValue]="s">{{ s }}</option>
+      </select>
+      <input *ngIf="newStatus === 'Scheduled' && !event.scheduled_by" class="nw-input" aria-label="Scheduled by"
+        placeholder="Scheduled by" maxlength="50" [(ngModel)]="scheduledBy">
+      <button type="button" class="nw-btn-primary" [disabled]="newStatus === event.status" (click)="saveStatus()">
+        Save status
+      </button>
+      <button type="button" class="outline" (click)="newStatus = undefined">Cancel</button>
+    </div>
+    <p class="error" role="alert" *ngIf="error">{{ error }}</p>
+
+    <app-card>
+      <ol class="track" aria-label="Progress">
+        <li *ngFor="let s of stages" [class]="s.state">
+          <span class="dot"><mat-icon aria-hidden="true">{{ s.icon }}</mat-icon></span>
+          <span>
+            <strong>{{ s.label }}</strong>
+            <span class="nw-muted nw-small">{{ s.note }}</span>
+          </span>
+        </li>
+      </ol>
+    </app-card>
+
+    <app-card>
+      <dl class="facts">
+        <div><dt>Date</dt><dd>{{ event.assessment_date | date: 'dd MMM yyyy' }}</dd></div>
+        <div><dt>Programme</dt><dd>{{ event.programme.name }}</dd></div>
+        <div><dt>Assigned assessor</dt><dd>{{ assessor || '-' }}</dd></div>
+        <div><dt>Scheduled by</dt><dd>{{ event.scheduled_by || '-' }}</dd></div>
+        <div><dt>Scheduled date</dt><dd>{{ (event.scheduled_date | date: 'dd MMM yyyy') || '-' }}</dd></div>
+        <div *ngIf="event.related_assessments?.length">
+          <dt>Related assessments</dt><dd>{{ event.related_assessments!.join(', ') }}</dd>
+        </div>
+        <div *ngIf="event.status_comment"><dt>Status comment</dt><dd>{{ event.status_comment }}</dd></div>
+      </dl>
+    </app-card>
+
+    <app-card title="Participants">
+      <p class="nw-muted nw-small" *ngIf="!groups.length">No participants.</p>
+      <section *ngFor="let g of groups">
+        <p class="nw-muted nw-small">{{ g.title }}</p>
+        <ul class="people">
+          <li *ngFor="let p of g.people">
+            <span class="avatar" aria-hidden="true">{{ initials(p.name) }}</span>
+            <span>
+              <strong>{{ p.name }}</strong>
+              <span class="nw-muted nw-small">{{ p.role }}</span>
+            </span>
+          </li>
+        </ul>
+      </section>
+    </app-card>
+
+    <div class="footer">
+      <button type="button" class="nw-btn-primary" (click)="startAssessment()">
+        Business assessment <mat-icon>arrow_forward</mat-icon>
+      </button>
+    </div>
+  </ng-container>
+</div>

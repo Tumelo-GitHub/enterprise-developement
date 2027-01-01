@@ -1442,16 +1442,18 @@ ALTER TABLE `training_event_invitations`
 -- --------------------------------------------------------
 
 --
--- Table structure for table `assessment`
+-- Table structure for table `assessment_event`
 --
 
-CREATE TABLE IF NOT EXISTS `assessment` (
-  `id` int(11) NOT NULL PRIMARY KEY,
+CREATE TABLE IF NOT EXISTS `assessment_event` (
+  `id` int(11) NOT NULL PRIMARY KEY AUTO_INCREMENT,
   `smme` int(11) NOT NULL,
   `programme` int(11) NOT NULL,
   `assessment_date` datetime NOT NULL,
   `status` enum ('Postponed', 'Completed', 'Scheduled', 'Cancelled', 'Requested'),
+  `status_comment` LONGTEXT,
   `scheduled_by` varchar(50),
+  `scheduled_date` datetime,
   `creation_date` datetime DEFAULT CURRENT_TIMESTAMP,
 
   CONSTRAINT fk_smme_assessment FOREIGN KEY (smme) REFERENCES smme(id),
@@ -1464,12 +1466,12 @@ CREATE TABLE IF NOT EXISTS `assessment` (
 --
 -- THIS IS HOW I'VE IMPLEMENTED IT NOW BECAUSE I ASSUME AN ASSESSMENT CAN BE RELATED TO MULTIPLE ASSESSMENTS
 CREATE TABLE IF NOT EXISTS `related_assessments` (
-  `assessment_id` int(11) NOT NULL,
+  `assessment_id` int(11) NOT NULL ,
   `related_assessment` int(11) NOT NULL,
 
   PRIMARY KEY (`assessment_id`, `related_assessment`),
-  CONSTRAINT fk_assessment_relation FOREIGN KEY (`assessment_id`) REFERENCES assessment(id),
-  CONSTRAINT fk_related_assessment FOREIGN KEY (`related_assessment`) REFERENCES assessment(id),
+  CONSTRAINT fk_assessment_relation FOREIGN KEY (`assessment_id`) REFERENCES assessment_event(id),
+  CONSTRAINT fk_related_assessment FOREIGN KEY (`related_assessment`) REFERENCES assessment_event(id),
 
   CHECK (`assessment_id` != `related_assessment`)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb3 COLLATE=utf8mb3_general_ci;
@@ -1480,12 +1482,12 @@ CREATE TABLE IF NOT EXISTS `related_assessments` (
 -- Table structure for table `assessment_bdsp_participant`
 --
 CREATE TABLE IF NOT EXISTS `assessment_bdsp_participant` (
-  `id` int(11) NOT NULL PRIMARY KEY,
+  `id` int(11) NOT NULL PRIMARY KEY AUTO_INCREMENT,
   `bdsp_emp` int(11) NOT NULL,
   `assessment_id` int(11) NOT NULL,
 
   CONSTRAINT fk_bdsp_participant FOREIGN KEY (bdsp_emp) REFERENCES bdsp_emp(id),
-  CONSTRAINT fk_assess_bdsp FOREIGN KEY (assessment_id) REFERENCES assessment(id)
+  CONSTRAINT fk_assess_bdsp FOREIGN KEY (assessment_id) REFERENCES assessment_event(id)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb3 COLLATE=utf8mb3_general_ci;
 
 -- --------------------------------------------------------
@@ -1494,12 +1496,12 @@ CREATE TABLE IF NOT EXISTS `assessment_bdsp_participant` (
 -- Table structure for table `assessment_smme_participant`
 --
 CREATE TABLE IF NOT EXISTS `assessment_smme_participant` (
-  `id` int(11) NOT NULL PRIMARY KEY,
+  `id` int(11) NOT NULL PRIMARY KEY AUTO_INCREMENT,
   `smme_emp` int(11) NOT NULL,
   `assessment_id` int(11) NOT NULL,
 
   CONSTRAINT fk_smme_participant FOREIGN KEY (smme_emp) REFERENCES smme_emp(id),
-  CONSTRAINT fk_assess_smme FOREIGN KEY (assessment_id) REFERENCES assessment(id)
+  CONSTRAINT fk_assess_smme FOREIGN KEY (assessment_id) REFERENCES assessment_event(id)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb3 COLLATE=utf8mb3_general_ci;
 
 -- --------------------------------------------------------
@@ -1508,12 +1510,12 @@ CREATE TABLE IF NOT EXISTS `assessment_smme_participant` (
 -- Table structure for table `assessment_generic_participant`
 --
 CREATE TABLE IF NOT EXISTS `assessment_generic_participant` (
-  `id` int(11) NOT NULL PRIMARY KEY,
+  `id` int(11) NOT NULL PRIMARY KEY AUTO_INCREMENT,
   `assessment_id` int(11) NOT NULL,
   `full_name` varchar(50) NOT NULL,
   `role` varchar(50) NOT NULL,
 
-  CONSTRAINT fk_assess_generic FOREIGN KEY (assessment_id) REFERENCES assessment(id)
+  CONSTRAINT fk_assess_generic FOREIGN KEY (assessment_id) REFERENCES assessment_event(id)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb3 COLLATE=utf8mb3_general_ci;
 -- --------------------------------------------------------
 
@@ -1521,7 +1523,7 @@ CREATE TABLE IF NOT EXISTS `assessment_generic_participant` (
 -- Table structure for table `assessment_type`
 --
 CREATE TABLE IF NOT EXISTS `assessment_type` (
-  `id` int(11) NOT NULL PRIMARY KEY,
+  `id` int(11) NOT NULL PRIMARY KEY AUTO_INCREMENT,
   `event_type` varchar(50) NOT NULL,
   `type_description` varchar(300) NOT NULL,
   `created` datetime DEFAULT CURRENT_TIMESTAMP
@@ -1532,36 +1534,17 @@ CREATE TABLE IF NOT EXISTS `assessment_type` (
 -- Table structure for table `assessment_type`
 --
 CREATE TABLE IF NOT EXISTS `assessment_category` (
-  `id` int(11) NOT NULL PRIMARY KEY,
+  `id` int(11) NOT NULL PRIMARY KEY AUTO_INCREMENT,
   `category` varchar(50) NOT NULL,
   `parent_id` int(11) DEFAULT NULL,
   `created` datetime DEFAULT CURRENT_TIMESTAMP
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb3 COLLATE=utf8mb3_general_ci;
 -- --------------------------------------------------------
-
---
--- Table structure for table `business_assessment`
---
-CREATE TABLE IF NOT EXISTS `business_assessment` (
-  `id` int(11) NOT NULL PRIMARY KEY,
-  `smme` int(11) NOT NULL,
-  `assessment_event` int(11) NOT NULL,
-  `assessment_type` int(11) NOT NULL,
-  `category` int(11) NOT NULL,
-  `description` longtext DEFAULT NULL,
-
-  CONSTRAINT fk_business_assessment_smme FOREIGN KEY (smme) REFERENCES smme(id),
-  CONSTRAINT fk_business_assessment_event FOREIGN KEY (assessment_event) REFERENCES assessment(id),
-  CONSTRAINT fk_business_assessment_type FOREIGN KEY (assessment_type) REFERENCES assessment_type(id),
-  CONSTRAINT fk_business_assessment_category FOREIGN KEY (category) REFERENCES assessment_category(id)
-) ENGINE=InnoDB DEFAULT CHARSET=utf8mb3 COLLATE=utf8mb3_general_ci;
--- --------------------------------------------------------
-
 --
 -- Table structure for table `assessment_outcome`
 --
 CREATE TABLE IF NOT EXISTS `assessment_outcome` (
-  `id` int(11) NOT NULL PRIMARY KEY,
+  `id` int(11) NOT NULL PRIMARY KEY ,
   `smme` int(11) NOT NULL,
   `assessment_event` int(11) NOT NULL,
   `status` enum ('Approved', 'Declined', 'Resubmit'),
@@ -1573,7 +1556,7 @@ CREATE TABLE IF NOT EXISTS `assessment_outcome` (
   `approved_date` datetime DEFAULT NULL,
 
   CONSTRAINT fk_outcome_smme FOREIGN KEY (smme) REFERENCES smme(id),
-  CONSTRAINT fk_outcome_assessment FOREIGN KEY (assessment_event) REFERENCES assessment(id)
+  CONSTRAINT fk_outcome_assessment FOREIGN KEY (assessment_event) REFERENCES assessment_event(id)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb3 COLLATE=utf8mb3_general_ci;
 -- --------------------------------------------------------
 
@@ -1587,7 +1570,7 @@ CREATE TABLE IF NOT EXISTS `assessment_gap` (
   `category` enum ('HR', 'Finances', 'Strategy', 'Operations', 'Marketing', 'Sales', 'IT', 'Back Office'),
   `description` longtext DEFAULT NULL,
 
-  CONSTRAINT fk_outcome_gap FOREIGN KEY (outcome) REFERENCES assessment_outcome(id)xc
+  CONSTRAINT fk_outcome_gap FOREIGN KEY (outcome) REFERENCES assessment_outcome(id)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb3 COLLATE=utf8mb3_general_ci;
 -- --------------------------------------------------------
 
@@ -1612,6 +1595,379 @@ CREATE TABLE IF NOT EXISTS `assessment_gap_solution` (
   CONSTRAINT fk_gap_solution FOREIGN KEY (assessment_gap) REFERENCES assessment_gap(id),
   CONSTRAINT fk_solution_course FOREIGN KEY (course) REFERENCES course(id) 
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb3 COLLATE=utf8mb3_general_ci;
+
+
+
+CREATE TABLE IF NOT EXISTS `assessment_template` (
+  `id` int(11) NOT NULL AUTO_INCREMENT,
+  `name` varchar(100) NOT NULL,
+  `version` varchar(10) NOT NULL,
+  `is_active` tinyint(1) NOT NULL DEFAULT 1 COMMENT 'Offer this version for new questionnaires',
+  `created_at` datetime NOT NULL DEFAULT current_timestamp(),
+  PRIMARY KEY (`id`),
+  UNIQUE KEY `uq_template_version` (`name`, `version`)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
+
+CREATE TABLE IF NOT EXISTS `assessment_section` (
+  `id` int(11) NOT NULL AUTO_INCREMENT,
+  `template_id` int(11) NOT NULL,
+  `section_no` int(11) NOT NULL,
+  `section_key` VARCHAR(50) NOT NULL
+  `title` varchar(150) NOT NULL,
+  PRIMARY KEY (`id`),
+  UNIQUE KEY `uq_section_no` (`template_id`, `section_no`),
+  CONSTRAINT `fk_q_section_template` FOREIGN KEY (`template_id`) REFERENCES `assessment_template` (`id`)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
+
+CREATE TABLE IF NOT EXISTS `assessment_question` (
+  `id` int(11) NOT NULL AUTO_INCREMENT,
+  `section_id` int(11) NOT NULL,
+  `code` varchar(50) NOT NULL COMMENT 'Stable name to use in code, e.g. business_vision',
+  `prompt` varchar(500) NOT NULL,
+  `sort_order` int(11) NOT NULL,
+  `is_required` tinyint(1) NOT NULL DEFAULT 0 COMMENT 'Must be answered before Submit; never blocks a draft',
+  PRIMARY KEY (`id`),
+  UNIQUE KEY `uq_question_code` (`section_id`, `code`),
+  CONSTRAINT `fk_q_question_section` FOREIGN KEY (`section_id`) REFERENCES `assessment_section` (`id`)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
+
+-- ------------------------------------------------------------
+-- B. One filled-in questionnaire per assessment
+--    Assessment date, SMME and sponsor come from assessment -> programme.
+-- ------------------------------------------------------------
+
+CREATE TABLE IF NOT EXISTS `assessment_form` (
+  `id` int(11) NOT NULL AUTO_INCREMENT,
+  `event_id` int(11) NOT NULL,
+  `template_id` int(11) NOT NULL,
+  `status` enum('Draft','Submitted') NOT NULL DEFAULT 'Draft',
+  `prepared_for` varchar(255) DEFAULT NULL COMMENT 'Company director/s names on the cover',
+  `consultant_id` int(11) DEFAULT NULL COMMENT 'bdsp_emp: gives the cover name, email and cell',
+  `created_by` int(11) DEFAULT NULL,
+  `updated_by` int(11) DEFAULT NULL,
+  `submitted_by` int(11) DEFAULT NULL,
+  `type` int(11) DEFAULT NULL,
+  `category` int(11) DEFAULT NULL,
+  `created_at` datetime NOT NULL DEFAULT current_timestamp(),
+  `updated_at` datetime NOT NULL DEFAULT current_timestamp() ON UPDATE current_timestamp(),
+  `submitted_at` datetime DEFAULT NULL COMMENT 'Most recent submission',
+  PRIMARY KEY (`id`),
+  UNIQUE KEY `uq_form_assessment` (`assessment_id`),
+  KEY `idx_form_status` (`status`),
+  CONSTRAINT `fk_form_event` FOREIGN KEY (`event_id`) REFERENCES `assessment_event` (`id`),
+  CONSTRAINT `fk_form_template` FOREIGN KEY (`template_id`) REFERENCES `assessment_template` (`id`),
+  CONSTRAINT `fk_form_consultant` FOREIGN KEY (`consultant_id`) REFERENCES `bdsp_emp` (`id`) ON DELETE SET NULL,
+  CONSTRAINT `fk_form_created_by` FOREIGN KEY (`created_by`) REFERENCES `user` (`id`) ON DELETE SET NULL,
+  CONSTRAINT `fk_form_updated_by` FOREIGN KEY (`updated_by`) REFERENCES `user` (`id`) ON DELETE SET NULL,
+  CONSTRAINT `fk_form_submitted_by` FOREIGN KEY (`submitted_by`) REFERENCES `user` (`id`) ON DELETE SET NULL
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
+
+-- One row per form section 
+CREATE TABLE IF NOT EXISTS `assessment_form_section` (
+  `form_id`     INT(11) NOT NULL,
+  `section_id`  INT(11) NOT NULL,
+  `is_complete` TINYINT(1) NOT NULL DEFAULT 0,
+  `assessor_rating` ENUM('1','2','3','4','5') DEFAULT NULL,
+  `support` TINYINT(1) DEFAULT NULL,
+  version     INT(11) NOT NULL DEFAULT 1,
+  PRIMARY KEY (form_id, section_id),
+  FOREIGN KEY (form_id) REFERENCES assessment_form (id) ON DELETE CASCADE,
+  FOREIGN KEY (section_id) REFERENCES assessment_section (id)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
+
+-- One row per answered question (all the written questions).
+CREATE TABLE IF NOT EXISTS `assessment_answer` (
+  `form_id` int(11) NOT NULL,
+  `question_id` int(11) NOT NULL,
+  `answer` longtext DEFAULT NULL,
+  `updated_at` datetime NOT NULL DEFAULT current_timestamp() ON UPDATE current_timestamp(),
+  PRIMARY KEY (`form_id`, `question_id`),
+  CONSTRAINT `fk_q_answer_form` FOREIGN KEY (`form_id`) REFERENCES `assessment_form` (`id`) ON DELETE CASCADE,
+  CONSTRAINT `fk_q_answer_question` FOREIGN KEY (`question_id`) REFERENCES `assessment_question` (`id`)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
+
+-- ------------------------------------------------------------
+-- C. Section 1: business details as they were at assessment time.
+--    Pre-fill from smme, then edit here. The smme record is not touched.
+-- ------------------------------------------------------------
+
+CREATE TABLE IF NOT EXISTS `assessment_business_details` (
+  `form_id` int(11) NOT NULL,
+  `business_name` varchar(100) DEFAULT NULL,
+  `business_sector` varchar(100) DEFAULT NULL,
+  `trading_name` varchar(255) DEFAULT NULL,
+  `registration_number` varchar(20) DEFAULT NULL,
+  `vat_number` varchar(20) DEFAULT NULL,
+  `business_owners` varchar(500) DEFAULT NULL,
+  `landline` varchar(20) DEFAULT NULL,
+  `mobile` varchar(20) DEFAULT NULL,
+  `email` varchar(100) DEFAULT NULL,
+  `physical_address` text DEFAULT NULL,
+  `web_address` varchar(255) DEFAULT NULL,
+  `core_business` text DEFAULT NULL,
+  `number_of_employees` int(11) DEFAULT NULL,
+  `start_of_operations` varchar(50) DEFAULT NULL,
+  `accreditation` varchar(255) DEFAULT NULL COMMENT 'ISO / industry accreditation',
+  `bbbee_status` varchar(20) DEFAULT NULL,
+  `black_ownership` varchar(20) DEFAULT NULL COMMENT 'Yes/No or a percentage',
+  `black_women_ownership` varchar(20) DEFAULT NULL COMMENT 'Yes/No or a percentage',
+  `youth_ownership` varchar(20) DEFAULT NULL COMMENT 'Yes/No or a percentage',
+  `enterprise_size` enum('EME','QSE','Generic') DEFAULT NULL,
+  PRIMARY KEY (`form_id`),
+  CONSTRAINT `fk_q_details_form` FOREIGN KEY (`form_id`) REFERENCES `assessment_form` (`id`) ON DELETE CASCADE
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
+
+-- ------------------------------------------------------------
+-- D. The tables on the form where the user can add rows.
+--    row_no is the position on screen.
+-- ------------------------------------------------------------
+
+-- Section 2
+CREATE TABLE IF NOT EXISTS `assessment_shareholder` (
+  `id` int(11) NOT NULL AUTO_INCREMENT,
+  `form_id` int(11) NOT NULL,
+  `row_no` int(11) NOT NULL,
+  `full_name` varchar(100) DEFAULT NULL,
+  `id_number` varchar(255) DEFAULT NULL COMMENT 'Encrypt in the app; sized to fit the encrypted value',
+  `race` varchar(20) DEFAULT NULL,
+  `gender` enum('F','M') DEFAULT NULL,
+  `is_youth` tinyint(1) DEFAULT NULL,
+  `is_plwd` tinyint(1) DEFAULT NULL COMMENT 'Person living with a disability',
+  `ownership_pct` decimal(5,2) DEFAULT NULL,
+  PRIMARY KEY (`id`),
+  UNIQUE KEY `uq_q_shareholder_row` (`form_id`, `row_no`),
+  CONSTRAINT `fk_q_shareholder` FOREIGN KEY (`form_id`) REFERENCES `assessment_form` (`id`) ON DELETE CASCADE,
+  CONSTRAINT `chk_q_shareholder_pct` CHECK (`ownership_pct` BETWEEN 0 AND 100)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
+
+-- Section 3: goal and its key challenge, under three headings
+CREATE TABLE IF NOT EXISTS `assessment_strategic_goal` (
+  `id` int(11) NOT NULL AUTO_INCREMENT,
+  `form_id` int(11) NOT NULL,
+  `goal_area` enum('Winning Customers Preferences','Creating Sustainable Competitive Advantage','Financial Performance') NOT NULL,
+  `row_no` int(11) NOT NULL,
+  `goal` text DEFAULT NULL,
+  `key_challenge` text DEFAULT NULL,
+  PRIMARY KEY (`id`),
+  UNIQUE KEY `uq_q_goal_row` (`form_id`, `goal_area`, `row_no`),
+  CONSTRAINT `fk_q_goal` FOREIGN KEY (`form_id`) REFERENCES `assessment_form` (`id`) ON DELETE CASCADE
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
+
+-- Section 3: strategy milestones, grouped by time period
+CREATE TABLE IF NOT EXISTS `assessment_milestone` (
+  `id` int(11) NOT NULL AUTO_INCREMENT,
+  `form_id` int(11) NOT NULL,
+  `period` enum('Near Term','Medium Term','Long Term') NOT NULL COMMENT 'Near = 0-2 years, Medium = 2-5 years, Long = 5+ years',
+  `row_no` int(11) NOT NULL,
+  `milestone` text DEFAULT NULL,
+  PRIMARY KEY (`id`),
+  UNIQUE KEY `uq_q_milestone_row` (`form_id`, `period`, `row_no`),
+  CONSTRAINT `fk_q_milestone` FOREIGN KEY (`form_id`) REFERENCES `assessment_form` (`id`) ON DELETE CASCADE
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
+
+-- Section 3
+CREATE TABLE IF NOT EXISTS `assessment_milestone_barrier` (
+  `id` int(11) NOT NULL AUTO_INCREMENT,
+  `form_id` int(11) NOT NULL,
+  `row_no` int(11) NOT NULL,
+  `barrier` text DEFAULT NULL,
+  PRIMARY KEY (`id`),
+  UNIQUE KEY `uq_q_barrier_row` (`form_id`, `row_no`),
+  CONSTRAINT `fk_q_barrier` FOREIGN KEY (`form_id`) REFERENCES `assessment_form` (`id`) ON DELETE CASCADE
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
+
+-- Section 4
+CREATE TABLE IF NOT EXISTS `assessment_value_driver` (
+  `id` int(11) NOT NULL AUTO_INCREMENT,
+  `form_id` int(11) NOT NULL,
+  `row_no` int(11) NOT NULL,
+  `value_driver` varchar(255) DEFAULT NULL,
+  `comment` text DEFAULT NULL,
+  PRIMARY KEY (`id`),
+  UNIQUE KEY `uq_q_driver_row` (`form_id`, `row_no`),
+  CONSTRAINT `fk_q_driver` FOREIGN KEY (`form_id`) REFERENCES `assessment_form` (`id`) ON DELETE CASCADE
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
+
+-- Section 5
+CREATE TABLE IF NOT EXISTS `assessment_product` (
+  `id` int(11) NOT NULL AUTO_INCREMENT,
+  `form_id` int(11) NOT NULL,
+  `row_no` int(11) NOT NULL,
+  `product_service` varchar(255) DEFAULT NULL,
+  `sales_pct` decimal(5,2) DEFAULT NULL COMMENT '% of total sales',
+  `key_customers` text DEFAULT NULL,
+  `key_competitors` text DEFAULT NULL,
+  `sales_trend` enum('Increasing','Decreasing','Static') DEFAULT NULL,
+  `trend_reason` text DEFAULT NULL,
+  PRIMARY KEY (`id`),
+  UNIQUE KEY `uq_q_product_row` (`form_id`, `row_no`),
+  CONSTRAINT `fk_q_product` FOREIGN KEY (`form_id`) REFERENCES `assessment_form` (`id`) ON DELETE CASCADE,
+  CONSTRAINT `chk_q_product_pct` CHECK (`sales_pct` BETWEEN 0 AND 100)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
+
+-- Section 8
+CREATE TABLE IF NOT EXISTS `assessment_equipment` (
+  `id` int(11) NOT NULL AUTO_INCREMENT,
+  `form_id` int(11) NOT NULL,
+  `row_no` int(11) NOT NULL,
+  `equipment` varchar(255) DEFAULT NULL,
+  `has_equipment` tinyint(1) DEFAULT NULL COMMENT '1 = yes, 0 = no, NULL = not answered yet',
+  PRIMARY KEY (`id`),
+  UNIQUE KEY `uq_q_equipment_row` (`form_id`, `row_no`),
+  CONSTRAINT `fk_q_equipment` FOREIGN KEY (`form_id`) REFERENCES `assessment_form` (`id`) ON DELETE CASCADE
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
+
+-- Section 10
+CREATE TABLE IF NOT EXISTS `assessment_senior_member` (
+  `id` int(11) NOT NULL AUTO_INCREMENT,
+  `form_id` int(11) NOT NULL,
+  `row_no` int(11) NOT NULL,
+  `full_name` varchar(100) DEFAULT NULL,
+  `qualifications` text DEFAULT NULL,
+  `experience` text DEFAULT NULL,
+  PRIMARY KEY (`id`),
+  UNIQUE KEY `uq_q_senior_row` (`form_id`, `row_no`),
+  CONSTRAINT `fk_q_senior` FOREIGN KEY (`form_id`) REFERENCES `assessment_form` (`id`) ON DELETE CASCADE
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
+
+-- Section 11: one row per year. GP and NP figures are calculated by the
+-- database, so never insert or update those four columns.
+CREATE TABLE IF NOT EXISTS `assessment_financial_year` (
+  `id` int(11) NOT NULL AUTO_INCREMENT,
+  `form_id` int(11) NOT NULL,
+  `financial_year` smallint(6) NOT NULL,
+  `turnover` decimal(14,2) DEFAULT NULL,
+  `cost_of_sales` decimal(14,2) DEFAULT NULL,
+  `expenses` decimal(14,2) DEFAULT NULL,
+  `gross_profit` decimal(16,2) GENERATED ALWAYS AS (`turnover` - `cost_of_sales`) VIRTUAL,
+  `gross_profit_pct` decimal(20,2) GENERATED ALWAYS AS ((`turnover` - `cost_of_sales`) / NULLIF(`turnover`, 0) * 100) VIRTUAL,
+  `net_profit` decimal(16,2) GENERATED ALWAYS AS (`turnover` - `cost_of_sales` - `expenses`) VIRTUAL,
+  `net_profit_pct` decimal(20,2) GENERATED ALWAYS AS ((`turnover` - `cost_of_sales` - `expenses`) / NULLIF(`turnover`, 0) * 100) VIRTUAL,
+  PRIMARY KEY (`id`),
+  UNIQUE KEY `uq_q_financial_year` (`form_id`, `financial_year`),
+  CONSTRAINT `fk_q_financial` FOREIGN KEY (`form_id`) REFERENCES `assessment_form` (`id`) ON DELETE CASCADE
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
+
+-- ------------------------------------------------------------
+-- E. Seed the v3 form
+-- ------------------------------------------------------------
+
+INSERT INTO `assessment_template` (`name`, `version`) VALUES ('Business Assessment', 'v3')
+ON DUPLICATE KEY UPDATE `name` = VALUES(`name`);
+
+SET @template_id = (SELECT `id` FROM `assessment_template` WHERE `name` = 'Business Assessment' AND `version` = 'v3');
+
+INSERT INTO `assessment_section` (`template_id`, `section_no`, `title`) VALUES
+(@template_id, 1,  'Business Details'),
+(@template_id, 2,  'Company Ownership and Partnerships'),
+(@template_id, 3,  'Understanding the Business''s History and Vision'),
+(@template_id, 4,  'Understanding the Industry'),
+(@template_id, 5,  'Understanding the Business''s Products / Services'),
+(@template_id, 6,  'Understanding Relationship to Customers'),
+(@template_id, 7,  'Understanding the Business Sales & Marketing'),
+(@template_id, 8,  'Understanding the Business Premises, Equipment and Assets'),
+(@template_id, 9,  'Understanding Company Operations'),
+(@template_id, 10, 'Understanding the Business Owner and Human Resources'),
+(@template_id, 11, 'Understanding the Business''s Finances'),
+(@template_id, 12, 'Understanding the Business Relationship with the Company Sponsoring the Programme'),
+(@template_id, 13, 'Understanding the Legal and Environmental Landscape'),
+(@template_id, 14, 'Business Risk'),
+(@template_id, 15, 'Business SWOT Analysis & Future Growth'),
+(@template_id, 16, 'Further Support'),
+(@template_id, 17, 'Conclusion')
+ON DUPLICATE KEY UPDATE `title` = VALUES(`title`);
+
+INSERT INTO `assessment_question` (`section_id`, `sort_order`, `code`, `prompt`)
+SELECT s.`id`, q.`sort_order`, q.`code`, q.`prompt`
+FROM (
+  SELECT 2 AS `section_no`, 1 AS `sort_order`, 'company_owners' AS `code`, 'Who owns the company?' AS `prompt`
+  UNION ALL SELECT 2, 2, 'advisory_board', 'Do you have a team of advisors, e.g. a board, whether formal or informal?'
+  UNION ALL SELECT 2, 3, 'partnerships', 'Is the business part of any partnerships/joint ventures?'
+
+  UNION ALL SELECT 3, 1, 'business_start', 'How did the business start?'
+  UNION ALL SELECT 3, 2, 'business_vision', 'What is your vision for the business?'
+
+  UNION ALL SELECT 4, 1, 'industry_rivalry', 'Rivalry among current players (How is the competition?)'
+  UNION ALL SELECT 4, 2, 'industry_new_entrants', 'Threat of new entrants (How difficult is it to enter this industry?)'
+  UNION ALL SELECT 4, 3, 'industry_buyer_power', 'Bargaining power of buyers (Do buyers determine the price of your services, or do you determine the price?)'
+  UNION ALL SELECT 4, 4, 'industry_supplier_power', 'Bargaining power of suppliers (In terms of companies supplying services/products to you, who determines the price, you or them?)'
+  UNION ALL SELECT 4, 5, 'industry_substitutes', 'Threat of substitute products or services (Can your customers replace your products/services with something else, and how easy would this be?)'
+
+  UNION ALL SELECT 5, 1, 'value_delivered', 'What value do you deliver to customers?'
+  UNION ALL SELECT 5, 2, 'problems_solved', 'Which one of your customers'' problems are you solving?'
+  UNION ALL SELECT 5, 3, 'future_products', 'Future products and services'
+
+  UNION ALL SELECT 6, 1, 'satisfaction_measure', 'How do you measure customer satisfaction?'
+  UNION ALL SELECT 6, 2, 'customer_relationship', 'How is your relationship with customers now?'
+
+  UNION ALL SELECT 7, 1, 'closing_leads', 'How do you conclude transactions with potential leads?'
+  UNION ALL SELECT 7, 2, 'customer_growth', 'How do you grow your customer base?'
+  UNION ALL SELECT 7, 3, 'business_development_spend', 'How much time/money do you dedicate to business development?'
+  UNION ALL SELECT 7, 4, 'customer_awareness', 'How do potential customers know about you?'
+  UNION ALL SELECT 7, 5, 'marketing_plan', 'What constitutes your marketing plan?'
+
+  UNION ALL SELECT 8, 1, 'operating_location', 'Where is the business operating from?'
+  UNION ALL SELECT 8, 2, 'premises_type', 'Is it an office, warehouse or at home?'
+  UNION ALL SELECT 8, 3, 'premises_tenure', 'Are the premises rented or owned? If rented, how long is the lease?'
+  UNION ALL SELECT 8, 4, 'equipment_needed', 'Which equipment and assets are required to operate this business successfully?'
+  UNION ALL SELECT 8, 5, 'equipment_complete', 'Does the company have all the equipment?'
+
+  UNION ALL SELECT 9, 1, 'business_processes', 'What are the high-level business processes that the business executes?'
+  UNION ALL SELECT 9, 2, 'processes_documented', 'Are the processes documented?'
+  UNION ALL SELECT 9, 3, 'quality_management', 'Is there a quality management system?'
+
+  UNION ALL SELECT 10, 1, 'org_structure', 'Organisational structure (ask for the org structure)'
+  UNION ALL SELECT 10, 2, 'job_descriptions', 'Job descriptions (Are these documented?)'
+  UNION ALL SELECT 10, 3, 'staff_cost_benefit', 'Staff cost/benefit (Are you aware of staff cost versus value?) Is the company understaffed or overstaffed?'
+  UNION ALL SELECT 10, 4, 'employee_training', 'Employee training: what is the plan for employee training?'
+  UNION ALL SELECT 10, 5, 'employee_profile', 'Employee profile (What are the typical qualifications, experience and age of staff members?)'
+
+  UNION ALL SELECT 11, 1, 'financial_performance', 'How is the business doing? Are you breaking even, making a profit, making a loss?'
+
+  UNION ALL SELECT 12, 1, 'sponsor_supplier', 'Is the business doing any work for the sponsoring company (as a supplier)?'
+  UNION ALL SELECT 12, 2, 'service_users', 'Who are the users of the service you provide? / Who do you report to when you deliver the service?'
+  UNION ALL SELECT 12, 3, 'main_bank', 'Which bank is your main bank?'
+  UNION ALL SELECT 12, 4, 'credit_facilities', 'Which credit facilities do you have?'
+
+  UNION ALL SELECT 13, 1, 'regulatory_compliance', 'Regulatory compliance (Is the company compliant with CIPC, SARS, COIDA, OHS, industry requirements, POPIA etc.? Ask for documents)'
+  UNION ALL SELECT 13, 2, 'industry_regulations', 'Industry regulations'
+  UNION ALL SELECT 13, 3, 'legal_documents', 'Legal documents (Does the business have the legal documents it needs: employee contracts, service level agreements etc.?)'
+  UNION ALL SELECT 13, 4, 'ip_protection', 'Is IP protection required?'
+  UNION ALL SELECT 13, 5, 'legal_challenges', 'Are there any legal challenges at the moment?'
+
+  UNION ALL SELECT 14, 1, 'business_risks', 'Are there any risks that the business is concerned about?'
+
+  UNION ALL SELECT 15, 1, 'swot_strengths', 'Strengths'
+  UNION ALL SELECT 15, 2, 'swot_weaknesses', 'Weaknesses'
+  UNION ALL SELECT 15, 3, 'swot_opportunities', 'Opportunities'
+  UNION ALL SELECT 15, 4, 'swot_threats', 'Threats'
+
+  UNION ALL SELECT 16, 1, 'credit_support', 'Does the business need support to apply for credit (overdraft, vehicle etc.)?'
+  UNION ALL SELECT 16, 2, 'growth_phase', 'Is the business going through a growth phase that we need to pay attention to?'
+
+  UNION ALL SELECT 17, 1, 'conclusion', 'Conclusion'
+) q
+JOIN `assessment_section` s ON s.`template_id` = @template_id AND s.`section_no` = q.`section_no`
+ON DUPLICATE KEY UPDATE `prompt` = VALUES(`prompt`), `sort_order` = VALUES(`sort_order`);
+
+
+-- FK checks are off only because MariaDB refuses to modify a referenced id.
+-- NO_AUTO_VALUE_ON_ZERO keeps any existing row with id 0 as it is.
+SET @old_fk = @@FOREIGN_KEY_CHECKS, @old_mode = @@SQL_MODE;
+SET FOREIGN_KEY_CHECKS = 0, SQL_MODE = CONCAT(@@SQL_MODE, ',NO_AUTO_VALUE_ON_ZERO');
+
+ALTER TABLE `assessment_event` MODIFY `id` int(11) NOT NULL AUTO_INCREMENT;
+ALTER TABLE `assessment_bdsp_participant` MODIFY `id` int(11) NOT NULL AUTO_INCREMENT;
+ALTER TABLE `assessment_smme_participant` MODIFY `id` int(11) NOT NULL AUTO_INCREMENT;
+ALTER TABLE `assessment_generic_participant` MODIFY `id` int(11) NOT NULL AUTO_INCREMENT;
+ALTER TABLE `assessment_type` MODIFY `id` int(11) NOT NULL AUTO_INCREMENT;
+ALTER TABLE `assessment_category` MODIFY `id` int(11) NOT NULL AUTO_INCREMENT;
+ALTER TABLE `business_assessment` MODIFY `id` int(11) NOT NULL AUTO_INCREMENT;
+ALTER TABLE `assessment_outcome` MODIFY `id` int(11) NOT NULL AUTO_INCREMENT;
+ALTER TABLE `assessment_gap` MODIFY `id` int(11) NOT NULL AUTO_INCREMENT;
+ALTER TABLE `assessment_gap_solution` MODIFY `id` int(11) NOT NULL AUTO_INCREMENT;
+
+SET FOREIGN_KEY_CHECKS = @old_fk, SQL_MODE = @old_mode;
 
 COMMIT;
 
