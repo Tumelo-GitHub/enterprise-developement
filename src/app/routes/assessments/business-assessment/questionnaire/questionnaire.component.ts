@@ -257,9 +257,11 @@ export class QuestionnaireComponent implements OnInit {
           .map((row) => {
             const cleaned: SectionData = {};
             Object.keys(row).forEach((k) => (cleaned[k] = this.clean(row[k])));
+
             return cleaned;
           })
           .filter((row) => Object.values(row).some((v) => v !== null));
+
       } else if (f.type === 'list') {
         result[f.key] = String(value ?? '')
           .split(',')
@@ -269,6 +271,7 @@ export class QuestionnaireComponent implements OnInit {
         result[f.key] = this.clean(value);
       }
     }
+
     return result;
   }
 

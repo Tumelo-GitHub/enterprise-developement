@@ -184,7 +184,7 @@ export const SECTIONS: ISectionConfig[] = [
         title: 'Shareholder Details',
         fields: [
           table(
-            'shareholders',
+            'assessment_shareholder',
             'Shareholders',
             [
               text('name', 'Name & Surname'),
@@ -234,9 +234,14 @@ export const SECTIONS: ISectionConfig[] = [
       {
         title: 'Strategy Milestones',
         fields: [
-          area('milestone_near', 'Near Term (0-2 years)'),
-          area('milestone_medium', 'Medium Term (2-5 years)'),
-          area('milestone_long', 'Long Term (5+ years)'),
+          table('milestones', 'Milestones', [
+            select('period', 'Period', [
+              { value: 'Near Term', label: 'Near Term (0-2 years)' },
+              { value: 'Medium Term', label: 'Medium Term (2-5 years)' },
+              { value: 'Long Term', label: 'Long Term (5+ years)' },
+            ]),
+            text('milestone', 'Milestone'),
+          ]),
         ],
       },
       {

@@ -16,6 +16,9 @@ class AssessmentModel extends Model
 {
     protected $table = 'assessment_form';
     protected $allowedFields = ['status', 'event_id', 'template_id'];
+    private $table_questions = [
+        ''
+    ];
 
     public function create(string $event_id)
     {
@@ -153,13 +156,6 @@ class AssessmentModel extends Model
             ->get()
             ->getResultArray();
 
-        foreach (self::SECTION_TABLES[$key] ?? [] as $table) {
-            $section[$table] = $this->db->table($table)
-                ->where('form_id', $id)
-                ->get()
-                ->getResultArray();
-        }
-
         $progress = $this->db->table('assessment_form_section')
             ->where('form_id', $id)
             ->where('section_id', $section['id'])
@@ -179,9 +175,14 @@ class AssessmentModel extends Model
         // text answers: ['code' => 'answer', ...]
         $data = array_column($section['questions'], 'answer', 'code');
 
-        foreach (self::SECTION_TABLES[$key] ?? [] as $table) {
+        foreach (self::SECTION_TABLES[$key] ?? [] as $name => $table) {
+            $rows = $this->db->table($table)
+                ->where('form_id', $id)
+                ->get()
+                ->getResultArray();
+
             if ($table === 'assessment_business_details') {
-                $row = $section[$table][0] ?? [];      // one row, so put its fields straight in
+                $row = $rows[0] ?? [];
                 unset($row['form_id']);
 
                 if ($row !== []) {
@@ -190,7 +191,7 @@ class AssessmentModel extends Model
 
                 $data = array_merge($data, $row);
             } else {
-                $data[$table] = $section[$table];      // a list of rows
+                $data[$name] = $rows;
             }
         }
 
@@ -226,21 +227,23 @@ class AssessmentModel extends Model
             }
         }
 
-        // table questions
+        //business details 
+        if ($key === 'business_details') {
+            $this->saveBusinessDetails($id, $data);
+        }
+
+        // Goals
+        if ($key === 'history_vision') {
+            $this->saveGoals($id, $data);
+        }
+
+        // save tables;
         foreach (self::SECTION_TABLES[$key] ?? [] as $name => $table) {
-            if ($table === 'assessment_business_details') {
-                $row = $data['data'];
-                $row['business_owners'] = json_encode($row['business_owners'] ?? []);
+            $rows = $data['data'][$name] ?? null;
 
-                $this->saveTable($id, $table, [$row]);
-                continue;
+            if (isset($rows)) {
+                $this->saveTable($id, $rows, $table);
             }
-
-            if (!isset($data['data'][$name])) {
-                continue;
-            }
-
-            $this->saveTable($id, $table, $data['data'][$name]);
         }
 
         //save section
@@ -256,28 +259,66 @@ class AssessmentModel extends Model
         return $this->getSection($id, $key);
     }
 
-    private function saveTable(string $id, string $table, array $rows)
+    // multiple entries for one form
+    private function saveTable(string $form_id, array $data, string $table)
     {
+        // delete old
         $this->db->table($table)
-            ->where('form_id', $id)
+            ->where('form_id', $form_id)
             ->delete();
 
-        foreach ($rows as $row) {
+        foreach ($data as $row) {
             unset($row['id']);
-            $row['form_id'] = $id;
+            $row['form_id'] = $form_id;
 
             $this->db->table($table)->insert($row);
         }
     }
 
+    private function saveBusinessDetails(string $form_id, array $data)
+    {
+        $row = $data['data'];
+        $row['form_id'] = $form_id;
+        $row['business_owners'] = json_encode($row['business_owners'] ?? []);
+
+        $this->db->table('assessment_business_details')->upsert($row);
+    }
+
+    private function saveGoals(string $form_id, array $data)
+    {
+        foreach (self::GOAL_AREAS as $name => $area) {
+            // delete old
+            $this->db->table('assessment_strategic_goal')
+                ->where('form_id', $form_id)
+                ->where('goal_area', $area)
+                ->delete();
+
+            // add new
+            foreach ($data['data'][$name] ?? [] as $goal) {
+                $this->db->table('assessment_strategic_goal')->insert([
+                    'form_id'       => $form_id,
+                    'goal_area'     => $area,
+                    'goal'          => $goal['goal'],
+                    'key_challenge' => $goal['challenge']
+                ]);
+            }
+        }
+    }
+
+    private const GOAL_AREAS = [
+        'goals_customers' => 'Winning Customers Preferences',
+        'goals_advantage' => 'Creating Sustainable Competitive Advantage',
+        'goals_financial' => 'Financial Performance',
+    ];
+
     private const SECTION_TABLES = [
-        'business_details'       => ['assessment_business_details'],
-        'ownership_partnerships' => ['assessment_shareholder'],
-        'history_vision'         => ['assessment_strategic_goal', 'assessment_milestone', 'assessment_milestone_barrier'],
-        'industry'               => ['assessment_value_driver'],
-        'products_services'      => ['assessment_product'],
-        'premises_assets'        => ['assessment_equipment'],
-        'owner_hr'               => ['assessment_senior_member'],
-        'finances'               => ['assessment_financial_year'],
+        'business_details'       => ['business_details' => 'assessment_business_details'],
+        'ownership_partnerships' => ['assessment_shareholder'     => 'assessment_shareholder'],
+        'history_vision'         => ['barriers'         => 'assessment_milestone_barrier', 'milestones' => 'assessment_milestone'],
+        'industry'               => ['value_drivers'    => 'assessment_value_driver'],
+        'products_services'      => ['products'         => 'assessment_product'],
+        'premises_assets'        => ['equipment'        => 'assessment_equipment'],
+        'owner_hr'               => ['senior_members'   => 'assessment_senior_member'],
+        'finances'               => ['financials'       => 'assessment_financial_year'],
     ];
 }

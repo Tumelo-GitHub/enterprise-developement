@@ -1663,10 +1663,12 @@ CREATE TABLE IF NOT EXISTS `assessment_form` (
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
 
 -- One row per form section 
-CREATE TABLE assessment_form_section (
-  form_id     INT(11) NOT NULL,
-  section_id  INT(11) NOT NULL,
-  is_complete TINYINT(1) NOT NULL DEFAULT 0,
+CREATE TABLE IF NOT EXISTS `assessment_form_section` (
+  `form_id`     INT(11) NOT NULL,
+  `section_id`  INT(11) NOT NULL,
+  `is_complete` TINYINT(1) NOT NULL DEFAULT 0,
+  `assessor_rating` ENUM('1','2','3','4','5') DEFAULT NULL,
+  `support` TINYINT(1) DEFAULT NULL,
   version     INT(11) NOT NULL DEFAULT 1,
   PRIMARY KEY (form_id, section_id),
   FOREIGN KEY (form_id) REFERENCES assessment_form (id) ON DELETE CASCADE,
