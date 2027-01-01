@@ -183,6 +183,11 @@ class AssessmentModel extends Model
             if ($table === 'assessment_business_details') {
                 $row = $section[$table][0] ?? [];      // one row, so put its fields straight in
                 unset($row['form_id']);
+
+                if ($row !== []) {
+                    $row['business_owners'] = json_decode($row['business_owners'] ?? '[]', true) ?? [];
+                }
+
                 $data = array_merge($data, $row);
             } else {
                 $data[$table] = $section[$table];      // a list of rows
@@ -221,15 +226,22 @@ class AssessmentModel extends Model
             }
         }
 
-        // table questions 
-        foreach (self::SECTION_TABLES[$key] ?? [] as $table) {
-            if (!isset($data['data'][$table])) {
+        // table questions
+        foreach (self::SECTION_TABLES[$key] ?? [] as $name => $table) {
+            if ($table === 'assessment_business_details') {
+                $row = $data['data'];
+                $row['business_owners'] = json_encode($row['business_owners'] ?? []);
+
+                $this->saveTable($id, $table, [$row]);
                 continue;
             }
 
-            $this->saveTable($id, $table, $data['data'][$table]);
-        }
+            if (!isset($data['data'][$name])) {
+                continue;
+            }
 
+            $this->saveTable($id, $table, $data['data'][$name]);
+        }
 
         //save section
         $this->db->table('assessment_form_section')->upsert([

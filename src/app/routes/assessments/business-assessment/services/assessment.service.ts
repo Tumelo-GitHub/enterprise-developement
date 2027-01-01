@@ -35,14 +35,7 @@ export class AssessmentService {
   }
 
   updateStatus(id: number, status: AssessmentStatus): Observable<IApiResponse<IAssessment>> {
-    if (!this.useMock) {
-      return this.http.post<IApiResponse<IAssessment>>(`${this.url}/${id}/status`, { status });
-    }
-    if (status === 'Completed' && this.mockCompleted(id) < SECTIONS.length) {
-      return throwError(() => ({ error: { message: 'Complete every section before completing the assessment.' } }));
-    }
-    this.setMockStatus(id, status);
-    return this.findMock(id);
+    return this.http.post<IApiResponse<IAssessment>>(`${this.url}/${id}/status`, { status });
   }
 
   getSections(id: number): Observable<IApiResponse<ISectionSummary[]>> {
@@ -54,19 +47,7 @@ export class AssessmentService {
   }
 
   saveSection(id: number, key: string, body: ISaveSection): Observable<IApiResponse<ISection>> {
-    if (!this.useMock) {
-      return this.http.put<IApiResponse<ISection>>(`${this.url}/${id}/sections/${key}`, body);
-    }
-    const current = this.mockSection(id, key);
-    if (current.version !== body.version) {
-      return throwError(() => ({ error: { message: 'Someone else changed this section. Reload before saving.' } }));
-    }
-    const saved: ISection = {
-      ...current, data: body.data, is_complete: body.mark_complete, version: current.version + 1
-    };
-    this.mockSections.set(`${id}/${key}`, saved);
-    if (this.mockState(id).status === 'Draft') { this.setMockStatus(id, 'InProgress'); }
-    return this.reply(saved);
+    return this.http.put<IApiResponse<ISection>>(`${this.url}/${id}/sections/${key}`, body);
   }
 
   // ---- Mock data: lost on refresh. Uses the event id as the assessment id. ----
