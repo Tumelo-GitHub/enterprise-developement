@@ -15,14 +15,49 @@ enum AssessmentStatus: string
 class AssessmentModel extends Model
 {
     protected $table = 'assessment_form';
-    protected $allowedFields = ['status'];
+    protected $allowedFields = ['status', 'event_id', 'template_id'];
+
+    public function create( string $event_id)
+    {
+       
+        $db = db_connect();
+
+        $event_exists = $db->table('assessment_event')
+            ->where('id', $event_id)
+            ->countAllResults();
+
+        if ($event_exists === 0) {
+            return null;
+        }
+
+        $event = $this->where('event_id', $event_id)->first();
+
+        if ($event !== null) {
+            $id = $event['id'];
+        } else {
+            $template = $db->table('assessment_template')
+                ->where('is_active', 1)
+                ->orderBy('id', 'DESC')
+                ->get()
+                ->getRowArray();
+
+            $id = $this->insert([
+                'event_id' => $event_id,
+                'template_id' => $template['id']
+            ]);
+        }
+
+        return $id;
+    }
 
     public function getAll(array $filters = [])
     {
 
         $this->select('assessment_form.*, smme.id AS smme_id, smme.smme_name AS smme_name')
             ->select("CONCAT_WS(' ', user.first_name,user.last_name) as assessor_name", false)
-            ->join('assessment_event', 'assessment_event.id = assessment_form.assessment_id')
+            ->select('(SELECT COUNT(*) FROM assessment_section s WHERE s.template_id = assessment_form.template_id) AS sections_total', false)
+            ->select('(SELECT COUNT(*) FROM assessment_form_section fs  WHERE fs.form_id = assessment_form.id AND fs.is_complete = 1) AS sections_completed', false)
+            ->join('assessment_event', 'assessment_event.id = assessment_form.event_id')
             ->join('smme', 'smme.id = assessment_event.smme')
             ->join('user', 'user.id = assessment_form.consultant_id', 'left');
 
@@ -31,21 +66,27 @@ class AssessmentModel extends Model
         }
 
         if (!empty($filters['status'])) {
-            $this->like('assessment_form.status', $filters['status']);
+            $this->where('assessment_form.status', $filters['status']);
         }
 
         if (!empty($filters['assessor_id'])) {
-            $this->like('assessment_form.consultant_id', $filters['assessor_id']);
+            $this->where('assessment_form.consultant_id', $filters['assessor_id']);
         }
 
-        return $this->findAll();
+        $page = max(1, (int)($filters['page'] ?? 1));
+        $perPage = min(100, max(1, (int) ($filters['per_page'] ?? 100)));
+
+        return $this->orderBy('assessment_form.id', 'DESC')
+            ->paginate($perPage, 'default', $page);
     }
 
     public function getById(string $id)
     {
         return $this->select('assessment_form.*, smme.id AS smme_id, smme.smme_name AS smme_name')
             ->select("CONCAT_WS(' ', user.first_name,user.last_name) as assessor_name", false)
-            ->join('assessment_event', 'assessment_event.id = assessment_form.assessment_id')
+            ->select('(SELECT COUNT(*) FROM assessment_section s WHERE s.template_id = assessment_form.template_id) AS sections_total', false)
+            ->select('(SELECT COUNT(*) FROM assessment_form_section fs  WHERE fs.form_id = assessment_form.id AND fs.is_complete = 1) AS sections_completed', false)
+            ->join('assessment_event', 'assessment_event.id = assessment_form.event_id')
             ->join('smme', 'smme.id = assessment_event.smme')
             ->join('user', 'user.id = assessment_form.consultant_id', 'left')
             ->where('assessment_form.id', $id)
@@ -174,7 +215,7 @@ class AssessmentModel extends Model
             ->where('form_id', $id)
             ->delete();
 
-        foreach($rows as $row){
+        foreach ($rows as $row) {
             unset($row['id']);
             $row['form_id'] = $id;
 

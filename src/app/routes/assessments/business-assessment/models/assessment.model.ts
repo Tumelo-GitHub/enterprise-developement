@@ -13,13 +13,13 @@ export interface IAssessment {
   category: IRef | null;
   assessor: IRef;
   status: AssessmentStatus;
-  score: number | null;
+  score?: number | null;
   date: string;
   started_at: string | null;
   ended_at: string | null;
   summary: string | null;
   notes: string | null;
-  checks: IProgress;
+  checks?: IProgress;
   section_progress: IProgress;
   scorecard: { category: string; weight: number; score: number | null }[];
 }

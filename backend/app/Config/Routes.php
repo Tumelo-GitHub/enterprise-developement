@@ -173,6 +173,7 @@ $routes->group('api', ['namespace' => 'App\Controllers', 'filter' => 'staff'], s
     $routes->put('assessment/assessment/(:num)/sections/(:segment)', 'Assessment\Assessment::saveSection/$1/$2');
     $routes->get('assessment/assessment/(:num)', "Assessment\Assessment::getAssessmentById/$1");
     $routes->get('assessment/assessment', "Assessment\Assessment::getAll");
+    $routes->post('assessment/assessment', 'Assessment\Assessment::create');
 });
 
 // Timesheet setup: projects, companies and companies within projects. Admin only.

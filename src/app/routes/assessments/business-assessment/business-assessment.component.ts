@@ -4,6 +4,7 @@ import { AssessmentEvent } from '../assessment-event/assessment-event.model';
 import { AssessmentEventService } from '../assessment-event/services/assessment-event.service';
 import { AssessmentStatus, IAssessment, STATUS_LABELS } from './models/assessment.model';
 import { AssessmentService } from './services/assessment.service';
+import { Router } from '@angular/router';
 
 interface Row {
   event: AssessmentEvent;
@@ -23,7 +24,7 @@ const VISIBLE = ['scheduled', 'inprogress', 'completed'];
         subtitle="Businesses with a scheduled assessment"
       ></app-page-header>
       <p class="error" *ngIf="error" role="alert">{{ error }}</p>
-
+  
       <div class="panel panel-body">
         <div class="status-line">
           <input
@@ -64,12 +65,13 @@ const VISIBLE = ['scheduled', 'inprogress', 'completed'];
                   <progress class="bar" [value]="percent(row)" max="100" aria-label="Progress"></progress>
                 </td>
                 <td>
-                  <a
+                  <button
+                    type="button"
                     class="nw-btn-primary"
-                    [routerLink]="['/assessments/business', row.assessment?.id ?? row.event.id]"
+                    (click)="start(row)"
                   >
                     {{ action(row) }}
-                  </a>
+                  </button>
                 </td>
               </tr>
             </tbody>
@@ -82,6 +84,7 @@ const VISIBLE = ['scheduled', 'inprogress', 'completed'];
 export class BusinessAssessmentComponent implements OnInit {
   private events = inject(AssessmentEventService);
   private assessments = inject(AssessmentService);
+  private router = inject(Router);
 
   labels = STATUS_LABELS;
   statuses: AssessmentStatus[] = ['Draft', 'InProgress', 'Completed'];
@@ -134,5 +137,17 @@ export class BusinessAssessmentComponent implements OnInit {
       return 'Start Assessment';
     }
     return status === 'Completed' ? 'View Assessment' : 'Continue Assessment';
+  }
+
+  start(row: Row): void {
+    if(row.assessment){
+      this.router.navigate(['/assessments/business', row.assessment.id]);
+      return;
+    }
+
+    this.assessments.createAssessment(Number(row.event.id)).subscribe({
+      next: ({data})=> this.router.navigate(['/assessments/business', data.id]),
+      error: () => (this.error = 'Could not start the assessment. Please try again.')
+    });
   }
 }

@@ -1,6 +1,6 @@
 import { HttpClient } from '@angular/common/http';
 import { Injectable, inject } from '@angular/core';
-import { Observable, of, throwError } from 'rxjs';
+import { Observable, of, throwError, tap } from 'rxjs';
 import { delay, map, take } from 'rxjs/operators';
 import { AssessmentEvent } from '../../assessment-event/assessment-event.model';
 import { AssessmentEventService } from '../../assessment-event/services/assessment-event.service';
@@ -17,19 +17,23 @@ export class AssessmentService {
   private events = inject(AssessmentEventService);
 
   private readonly useMock: boolean = true;
-  private readonly url = 'api/assessment/assessments';
+  private readonly url = 'api/assessment/assessment';
   private readonly mockSections = new Map<string, ISection>();
   private readonly mockStates = new Map<number, MockState>();
   private readonly mockNames = new Map<number, string>();
 
+  createAssessment(event_id: number): Observable<IApiResponse<IAssessment>>{
+    return this.http.post<IApiResponse<IAssessment>>(this.url, {event_id: event_id});
+  }
+
   getAssessments(): Observable<IApiResponse<IAssessment[]>> {
-    return this.useMock
-      ? this.events.getAll().pipe(take(1), map(list => ({ data: list.map(e => this.mockAssessment(e)) })))
-      : this.http.get<IApiResponse<IAssessment[]>>(this.url, { params: { per_page: 100 } });
+    return this.http.get<IApiResponse<IAssessment[]>>(this.url, { params: { per_page: 100 } }).pipe(tap(res =>console.log(res)));
   }
 
   getAssessment(id: number): Observable<IApiResponse<IAssessment>> {
-    return this.useMock ? this.findMock(id) : this.http.get<IApiResponse<IAssessment>>(`${this.url}/${id}`);
+    return this.http.get<IApiResponse<IAssessment>>(`${this.url}/${id}`).pipe(
+      tap(res => console.log(res))
+    );
   }
 
   updateStatus(id: number, status: AssessmentStatus): Observable<IApiResponse<IAssessment>> {

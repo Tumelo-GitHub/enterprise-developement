@@ -19,7 +19,7 @@
         </div>
       </div>
       <p class="nw-muted">
-        {{ a.smme.name }} • {{ a.category?.name || a.type.name }} • Assessor: {{ a.assessor.name }}
+        {{ a.smme.name }} • {{ a.category?.name || a.type?.name ?? "Default Type" }} • Assessor: {{ a.assessor.name }}
       </p>
       <div class="row nw-small">
         <strong>{{ index + 1 }}. {{ config?.title }}</strong>
