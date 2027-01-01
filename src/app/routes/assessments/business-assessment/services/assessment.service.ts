@@ -50,9 +50,7 @@ export class AssessmentService {
   }
 
   getSection(id: number, key: string): Observable<IApiResponse<ISection>> {
-    return this.useMock
-      ? this.reply(this.mockSection(id, key))
-      : this.http.get<IApiResponse<ISection>>(`${this.url}/${id}/sections/${key}`);
+    return this.http.get<IApiResponse<ISection>>(`${this.url}/${id}/sections/${key}`);
   }
 
   saveSection(id: number, key: string, body: ISaveSection): Observable<IApiResponse<ISection>> {

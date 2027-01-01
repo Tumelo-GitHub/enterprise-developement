@@ -175,6 +175,22 @@ class AssessmentModel extends Model
             $section['section_key']
         );
 
+
+        // text answers: ['code' => 'answer', ...]
+        $data = array_column($section['questions'], 'answer', 'code');
+
+        foreach (self::SECTION_TABLES[$key] ?? [] as $table) {
+            if ($table === 'assessment_business_details') {
+                $row = $section[$table][0] ?? [];      // one row, so put its fields straight in
+                unset($row['form_id']);
+                $data = array_merge($data, $row);
+            } else {
+                $data[$table] = $section[$table];      // a list of rows
+            }
+        }
+
+        $section['data'] = (object) $data;
+
         return $section;
     }
 
