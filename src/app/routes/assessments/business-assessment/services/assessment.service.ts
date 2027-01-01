@@ -5,7 +5,6 @@ import {
   AssessmentStatus, IApiResponse, IAssessment, ISaveSection, ISection, ISectionSummary
 } from '../models/assessment.model';
 
-interface MockState { status: AssessmentStatus; started_at: string | null; ended_at: string | null; }
 
 @Injectable({ providedIn: 'root' })
 export class AssessmentService {
